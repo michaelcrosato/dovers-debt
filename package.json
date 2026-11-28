@@ -9,10 +9,12 @@
     "verify": "node build/verify.mjs",
     "verify:quick": "node build/verify.mjs --quick",
     "package": "node build/package.mjs",
+    "single": "node build/single.mjs",
     "probe": "node build/probe.mjs",
     "check:engine": "node tools/check.mjs game3d/index.html"
   },
   "devDependencies": {
+    "esbuild": "0.25.0",
     "playwright": "1.63.0"
   }
 }
