@@ -10,7 +10,7 @@ export const KEYS = {
   fire: ['Mouse0', 'Pad7'], aim: ['Mouse2', 'Pad6'], use: ['KeyE', 'Pad3'], sprint: ['ShiftLeft', 'ShiftRight', 'Pad0'],
   jump: ['Space', 'Pad2'], crouch: ['KeyC', 'Pad10'], walk: ['KeyB'], hush: ['KeyQ', 'Pad11'], reload: ['KeyR', 'Pad1'],
   melee: ['KeyF', 'Pad1'], wheel: ['Tab', 'Pad4'], sign: ['KeyV', 'Pad5'], whistle: ['KeyH', 'Pad12'], verb: ['KeyG', 'Pad13'],
-  satchel: ['KeyI', 'Pad14'], journal: ['KeyJ', 'Pad15'], map: ['KeyM', 'Pad8'], camera: ['KeyT', 'Pad13'],
+  satchel: ['KeyI', 'Pad14'], journal: ['KeyJ', 'Pad15'], map: ['KeyM', 'Pad8', 'Pad17'], camera: ['KeyT', 'Pad13'],
   start, pause, confirm, cancel
 };
 /** the controls screen's names for the actions (lines; false: not listed) */
