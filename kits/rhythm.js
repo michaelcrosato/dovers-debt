@@ -1,5 +1,5 @@
 // The RHYTHM kit's game (four lanes on the music clock: two songs, notes, jumps, holds, a rapping teacher to answer, a dancer and a crowd on the beat, grades, the audio offset), readable: the starter's shell (src/starter/00-shell.js), then
-// the slice from line 164 (src/starter/37-rhythm.js: its header says what it plays and how), then the start (90-start.js), as the
+// the slice from line 190 (src/starter/37-rhythm.js: its header says what it plays and how), then the start (90-start.js), as the
 // single-file kit holds them between GAME START and GAME END. rhythm.html plays it; node kits/test.mjs rhythm runs it headless.
 /* ============================== GAME START ==============================
  * MY-3D2DGE STARTER: a title menu and vertical slices, one per genre (a genre kit file holds one; the file with every
@@ -26,7 +26,7 @@ const P = game.particles, L = game.lights, A = game.audio;
 const scenes = {};
 let gpu = null;                               // WebGPU lighting, used by the adventure slice only
 const best = (k, v) => { const old = E.store.get('best:' + k, 0); if (v > old) E.store.set('best:' + k, v); return Math.max(old, v); };
-// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, 'X Sword' on a pad, 'ATTACK Sword' (the
+// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, '□ Sword' on a pad (X with Xbox's), 'ATTACK Sword' (the
 // button's name) on a touch screen, where the buttons sit over the bottom corner: touch() says so, to move a prompt off it.
 // word is a line (E.t), and the two are a line too (starter.prompt), so a language can put them the other way round
 const prompt = (a, word) => E.t('starter.prompt', { key: game.input.label(a), word }), touch = () => game.input.lastDevice === 'touch';
@@ -40,10 +40,14 @@ const SLICES = [
   { id: 'brawler', label: 'BRAWLER', about: 'SIDE-SCROLLING BEAT-EM-UP', family: 'FIGHTING' },
   { id: 'fighting', label: 'FIGHTING', about: 'ONE ON ONE, BEST OF THREE', family: 'FIGHTING' },
   { id: 'shooter', label: 'SHOOTER', about: 'VERTICAL SHOOT-EM-UP', family: 'ARCADE' },
+  { id: 'blaster', label: 'BLASTER', about: 'INTO THE SCREEN: SIX STAGES, FOUR BOSSES', family: 'ARCADE' },
   { id: 'arcade', label: 'ARCADE', about: 'A CABINET OF THREE CLASSICS', family: 'ARCADE' },
   { id: 'pinball', label: 'PINBALL', about: 'ONE TABLE: RAMP, MULTIBALL, JACKPOT', family: 'ARCADE' },
   { id: 'kart', label: 'KART', about: 'MODE 7 KARTS, THREE LAPS', family: 'RACING' },
-  { id: 'road', label: 'ROAD', about: 'A COAST ROAD AGAINST THE CLOCK', family: 'RACING' },
+  { id: 'road', label: 'ROAD', about: 'RACE, FIGHT, CHASE AND FLY DOWN THE ROAD', family: 'RACING' },
+  { id: 'zero', label: 'ZERO', about: 'ANTI-GRAVITY: A CITY, A RIBBON IN THE SKY', family: 'RACING' },
+  { id: 'special', label: 'SPECIAL', about: 'A PLANET, A HALF-PIPE, AN ARENA, A FORT, A ROOM', family: 'ARCADE' },
+  { id: 'sky', label: 'SKY', about: 'PLANE, SKYDIVE, BELT, GLIDER, HELICOPTER, AIRSHIP', family: 'FLIGHT' },
   { id: 'puzzle', label: 'PUZZLE', about: 'FALLING BLOCKS AND FALLING PAIRS', family: 'PUZZLE' },
   { id: 'rhythm', label: 'RHYTHM', about: 'STEP UP! FOUR LANES, TWO SONGS', family: 'MUSIC' },
   { id: 'rpg', label: 'RPG', about: 'A JOURNEY: TOWN, WORLD, CAVE, BATTLES', family: 'RPG' },
@@ -61,8 +65,9 @@ const SLICES = [
    top of the slice's start: tall on a phone held upright). Keys every slice shares besides: V changes the camera view,
    [ and ] turn it (camera.rotate), 0 resets it (the player's zoom too), G toggles GPU lighting, M mutes */
 const camOpt = () => (game.scene && game.scene.camera) || {};
+const bound = code => Object.values(game.input.map).some(cs => cs.includes(code));   // (a key the scene's own controls use is theirs: the shell's stands aside)
 addEventListener('keydown', e => {
-  if (e.repeat) return;
+  if (e.repeat || bound(e.code)) return;
   if (e.code === 'KeyV') { game.nextView(); game.note(E.lang.upper(E.t('starter.note.view', { view: game.view.label }))); }
   else if (e.code === 'Digit0') { game.settings.set('zoom', 1); game.resetCamera(); game.note(E.t('starter.note.camera_reset')); }   // (resetCamera draws it at once)
   else if ((e.code === 'BracketLeft' || e.code === 'BracketRight') && camOpt().rotate) { game.rotateView(e.code === 'BracketLeft' ? -45 : 45); game.note(E.t('starter.note.turn', { angle: game.yaw })); }
@@ -86,8 +91,24 @@ const HEROES = [   // six heroes, each dressed with the HD rig options
 HEROES.forEach((h, i) => { h.x = MID + (i - 2.5) * 35; });
 // the corner's buttons (menu, full screen, the page's ? API) in game pixels: about 170 x 60 CSS pixels at the top right
 const corner = () => { const S = game.screen, k = S.dpr / S.S; return [170 * k, 60 * k]; };
-// where a HUD's top-right corner ends: left of the corner's menu button while it stays there (a touch screen), else the edge
-const cornerX = () => { const ca = touch() && game.cornerArea(); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// where a HUD's top-right corner ends: left of the corner's menu button while it stays there in play (a touch screen,
+// from the first frame, before any touch: cornerArea's pinned), else the edge
+const cornerX = () => { const ca = game.cornerArea({ pinned: true }); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// the touch buttons upright: a row of four or five reaches across the screen's middle into the move stick's half, under
+// the left thumb set down to steer, so a slice with that many lays them out in two columns in the corner while the screen
+// is taller than wide (the ones that come and go first: the top row, where they leave a gap and move none), its row on its
+// side. fit = touchColumns(TOUCH, { labels }); enter: fit.reset() (the scene's row is laid out); each step, before its
+// touchSet calls: fit(), or fit(list), the buttons the player's settings can show (null: the row). Cheap: it lays them out
+// again only when that changes (the phone turned, a setting)
+const touchColumns = (actions, o = {}) => {
+  let was = null;   // (the list in two columns, or null: the scene's row)
+  const fit = (list = actions) => { const now = (game.screen.portrait && list) || null; if (now === was) return; was = now; game.input.touchButtons(now || actions, now ? Object.assign({}, o, { layout: 'grid' }) : o); };
+  fit.reset = () => { was = null; };
+  return fit;
+};
+// a result menu's way back to the title (○, Backspace, a sideways swipe; Esc where the scene leaves it to the menu), read
+// once the menu has shown t > .4 s: a dodge or a skip mashed as the game ends is no answer. Each step: backOut(menu, t)
+const toTitle = () => game.go('title'), backOut = (m, t) => { m.onCancel = t > .4 ? toTitle : null; };
 /* ---- THE PROOF (tools/kits-test.mjs runs each slice's twice and compares): proof(id, n, script, state, fresh) enters the
  * slice afresh on a game clock at 0, with Math.random seeded, runs n fixed steps of 1/120 s with script(i, key) pressing
  * keys (key.hold('right'), key.up('right'), key.tap('attack')), and gives a hash of what state() returns: the numbers that
@@ -108,14 +129,18 @@ const proof = (id, n, script, state, fresh) => {
 };
 // a proof's walk: every `every` steps it lets go of the directions and holds the next of `dirs`
 const walk = (i, key, dirs, every) => { if (i % every) return; for (const d of dirs) key.up(d); key.hold(dirs[(i / every) % dirs.length]); };
-// START picks too (the touch START, a pad's Start), as Enter does: any player's
-const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } };
+// START picks too (the touch START; Enter), any player's; a pad's Options or Esc opens the standard menu
+const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } else if (game.input.map.options && game.input.pressed('options')) { game.input.consumeAll(); game.menu(); } };
+// a title's and a game over's keys: the moves and the menu's, Enter starts, and Options or Esc opens the standard menu
+// (Settings, Controls, Button symbols), so a controller reaches them before it plays (on a game over Esc is a cancel key
+// first: it goes back with ○, Options opens the menu)
+const MENU_IN = { ...E.Input.MENU, start: ['Enter', 'NumpadEnter'], options: ['Escape', 'Pad9'] };
 /** the title's menu for the slices in this file: grouped by family when there are several (FamilyMenu, in 05-families.js:
  *  the reference editions carry it, a genre kit of one slice doesn't), else a plain E.Menu */
 const menuOf = (slices, o) => new Set(slices.map(s => s.family)).size > 1 ? new FamilyMenu(slices, o) : new E.Menu(game, slices.map(s => s.label), o);
 let titleMenu = null;   // (made at the start, once the file's slices are known)
 scenes.title = {
-  view: 'side', views: ['side', 'brawler'], input: 'DEFAULT', res: 'ps1',
+  view: 'side', views: ['side', 'brawler'], input: MENU_IN, res: 'ps1',
   enter() { A.music('title'); game.resetCamera(); game.follow(null); game.cam.room = null; game.cam.bounds = null; if (gpu) gpu.enabled = false; L.enabled = false; },
   update(dt) {
     if (!titleMenu.update(dt)) pickOnStart(titleMenu);
@@ -146,14 +171,15 @@ scenes.title = {
   }
 };
 
-/* ---- GAME OVER: shared by every slice ---- */
+/* ---- GAME OVER: shared by every slice. ○, Backspace, Esc or a sideways swipe goes back to the title (as the scene's
+ * back() and every kit's result menu: backOut), Options opens the standard menu ---- */
 const overMenu = new E.Menu(game, [E.t('starter.over.retry'), E.t('starter.over.title')], { y: 118, onPick: i => game.go(i === 0 ? overMenu.from : 'title') });
 const overBg = new E.Backdrop({ sky: ['#12040c', '#3a0c1c', '#6a1a28'], moon: { x: .5, y: .3, r: 16, color: '#e8a0a0' }, stars: 30,
   layers: [{ kind: 'mountains', color: '#2a0c16', y: .72, height: .3, parallax: 0 }, { kind: 'fog', color: '#8a2a3a', y: .9, height: .12, parallax: 0, drift: 4 }] });
 scenes.over = {
-  view: 'side', input: 'DEFAULT', res: 'ps1',
-  enter(d) { overMenu.from = d.from; overMenu.i = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
-  update(dt) { if (!overMenu.update(dt)) pickOnStart(overMenu); },
+  view: 'side', input: MENU_IN, res: 'ps1',
+  enter(d) { overMenu.from = d.from; overMenu.i = 0; overMenu.t = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
+  update(dt) { backOut(overMenu, overMenu.t += dt); if (!overMenu.update(dt)) pickOnStart(overMenu); },
   back() { game.go('title'); return true; },   // a phone's back gesture: to the title, not off the page
   draw(r) {   // centred on any screen
     const y = Math.round(r.H / 2) - 60; overMenu.y = y + 58;
@@ -162,13 +188,19 @@ scenes.over = {
 };
 
 /* =====================================================================================
- * SLICE 21  RHYTHM  (PaRappa the Rapper, Beatmania, Dance Dance Revolution, Space Channel 5). @modules songs rhythm
+ * SLICE 21  RHYTHM  (PaRappa the Rapper, Beatmania, Dance Dance Revolution, Space Channel 5). @modules songs rhythm dualsense
  * STEP UP!: two songs on four lanes, a dancer who dances to the beat and to every note you hit, a crowd that bobs and
  * cheers. STEP UP (DDR's arrows: notes, jumps, holds) and RAP SCHOOL (PaRappa's: Master Beat raps a line on the top
  * row, you answer it, bar for bar). Judgments in ms of the music clock (PERFECT 45, GREAT 90, GOOD 135), the combo,
  * the score, a life gauge (empty: FAILED), a grade; CALIBRATE sets the audio offset by tapping on the clicks (Settings,
- * Sound has it too). Keys: D F J K or the arrows (left, down, up, right) or a pad's d-pad and face buttons are the four
- * lanes; Enter picks; Escape pauses. TOUCH: the four columns of the screen's lower part are the lanes, a thumb each.
+ * Sound has it too). KEYS: D F J K or the arrows (left, down, up, right) are the four lanes; ↑ ↓ and Enter (or a click:
+ * the mouse over a button lights it) pick in the menus, Backspace goes back, Esc pauses. PAD: □ ✕ △ ○ (where the
+ * highway's arrows point) or the d-pad are the lanes, ✕ picks, ○ goes back, Options pauses. DUALSENSE: the light bar
+ * flashes each hit's lane colour (dark on a miss) and shows the grade at the end; any pad rumbles on a miss only (a
+ * rumble's lag would feel off the beat on a hit). TOUCH: the screen's lower part is the lanes, a thumb each: four
+ * columns upright, on its side a column round each lane as drawn (the highway spread wider); a sideways swipe leaves
+ * the calibration (keeping the offset) and the results. With Touch assists on (Settings), the judgment windows are
+ * wider (60 / 110 / 160 ms) for the glass's lag.
  * HOW IT WORKS: the songbook's songs (the songs module) play on the music clock (game.audio: game time); E.Rhythm (the
  * rhythm module) holds the charts (parts in an order), judges each press by its distance from its note on that clock,
  * sounds the teacher's calls on their steps and draws the highways; game.audio.onBeat moves the dancer, the lights and
@@ -178,7 +210,10 @@ scenes.over = {
 const RHYTHM = (() => {
   const px = E.px, SB = E.Songbook, LANES = ['l0', 'l1', 'l2', 'l3'], NAMES = ['LEFT', 'DOWN', 'UP', 'RIGHT'];
   const COLS = ['#ff4a8a', '#4ac8ff', '#6aff6a', '#ffd040'], MOVES = ['jab', 'kick', 'uppercut', 'cross'];
-  const KEYS = Object.assign({}, E.Input.DEFAULT, { l0: ['KeyD', 'ArrowLeft', 'Pad14', 'Pad2'], l1: ['KeyF', 'ArrowDown', 'Pad13', 'Pad0'], l2: ['KeyJ', 'ArrowUp', 'Pad12', 'Pad3'], l3: ['KeyK', 'ArrowRight', 'Pad15', 'Pad1'] });
+  // THE KEYS: the moves and the menus' keys of DEFAULT (confirm and cancel without the lane keys: J no longer picks, K no
+  // longer backs out), and the lanes: a pad's face button first (prompts read □ ✕ △ ○; the d-pad plays them too)
+  const D = E.Input.DEFAULT, KEYS = { up: D.up, down: D.down, left: D.left, right: D.right, start: D.start, pause: D.pause, confirm: ['Enter', 'NumpadEnter', 'Space', 'Pad0'], cancel: ['Backspace', 'Escape', 'Pad1'],
+    l0: ['KeyD', 'ArrowLeft', 'Pad2', 'Pad14'], l1: ['KeyF', 'ArrowDown', 'Pad0', 'Pad13'], l2: ['KeyJ', 'ArrowUp', 'Pad3', 'Pad12'], l3: ['KeyK', 'ArrowRight', 'Pad1', 'Pad15'] };
   const b16 = '................', I = [b16, b16, b16, b16];
   // STEP UP: a bar a part, its four lanes (left, down, up, right): notes (x), jumps (two at once), holds (h===)
   const STEPUP = { parts: { I,
@@ -210,21 +245,28 @@ const RHYTHM = (() => {
   }
 
   /* ---- 2. THE GAME: the menu (two songs, calibrate), play, the results; the calibration screen ---- */
-  let mode = 'menu', modeT = 0, song = null, rh = null, menuI = 0, cal = null, bot = null, beatOn = null;
+  let mode = 'menu', modeT = 0, song = null, rh = null, menuI = 0, cal = null, bot = null, beatOn = null, mt = -1;
+  // the DUALSENSE (the dualsense module): the light bar flashes each hit's lane colour, goes dark on a miss, shows the
+  // grade at the end. buzz: a rumble on a miss (any pad, while a pad is what the player plays with)
+  let ds = null;
+  const light = c => { if (ds) ds.light(c); }, buzz = (s, t) => game.input.lastDevice === 'gamepad' && game.input.rumble(s, t);
   const MENU = () => [...SONGS.map(s => [s.name, s.about]), [E.t('rhythm.calibrate'), E.t('rhythm.calibrate.about', { ms: Math.round(game.settings.audioOffset) })]];
   const AFTER = [[E.t('rhythm.after.retry'), ''], [E.t('rhythm.after.songs'), ''], [E.t('rhythm.after.title'), '']];
   function begin(i) {
     song = SONGS[i]; mode = 'play'; modeT = 0; cheer = 0;
-    rh = new E.Rhythm(game, { song: SB.get(song.id), chart: song.chart, lanes: LANES, windows: { perfect: 45, great: 90, good: 135 }, life: .6, lead: 1.5, voice: { wave: 'square', vol: .22, dur: .11 },
+    // TOUCH ASSIST (input.assist: touch play, Settings' Touch assists on): wider windows for the glass's lag, read once a song
+    const wide = game.input.assist && !bot;
+    rh = new E.Rhythm(game, { song: SB.get(song.id), chart: song.chart, lanes: LANES, windows: wide ? { perfect: 60, great: 110, good: 160 } : { perfect: 45, great: 90, good: 135 }, life: .6, lead: 1.5, voice: { wave: 'square', vol: .22, dur: .11 },
       on: { judge, fail() { A.sfx('die'); A.stopMusic(.6); end(); }, done: end } });
     rh.start(); game.input.consumeAll();
   }
   function judge(j, n) {
-    if (j === 'miss') { dancer.hurt = .3; if (rh.counts.miss % 3 === 1) A.sfx('cancel', { vol: .3 }); return; }
-    dancer.move = MOVES[n.lane]; dancer.mt = 0;
+    if (j === 'miss') { dancer.hurt = .3; if (rh.counts.miss % 3 === 1) A.sfx('cancel', { vol: .3 }); light('#2a0a3a'); buzz(.3, .08); return; }
+    dancer.move = MOVES[n.lane]; dancer.mt = 0; light(COLS[n.lane]);
     if (rh.combo > 0 && rh.combo % 25 === 0) { cheer = 2; A.sfx('powerup', { vol: .4 }); for (const c of crowd) c.up = .4; }
   }
-  function end() { mode = 'results'; modeT = 0; menuI = 0; if (!rh.failed) A.sting(SB.get(rh.grade === 'S' || rh.grade === 'A' ? 'fanfare' : 'clear')); }
+  function end() { mode = 'results'; modeT = 0; menuI = 0; light(GRADE[rh.failed ? 'F' : rh.grade]); if (!rh.failed) A.sting(SB.get(rh.grade === 'S' || rh.grade === 'A' ? 'fanfare' : 'clear')); }
+  const GRADE = { S: '#ffd040', A: '#6aff6a', B: '#4ac8ff', C: '#ffffff', D: '#a8a8b8', F: '#ff4a4a' };   // (each grade's colour)
   function calibrate() { mode = 'calibrate'; modeT = 0; cal = A.calibrate(); }
   function start(data) {
     mode = 'menu'; modeT = 0; menuI = 0; rh = null; cal = null; bot = null; A.music(SB.get('stepup')); A.layer('lead', 0, .01);
@@ -238,23 +280,28 @@ const RHYTHM = (() => {
     return list.map((b, i) => ({ x: Math.round((W - w) / 2), y: y0 + i * (h + gap), w, h, label: b[0], sub: b[1], i }));
   }
   function menu(I, list, pick) {
-    const B = buttons(list, game.W, game.H), ck = I.clicked(), hit = ck && B.find(b => ck[0] >= b.x && ck[0] < b.x + b.w && ck[1] >= b.y && ck[1] < b.y + b.h);
+    const B = buttons(list, game.W, game.H), on = p => p && B.find(b => p[0] >= b.x && p[0] < b.x + b.w && p[1] >= b.y && p[1] < b.y + b.h), ck = I.clicked(), hit = on(ck);
+    if (I.mouse.t !== mt) { mt = I.mouse.t; const hb = on(I.pointer()); if (hb && hb.i !== menuI) { menuI = hb.i; A.sfx('select'); } }   // the mouse over a button lights it (E.Menu's rule)
     if (I.pressed('up')) { menuI = (menuI + list.length - 1) % list.length; A.sfx('select'); }
     if (I.pressed('down')) { menuI = (menuI + 1) % list.length; A.sfx('select'); }
     if (hit || I.pressed('confirm') || I.pressed('start')) { if (hit) menuI = hit.i; A.sfx('confirm'); I.consumeAll(); pick(menuI); }
   }
-  // the lanes for thumbs: four columns of the screen below its top, where the highway's lanes are
-  const zones = () => LANES.map((act, i) => ({ x0: i / 4, y0: .3, x1: (i + 1) / 4, y1: 1, act }));
+  // the lanes for thumbs: columns of the screen below its top round each lane as the highway draws it (from the halfway
+  // points between lanes; the outer two run to the edges): upright, the screen's quarters
+  const zones = () => { const W = game.W, Lo = layout(W, game.H), mid = i => (Lo.hx + (i - 2) * Lo.gap) / W;   // (between lanes i - 1 and i)
+    return LANES.map((act, i) => ({ x0: i ? mid(i) : 0, y0: .3, x1: i < 3 ? mid(i + 1) : 1, y1: 1, act })); };
   function update(dt) {
     const I = game.input; modeT += dt; game.focus(0, 0, 0);
     const touch = I.lastDevice === 'touch';
     I.zones = (mode === 'play' && !bot) ? zones() : mode === 'calibrate' ? [{ x0: 0, y0: .25, x1: 1, y1: 1, act: 'l1' }] : null;
     animate(dt);
     if (mode === 'menu') { menu(I, MENU(), i => i < SONGS.length ? begin(i) : calibrate()); return; }
-    if (mode === 'results') { if (modeT > 1) menu(I, AFTER, i => i === 0 ? begin(SONGS.indexOf(song)) : i === 1 ? start() : game.go('title')); return; }
-    if (mode === 'calibrate') {
-      if (LANES.some(a => I.pressed(a)) || I.pressed('confirm')) cal.tap();
-      if (I.pressed('cancel') || (cal.done && cal.taps >= 12)) { if (cal.done) game.settings.set('audioOffset', cal.result); cal.stop(); start(); }
+    const sw = mode !== 'play' && I.swipe(), away = !!sw && (sw.dir === 'left' || sw.dir === 'right') && !!I.swipe(true);   // (a sideways swipe: back)
+    if (mode === 'results') { if (away) { A.sfx('cancel'); start(); return; } if (modeT > 1) menu(I, AFTER, i => i === 0 ? begin(SONGS.indexOf(song)) : i === 1 ? start() : game.go('title')); return; }
+    if (mode === 'calibrate') {   // back (○, Backspace, a swipe) leaves with the old offset, and is never a tap too (○ is a lane)
+      const back = I.pressed('cancel') || away;
+      if (!back && (LANES.some(a => I.pressed(a)) || I.pressed('confirm'))) cal.tap();
+      if (back || (cal.done && cal.taps >= 12)) { if (cal.done && !back) game.settings.set('audioOffset', cal.result); cal.stop(); start(); }
       return;
     }
     if (bot) botLanes();
@@ -284,7 +331,7 @@ const RHYTHM = (() => {
   /* ---- 3. DRAWING: the club (its wall of lights pulsing on the beat, spotlights, the floor), the dancer and Master
    * Beat, the crowd, the highways, the score, the combo, the life gauge, the judgments; the menu and the results ---- */
   const layout = (W, H) => {
-    const tall = H > W * 1.1, gap = tall ? W / 4 : Math.min(40, Math.max(28, W / 12)), hx = tall ? W / 2 : Math.round(W * .5), ty = Math.round(H - (tall ? 52 : 34));
+    const tall = H > W * 1.1, gap = tall ? W / 4 : game.input.lastDevice === 'touch' ? Math.round(Math.min(80, W / 5)) : Math.min(40, Math.max(28, W / 12)), hx = tall ? W / 2 : Math.round(W * .5), ty = Math.round(H - (tall ? 52 : 34));   // (on its side by touch: lanes spread a thumb apart)
     return { tall, gap, hx, ty, len: Math.round(tall ? H * .5 : H * .62), dx: tall ? W / 2 : Math.round(Math.min(W * .82, hx + gap * 2 + 70)), dy: tall ? Math.round(H * .3) : Math.round(H * .66), mx: tall ? Math.round(W * .2) : Math.round(Math.max(40, hx - gap * 2 - 70)) };
   };
   function draw(r) {
@@ -325,13 +372,13 @@ const RHYTHM = (() => {
         E.font.title(g, E.t('rhythm.calibrate'), W / 2, 16, { align: 'center', scale: 3, colors: ['#ffffff', '#4ac8ff', '#2a5ac0'], depth: 3 });
         const b = Math.floor(A.pos.beat), on = A.pos.beat - b < .15;
         px.disc(g, W / 2, H * .45, 22, '#000000'); px.disc(g, W / 2, H * .45, 20, on ? (b % 4 === 0 ? '#ffd040' : '#ffffff') : '#2a2a4a');
-        E.font.text(g, E.t(touch ? 'rhythm.calibrate.how.touch' : 'rhythm.calibrate.how.keys'), W / 2, H * .45 + 34, '#ffffff', { align: 'center', shadow: '#000', outline: false });
+        E.font.text(g, E.lang.upper(E.t(touch ? 'rhythm.calibrate.how.touch' : 'rhythm.calibrate.how.keys')), W / 2, H * .45 + 34, '#ffffff', { align: 'center', shadow: '#000', outline: false });
         E.font.text(g, cal.done ? E.t('rhythm.calibrate.done', { ms: String(cal.result), taps: cal.taps }) : E.t('rhythm.calibrate.taps', { taps: cal.taps }), W / 2, H * .45 + 48, '#ffe7a8', { align: 'center', shadow: '#000', outline: false });
-        E.font.text(g, E.t(touch ? 'rhythm.calibrate.keep.touch' : 'rhythm.calibrate.keep.keys', { ms: Math.round(game.settings.audioOffset) }), W / 2, H - 50, '#a8b0d8', { align: 'center', outline: false });
+        E.font.text(g, E.lang.upper(E.t(touch ? 'rhythm.calibrate.keep.touch' : 'rhythm.calibrate.keep.keys', { ms: Math.round(game.settings.audioOffset) })), W / 2, H - 50, '#a8b0d8', { align: 'center', outline: false });
         return;
       }
       if (mode === 'results') {
-        const R = rh, gr = R.failed ? 'F' : R.grade, col = { S: '#ffd040', A: '#6aff6a', B: '#4ac8ff', C: '#ffffff', D: '#a8a8b8', F: '#ff4a4a' }[gr];
+        const R = rh, gr = R.failed ? 'F' : R.grade, col = GRADE[gr];
         E.font.text(g, E.t(R.failed ? 'rhythm.result.failed' : 'rhythm.result.clear', { song: song.name }), W / 2, 12, '#ffffff', { align: 'center', shadow: '#000', outline: false });
         E.font.title(g, gr, W / 2, 24, { align: 'center', scale: 6, colors: ['#ffffff', col, E.shade(col, .5)], depth: 4 });
         const c = R.counts, lines = [E.t('rhythm.result.counts1', { perfect: c.perfect, great: c.great }), E.t('rhythm.result.counts2', { good: c.good, miss: c.miss }), E.t('rhythm.result.combo', { combo: R.maxCombo, score: R.score })];   // (the score in the player's language: 12,500 or 12.500)
@@ -344,7 +391,7 @@ const RHYTHM = (() => {
       E.font.text(g, E.lang.num(rh.score), 8, 8, '#ffffff', { shadow: '#000', outline: false, scale: 2 });
       E.font.text(g, song.name, 8, 26, '#ffb8e0', { shadow: '#000', outline: false });
       const gw = Math.min(110, W * .3), gx = Math.min(W - gw - 8, cornerX() - gw - 8); px.rect(g, gx - 1, 9, gw + 2, 9, '#ffffff'); px.rect(g, gx, 10, gw, 7, '#1a0a2a'); px.rect(g, gx, 10, Math.round(gw * rh.life), 7, rh.life < .25 ? '#ff4a4a' : rh.life > .8 ? '#6aff6a' : '#ffd040');
-      E.font.text(g, E.t('rhythm.life'), gx - 4, 10, '#ffffff', { align: 'right', shadow: '#000', outline: false, font: 'tiny' });
+      E.font.text(g, E.t('rhythm.life'), gx - 4, 9, '#ffffff', { align: 'right', shadow: '#000', outline: false });
       if (rh.combo >= 5) E.font.title(g, String(rh.combo), Lo.hx, Lo.ty - Lo.len * .55, { align: 'center', scale: 3, colors: ['#ffffff', '#ff8ac8', '#8a2a5a'], depth: 2 });
       const L0 = rh.last;
       if (L0 && game.time - L0.t < .45) { const word = E.t('rhythm.judge.' + L0.j), cl = { perfect: '#ffd040', great: '#6aff6a', good: '#4ac8ff', miss: '#ff4a4a' }[L0.j]; E.font.text(g, word, Lo.hx, Lo.ty - 30 - (game.time - L0.t) * 20, cl, { align: 'center', shadow: '#000', outline: false, scale: 2 }); }
@@ -376,8 +423,8 @@ const RHYTHM = (() => {
   }
 
   return { view: 'side', views: ['side'], res: 'ps1', pausable: true, touch: [], camera: { zoom: false }, input: KEYS,
-    enter: start, update, draw, bot: botRun,
-    exit() { game.input.zones = null; game.input.touchEnabled = true; game.cam.smooth = .18; if (cal) cal.stop(); A.stopMusic(); if (beatOn) beatOn.cancel(); beatOn = null; },
+    enter(data) { ds = E.DualSense ? E.DualSense.attach(game, { light: true }) : null; start(data); }, update, draw, bot: botRun,
+    exit() { game.input.zones = null; game.input.touchEnabled = true; game.cam.smooth = .18; if (cal) cal.stop(); A.stopMusic(); if (beatOn) beatOn.cancel(); beatOn = null; if (ds) ds.clear(); },
     back() { if (mode === 'menu') return false; if (cal) cal.stop(); start(); return true; },
     /** for tests: the mode, the song and its E.Rhythm, the menu's buttons, where each lane's target is on the screen */
     state: () => ({ mode, song: song && song.id, rh, cal, buttons: () => buttons(mode === 'results' ? AFTER : MENU(), game.W, game.H), lanes: () => { const Lo = layout(game.W, game.H); return LANES.map((a, i) => [Lo.hx + (i - 1.5) * Lo.gap, Lo.ty]); }, pos: A.pos }),

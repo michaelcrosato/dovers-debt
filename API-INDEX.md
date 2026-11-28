@@ -1,4 +1,4 @@
-# my-3D2dge API index (v0.93.0)
+# my-3D2dge API index (v0.108.11)
 
 Every public name in `engine/my-3d2dge.js` and its modules (`engine/modules/`: a section each, after the core's), one line each: its signature (and default, for a field) and what its doc comment says (a long one's options on lines of their own: `new E.Game({ expand })`). Written by `node tools/api-index.mjs` from the engine itself; `doctrine-check` fails when a public name has no description here. Search it for a name; `API.md` and the agent edition's header are the overviews. † marks a name the agent edition (`my-3d2dge-agent.js`) doesn't have.
 
@@ -50,63 +50,67 @@ if (!up || up.z !== 40) throw new Error('a ledge to climb onto the roof');
 
 The line each section starts on, and the name its classes' instances go by: `E.Attack: slash` lists its members as `slash.start`.
 
-- 111 The engine object (E = My3D2dge)
-- 122 Math
-- 198 Pixel primitives
-- 217 Sprite frames, turns and swaps
-- 223 Views (projections); E.View: view
-- 250 Screen; game.screen
-- 272 Input; E.Input: input
-- 360 Pixel fonts
-- 372 Languages
-- 405 Lighting; game.lights
-- 424 Particles; E.Particles: game.particles
-- 444 Renderer; r
-- 494 Game; E.Game: game
-- 609 Standard features; settings, fullscreen
-- 626 10c. Boot
-- 631 10d. Tweens and scripts; E.Script: script, E.Tween: tween
-- 648 10e. Paths; E.Path: path
-- 658 10g. Weather
-- 662 10k. Save slots; E.Saves: saves
-- 685 Humanoid rig; E.Attack: slash, E.Combo: combo, E.Humanoid: rig
-- 764 Blob rig; E.Blob: blob
-- 784 Tile map; E.TileMap: map
-- 848 Materials
-- 869 Flow field; E.FlowField: flow
-- 887 Texture helpers for floortex functions
-- 898 Platform map; E.PlatformMap: level
-- 932 Platformer; E.Platformer: hero
-- 973 Body; E.Body: body
-- 993 Actions; E.Action: action
-- 1015 17c. Mover; E.Mover: mover
-- 1054 17d. Perception; E.Suspicion: suspicion
-- 1071 Bullets; E.Bullets: shots
-- 1091 Spatial hash; E.SpatialHash: grid
-- 1101 Audio; game.audio
-- 1135 Backdrops; E.Backdrop: backdrop
-- 1143 21c. Props
-- 1148 21e. Shapes
-- 1160 Ui; E.Dialog: talk, E.Menu: menu
-- 1221 21d. Shell; E.Shell: shell
-- 1250 Gpu lighting (webgpu); game.gpu
-- 1271 Sessions
-- 1280 Module arcade: the coin-op's frame: scores, high-score tables and initials, lives, credits, turns, cards, the attract mode (engine/modules/arcade.js); E.Arcade: arcade
-- 1315 Module click: point-and-click adventures: walk areas with holes, depth, hotspots, verbs, an inventory (engine/modules/click.js); E.Click: click, E.Walkbox: walkbox
-- 1360 Module drive: cars on the ground plane, a race round a track, the drivers who race it (engine/modules/drive.js); E.Car: car, E.Race: race
-- 1398 Module fight: one-on-one fighting: fighters with frame data, guards, throws, specials, a meter; rounds; a CPU; training (engine/modules/fight.js); E.FightAI: fightai, E.FightSelect: fightselect, E.FightStage: fightstage, E.Fighter: fighter, E.Match: match
-- 1479 Module gen: generated maps: rooms and corridors, BSP, caves, mazes and scatter, from a seed (engine/modules/gen.js)
-- 1490 Module grid: square and hex grids: paths, ranges, lines, fields of view, fog, groups, movers and turns (engine/modules/grid.js); E.Fog: fog, E.Grid: grid, E.GridMover: gridmover, E.Turns: turns
-- 1549 Module mode7: a perspective floor drawn a row at a time, a sky that turns with it, everything on it scaled by its distance (engine/modules/mode7.js); E.Mode7: mode7
-- 1572 Module physics: 2D rigid bodies: circles, boxes, polygons, segments; fast balls that never pass through (engine/modules/physics.js); E.Physics: physics
-- 1601 Module rhythm: charts on a song's steps, judged on the music clock: combos, grades, holds, a highway (engine/modules/rhythm.js); E.Rhythm: rhythm
-- 1633 Module road: the pseudo-3D road: segments with curves and hills, lanes, rumble strips, roadside scenery, tunnels (engine/modules/road.js); E.Road: road
-- 1650 Module rooms: a world of rooms joined at their edges, the map of what was explored, gates and saves (engine/modules/rooms.js); E.World: world
-- 1679 Module rpg: items, inventories, equipment, shops, a party's stats and levels, status, damage, encounters (engine/modules/rpg.js); E.RPG: rpg
-- 1698 Module songs: the songbook: the kits' best songs and more, and jingles, tagged by mood (engine/modules/songs.js)
-- 1706 Module story: dialogue as data, flags and values, a quest log and emote balloons (engine/modules/story.js); E.Story: story
-- 1735 Module strategy: real-time strategy and simulation: selection, orders, armies, production, resources, placement, fog, AI; a day clock, needs, overlays (engine/modules/strategy.js); E.Clock: clock, E.Strategy: strategy
-- 1781 Module terrain: destructible ground in the side plane: carved and added, walked on, drawn in chunks (engine/modules/terrain.js); E.Terrain: terrain
+- 115 The engine object (E = My3D2dge)
+- 126 Math
+- 202 Pixel primitives
+- 221 Sprite frames, turns and swaps
+- 227 Views (projections); E.View: view
+- 254 Screen; game.screen
+- 276 Input; E.Input: input
+- 382 Pixel fonts
+- 394 Languages
+- 428 Lighting; game.lights
+- 447 Particles; E.Particles: game.particles
+- 467 Renderer; r
+- 517 Game; E.Game: game
+- 633 Standard features; settings, fullscreen
+- 650 10c. Boot
+- 655 10d. Tweens and scripts; E.Script: script, E.Tween: tween
+- 672 10e. Paths; E.Path: path
+- 682 10g. Weather
+- 686 10k. Save slots; E.Saves: saves
+- 709 Humanoid rig; E.Attack: slash, E.Combo: combo, E.Humanoid: rig
+- 788 Blob rig; E.Blob: blob
+- 808 Tile map; E.TileMap: map
+- 872 Materials
+- 893 Flow field; E.FlowField: flow
+- 911 Texture helpers for floortex functions
+- 922 Platform map; E.PlatformMap: level
+- 956 Platformer; E.Platformer: hero
+- 997 Body; E.Body: body
+- 1017 Actions; E.Action: action
+- 1039 17c. Mover; E.Mover: mover
+- 1078 17d. Perception; E.Suspicion: suspicion
+- 1095 Bullets; E.Bullets: shots
+- 1115 Spatial hash; E.SpatialHash: grid
+- 1125 Audio; game.audio
+- 1159 Backdrops; E.Backdrop: backdrop
+- 1167 21c. Props
+- 1172 21e. Shapes
+- 1184 Ui; E.Dialog: talk, E.Menu: menu
+- 1246 21d. Shell; E.Shell: shell
+- 1275 Gpu lighting (webgpu); game.gpu
+- 1296 Sessions
+- 1306 Module arcade: the coin-op's frame: scores, high-score tables and initials, lives, credits, turns, cards, the attract mode (engine/modules/arcade.js); E.Arcade: arcade
+- 1341 Module click: point-and-click adventures: walk areas with holes, depth, hotspots, verbs, an inventory (engine/modules/click.js); E.Click: click, E.Walkbox: walkbox
+- 1386 Module drive: cars on the ground plane, a race round a track, the drivers who race it (engine/modules/drive.js); E.Car: car, E.Race: race
+- 1425 Module dualsense: a DualSense's extras: light bar, adaptive triggers, gyro aim, touchpad, speaker and mic (engine/modules/dualsense.js)
+- 1431 Module fight: one-on-one fighting: fighters with frame data, guards, throws, specials, a meter; rounds; a CPU; training (engine/modules/fight.js); E.FightAI: fightai, E.FightSelect: fightselect, E.FightStage: fightstage, E.Fighter: fighter, E.Match: match
+- 1512 Module gen: generated maps: rooms and corridors, BSP, caves, mazes and scatter, from a seed (engine/modules/gen.js)
+- 1523 Module grid: square and hex grids: paths, ranges, lines, fields of view, fog, groups, movers and turns (engine/modules/grid.js); E.Fog: fog, E.Grid: grid, E.GridMover: gridmover, E.Turns: turns
+- 1582 Module mesh: low-poly models of flat-shaded polygons, drawn crisp through any camera's projection (engine/modules/mesh.js); E.Mesh: mesh
+- 1592 Module mga: game.audio plays my-game-audio songs (orchestral, synthwave, chiptune scores as code) (engine/modules/mga.js)
+- 1599 Module mode7: a perspective floor drawn a row at a time, a sky that turns with it, everything on it scaled by its distance (engine/modules/mode7.js); E.Mode7: mode7
+- 1625 Module physics: 2D rigid bodies: circles, boxes, polygons, segments; fast balls that never pass through (engine/modules/physics.js); E.Physics: physics
+- 1654 Module rewind: time run backwards: the game's state kept a moment at a time, walked back on request (engine/modules/rewind.js); E.Rewind: rewind
+- 1664 Module rhythm: charts on a song's steps, judged on the music clock: combos, grades, holds, a highway (engine/modules/rhythm.js); E.Rhythm: rhythm
+- 1696 Module road: the pseudo-3D road: segments with curves and hills, lanes, rumble strips, roadside scenery, tunnels (engine/modules/road.js); E.Road: road
+- 1715 Module rooms: a world of rooms joined at their edges, the map of what was explored, gates and saves (engine/modules/rooms.js); E.World: world
+- 1744 Module rpg: items, inventories, equipment, shops, a party's stats and levels, status, damage, encounters (engine/modules/rpg.js); E.RPG: rpg
+- 1763 Module songs: the songbook: the kits' best songs and more, and jingles, tagged by mood (engine/modules/songs.js)
+- 1771 Module story: dialogue as data, flags and values, a quest log and emote balloons (engine/modules/story.js); E.Story: story
+- 1800 Module strategy: real-time strategy and simulation: selection, orders, armies, production, resources, placement, fog, AI; a day clock, needs, overlays (engine/modules/strategy.js); E.Clock: clock, E.Strategy: strategy
+- 1847 Module terrain: destructible ground in the side plane: carved and added, walked on, drawn in chunks (engine/modules/terrain.js); E.Terrain: terrain
 
 ## The engine object (E = My3D2dge)
 
@@ -115,7 +119,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `E.build: "dev-build"`: the commit this copy was built from, a placeholder in the repo that tools/stamp.mjs replaces in a copy made to share (e.g. 'a1b2c3d 2026-10-07')
 - `E.current: null`: the latest game made (My3D2dge.current, for tools and tests)
 - `E.name: "my-3D2dge"`: the engine's name, 'my-3D2dge'
-- `E.version: "0.93.0"`: the release (package.json, written everywhere by node tools/version.mjs)
+- `E.version: "0.108.11"`: the release (package.json, written everywhere by node tools/version.mjs)
 - `E.versionLabel()`: 'v0.7.0 · a1b2c3d 2026-10-07': the label to show on screens and in reports
 - `E.warn(key, msg)`: one console warning per distinct problem, prefixed so tools (and people) can spot engine advice: warn(key, message)
 
@@ -273,34 +277,43 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 
 - `new E.Input(screen, map, signal) → input`: signal: an AbortSignal that removes every listener this adds (game.dispose()). A screen without a canvas (headless) gets no DOM listeners: input comes from press(code), release(code), tap(action) and hold(action, on)
 - `E.Input.DEFAULT { attack, dash, skill, jump }`: top-down / isometric action (Zelda, Diablo): Space dashes, J or click attacks
+- `E.Input.MENU` †: the moves and the menu's keys alone: a game's own preset starts from it ({ ...E.Input.MENU, fire: [...] }), so the Controls screen lists only the actions it reads (not DEFAULT's attack, dash, skill and jump)
 - `E.Input.PLATFORMER { jump, attack, dash, skill }`: side-scrollers (Mario, Mega Man): Space / Z / K jump, X / J attack or shoot, Shift / C dash
 - `E.Input.SHMUP { fire, bomb }`: shoot-'em-ups (1942, Gradius): Space / Z / J fire (hold for autofire), X / K bomb
-- `E.Input.THIRDPERSON { sprint, jump, crouch, interact, attack, block, dodge, use, map }` †: third-person action and stealth (Assassin's Creed, Metal Gear): WASD / stick move, Shift sprint, Space jump and parkour, C crouch (a toggle), E interact, J attack, K block, L dodge, Q use, M map. Pad: A jump, B crouch, X attack, Y interact, LB block, RB dodge, LT use, RT or L3 sprint, Back map
+- `E.Input.THIRDPERSON { sprint, jump, crouch, interact, attack, block, dodge, use, map }` †: third-person action and stealth (Assassin's Creed, Metal Gear): WASD / stick move, Shift sprint, Space jump and parkour, C crouch (a toggle; never Ctrl beside WASD, where Ctrl+W closes the tab: D112), E interact, J attack, K block, L dodge, Q use, M map. Pad: A jump, B crouch, X attack, Y interact, LB block, RB dodge, LT use, RT or L3 sprint, Back map
 - `E.Input.halfKeys(preset, side)` †: a preset for half a keyboard ('left' or 'right'): its moves and menu keys, the preset's other actions on its buttons in order, and the preset's gamepad codes (Input.halfKeys(Input.SHMUP, 'right') -> fire on . and Numpad 1, bomb on /). A preset's own halves come first: preset.halves = { left: { pass: ['KeyR'] }, right: { pass: ['KeyL'] } } (an action a menu reads beside confirm would take confirm's F otherwise)
 - `input.anyPressed()`: any action pressed this step (title screens: "press any button")
+- `input.assist`: true while the player plays by touch (lastDevice 'touch') and Settings, Touch assists is on (the default): the time for a game's touch assists (an attack or a shot by itself, the throttle held, aim nudged onto a target). Never true on a gamepad, keyboard or mouse, so an assist gated on it leaves their play as it is
 - `input.bindButtons(root)` †: wire every element with data-act="<action>" inside root to the action
 - `input.bindings` †: the player's bindings over the preset: { action: { keys: [codes], pad: [codes] } } (game.settings.bindings keeps them)
+- `input.bound(a, device = this.lastDevice)` †: does action a have a key or button on that device ('keyboard': a key or a mouse button; 'mouse': a mouse button or the wheel; 'gamepad'; 'touch': a touch button or zone)? A prompt for one that has none can point to the menu instead
 - `input.box()` †: the pointer's gestures, read each step in screen pixels (the HUD's space), from a mouse or one finger: box() -> { x0, y0, x1, y1, from, to, done } while a box is drawn (a mouse's left button dragged; on a touch screen a long press, then a drag), done the step it is let go; else null
 - `input.buffered(a, win = .15)`: was it pressed within the last `win` seconds and not yet consumed? (input buffering)
 - `input.clear()`: Release all devices and discard buffered input on focus loss or a modal transition.
-- `input.clicked()` †: where a click or tap on the canvas landed, in screen pixels [x, y] (the HUD's space: r.W, r.H), during the step after it lifted (a press that drags away, like the touch stick's, is none); else null. Menus and dialogs answer to it; a HUD button of your own can: if (hit(input.clicked())) ...
-- `input.codeLabel(code)`: a code as a person reads it: 'W' (or the keyboard's own letter there), 'Space', '↑', 'Left click', and a gamepad button by its symbol on the controller in use ('A', '✕', 'B'...; glyphs picks the family)
+- `input.clicked()` †: where a click or tap on the canvas landed, in screen pixels [x, y] (the HUD's space: r.W, r.H), during the step after it lifted within 12 CSS px of where it pressed; else null. A tap is its own finger's: that pointer went down and came up, whatever other fingers did meanwhile (the stick's thumb landing, steering or lifting, a touch button let go). A press that drags away is none, the stick's thumb steering too, and a finger that strayed past 12 px is none though it comes back, as on a phone (a mouse's click is a browser's: lifted near where it pressed, wherever it went between); a finger on the stick's half lifted unmoved is a tap. Menus and dialogs answer to it; a HUD button of your own can: if (hit(input.clicked())) ...
+- `input.codeLabel(code, short = false)`: a code as a person reads it: 'W' (or the keyboard's own letter there), 'Space', '↑', 'Left click', and a gamepad button by its symbol on the controller in use ('A', '✕', 'B'...; glyphs picks the family). short: true, the form for a small badge ('LMB', 'Spc', '↑' for the d-pad's)
 - `input.consume(a)`: mark a buffered press of action a as used, so buffered(a) is false until the next press
-- `input.consumeAll()`: forget every pending press (after closing a menu or dialog, so the same press does not also attack)
+- `input.consumeAll()`: forget every pending press (after closing a menu or dialog, so the same press does not also attack; the pad cursor's ✕ too, so its release clicks nothing)
+- `input.cursorSnap(points, radius = 14)` †: points the pad's cursor eases onto when the stick lets go near one ([[x, y]] or { x, y }, screen pixels; null: none), within radius pixels
 - `input.doubleTap()` †: [x, y] the step a second tap or click lands within .35 s and 8 pixels of the first (a double tap), else null
 - `input.down(a)`: is the action held right now?
 - `input.drag()` †: how far the touch stick's finger moved since the last step, in screen pixels [dx, dy] (the HUD's space), or null while no finger holds it: to steer one to one (a shooter's ship follows the thumb) instead of by the stick's direction
-- `input.feed(type, x, y, o = {})` †: a pointer event in screen pixels, as the browser's would give: feed('down' | 'move' | 'up', x, y, { touch: false, button: 0, id: 0 (which finger, for zones) }) (a test's or a bot's mouse and fingers: clicks, boxes, long presses, double taps and pans follow; a finger in one of the zones holds its act), or feed('zoom', x, y, { k: 1.1 }): a wheel's notch or a pinch about that point
+- `input.feed(type, x, y, o = {})` †: a pointer event in screen pixels, as the browser's would give: feed('down' | 'move' | 'up', x, y, { touch: false, button: 0, id: 0 (which finger, for zones) }) (a test's or a bot's mouse and fingers: clicks, boxes, long presses, double taps and pans follow; a finger in one of the zones holds its act), or feed('zoom', x, y, { k: 1.1 }): a wheel's notch or a pinch about that point, or feed('swipe', x, y, { dir: 'left' }): a flick that began there (swipe() reads it next step)
 - `input.history` †: the last second of input, oldest first: [{ t (input.clock), dir (numpad 1-9 for a fighter facing right: 5 neutral), pressed: the actions pressed then, directions aside }], one entry each time the direction changes or a button is pressed: an input display draws it; sequence() and motion() read it (section 10h: a kit without it has none)
+- `input.hit(boxes, p = this.pointer())` †: which of a HUD's boxes ([x, y, w, h] or { x, y, w, h }, screen pixels) a point is over: its index, or -1. p: the pointer (the mouse, or the pad's cursor) by default; hit(boxes, input.clicked()) the one clicked or tapped
 - `input.hold(a, on = true)`: hold an action down (on) or let it go (false), as its key would
-- `input.label(a, device = this.lastDevice)`: the key or button to show in a prompt for action a, on the device the player used last (or the one named: 'keyboard' | 'mouse' | 'gamepad' | 'touch'), with their bindings: input.label('jump') -> 'Space', 'A' or '✕'
+- `input.label(a, device = this.lastDevice, o)`: the key or button to show in a prompt for action a, on the device the player used last (or the one named: 'keyboard' | 'mouse' | 'gamepad' | 'touch'), with their bindings: input.label('jump') -> 'Space', '✕' (or 'A' with Xbox symbols). o: { short: true } the form for a small badge ('LMB', 'Spc'), all: true every one it has there
+- `input.layoutDevice`: the device the screen is laid out for: lastDevice, except while a press on the canvas can still be a tap and for the step that reads its tap, when it stays the one it was as the press landed (on the screen it landed on: a new scene or Shell screen is laid out for the device in use). A finger moved past a tap's reach (12 CSS px: a thumb steering, no tap though it comes back), a zone's, or one a newer press landed after (the latest that can still be a tap holds it) holds nothing; a mouse's press holds until it lifts (its click may come back). A layout sized by the device (a thumb's rows by touch: E.Menu's, E.Dialog's choices, a menu of the game's own) reads it, so a tap answers what was under the finger as drawn when it pressed and the rows grow after it; prompts read lastDevice
 - `input.longPress()` †: [x, y] the step a press held still has been held .45 s (a long press), else null
+- `input.look()` †: how far a finger that is not the stick's dragged this step, in screen pixels [dx, dy], or null: a camera's look on a touch screen (the left thumb on the stick, the right one turning the view)
 - `input.motion(digits, button, o = {})` †: a fighter's move in numpad notation, mirrored by facing: input.motion('236', 'attack', { facing: hero.facing, window }) is a quarter circle forward and punch (down, down-forward, forward, attack: a fireball); '623' a dragon punch, '41236' a half circle. facing: 1 (right, the default) or -1. button: an action, 'attack+kick', or none (the motion alone)
 - `input.mouseScreen()`: mouse position in projected screen pixels, or null
 - `input.move()`: movement intent in screen directions: x right, y down, length <= 1
+- `input.moveLabel(device = this.lastDevice)`: the move keys or stick as a prompt names them, on the device used last (or the one named): 'WASD', '↑↓←→', 'L stick', the touch screen's 'Stick'
 - `input.padStyle()`: the controller family whose symbols label() shows: glyphs, or with glyphs 'auto' the one its name says
 - `input.pan()` †: [dx, dy] how far a drag moved this step: one finger on open ground (not a box), or a mouse's middle or right button; else null. A free camera pans by it (game.cam.free)
-- `input.pointer()` †: the mouse pointer in screen pixels [x, y] (the HUD's space), or null before it has moved over the canvas
+- `input.pinching` †: true while two fingers pinch (a game's own one-finger drag waits for it: the pinch is not a pan)
+- `input.pointer()` †: the pointer in screen pixels [x, y] (the HUD's space): the mouse's, or the pad's cursor while it is in use (padCursor); null before the mouse has moved over the canvas
 - `input.press(code)`: press a key or button code ('KeyJ', 'Mouse0', 'Pad0', 'Act:attack') as if the person did: scripted input, tests, bots
 - `input.pressed(a)`: true only during the first update step after the press (menus, jumps, one-shot actions)
 - `input.rebind(a, device, code)` †: bind action a to one code for a device ('keys' = keyboard and mouse, 'pad' = gamepad), in place of that device's codes: input.rebind('attack', 'keys', 'KeyF'). Returns null when done, the action that already uses the code (nothing changes: free it first), or 'reserved' for the codes the menus keep (Escape, Enter, F keys, Start, the d-pad). The arrow keys and the d-pad always move as well
@@ -311,15 +324,19 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `input.resetBindings()` †: forget the player's bindings: every action back to its preset's codes
 - `input.rumble(strength = .5, seconds = .15)` †: shake the gamepad: strength 0..1 for seconds (scaled by rumbleScale; nothing where the controller can't). Returns true when it rumbled
 - `input.screenPoint(cx, cy)` †: browser client coords -> screen pixels [x, y] (the HUD's space, with no camera), or null without a canvas
+- `input.secondTap()` †: [x, y] (screen pixels) in the step after a second finger tapped while another stayed down (the stick, a drag): a puzzle's turn under one thumb while the other steers; else null
 - `input.sequence(steps, o = {})` †: true on the step a sequence of inputs ends, each one after the last within window seconds (.5) of the first: input.sequence(['down', 'down+right', 'right', 'attack']). A step names actions joined by +: its directions are held exactly as it says (up, down, left, right; 'neutral' for none) as they change to that, its buttons pressed. A cheat code: input.sequence(['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'kick', 'attack'], { window: 3 })
+- `input.setPointer(x, y)` †: put the pad's cursor at [x, y] in screen pixels (a game's cycling through hotspots)
 - `input.stopRumble()` †: stop a rumble now (pause, focus lost, unplugged)
 - `input.suppress(a)` †: Suppress a held action until the next tick (a HUD widget owns the pointer this step).
 - `input.suppressCode(code)` †: A widget owns this button; other devices bound to the same action still work.
+- `input.swipe(take = false)`: a quick one-finger flick on the canvas (a touch screen): { dir: 'left' | 'right' | 'up' | 'down', x, y } (where it began, in screen pixels) during the step after the finger lifted, else null. take: true uses it up, so nothing else reads it this step. Swiping away is the touch standard's way out of what is temporary: E.Dialog skips its text, E.Menu cancels, game.note and the Shell's toast, card and screens go by themselves; a game's own canvas menu or banner reads it: if (input.swipe(true)) close(). A flick that begins on the move stick is the stick's: none here (E.Menu's cancel and E.Dialog's skip take it, where the game read no steer from the stick a moment before)
+- `input.swipeOn(el, fn)` †: a touch screen's flick on an element of the page's own (a dialog, a panel of HTML over the game): fn(dir) with 'left' | 'right' | 'up' | 'down', as swipe() reads one on the canvas. Returns a function that stops it
 - `input.tap(a)`: press an action for one update step, as a quick tap of its key (scripted input, tests, an AI): pressed() and down() are true in the next step, released() in the one after
-- `input.tick(dt)`: advance input by one step: read the gamepad and turn presses since the last step into this step's pressed() and released() (the engine calls it every step)
+- `input.tick(dt, own = dt)`: advance input by one step: read the gamepad and turn presses since the last step into this step's pressed() and released() (the engine calls it every step: dt its clock's step, game time; own the player's own, which moves the pad's cursor at any game speed)
 - `input.touchArea()` †: where the touch buttons cover the screen, in screen pixels { x0, y0, x1, y1 } (the same space as r.W and r.H), or null while none show: keep a prompt or a box clear of it (a bottom E.Dialog does by itself)
-- `input.touchButtons(actions, o = {})` †: On-screen buttons for phones and tablets (shown on touch screens; the player's settings can show them always or hide them, put them on the left, and size them): input.touchButtons(['jump', 'attack'], { labels: { jump: 'A', attack: 'B' }, force }). The other half of the screen is a move stick (past halfway it presses up, down, left and right too, as a d-pad does: menus and ladders). START is the corner's menu button, top right: it opens the menu, or pauses a pausable scene into it (without the corner a START button there starts a title and pauses, as a gamepad's Start)
-- `input.touchSet(a, label = null, show = true)` †: one touch button as the moment changes: its label (TALK beside someone, NEXT in a dialog; null: its own) and whether it shows (false: nothing for it to do here). Cheap to call every step: input.touchSet('confirm', near ? 'TALK' : null, near || talking)
+- `input.touchButtons(actions, o = {})` †: On-screen buttons for phones and tablets (shown on touch screens; the player's settings can show them always or hide them, put them on the left, and size them): input.touchButtons(['jump', 'attack'], { labels: { jump: 'A', attack: 'B' }, force, layout, slide }). layout: 'row' (the default; a row too long for the screen wraps upward), 'diamond' (up to four, as a pad's face: the actions in the order bottom, right, left, top), 'grid' (two columns), 'arc' (the first big in the corner, the rest round it, the circle widened so they never overlap); slide: true lets a finger slide from button to button (a fighter's punch to kick) instead of holding the first. The other half of the screen is a move stick (past halfway it presses up, down, left and right too, as a d-pad does: menus and ladders). START is the corner's menu button, top right: it opens the menu, or pauses a pausable scene into it (without the corner a START button there starts a title and pauses, as a gamepad's Start)
+- `input.touchSet(a, label = null, show = true)` †: one touch button as the moment changes: its label (TALK beside someone, NEXT in a dialog; null: its own) and whether it shows (false: nothing for it to do here). Cheap to call every step: input.touchSet('confirm', near ? 'TALK' : null, near || talking). In the row layout the others close up round a hidden one, so a button that comes and goes in play goes first in the row (the far end from the corner), where its coming and going moves no other under a thumb; one a thumb holds while another must not move (AIM and FIRE) stays shown and is relabelled instead
 - `input.unbind(a, device)` †: take away action a's codes for one device ('keys' or 'pad'); the arrow keys and d-pad stay on the moves
 - `input.use(map)`: switch key layout at runtime: input.use(E.Input.PLATFORMER) or input.use('SHMUP'). The player's own bindings (bindings, set by rebind() and the Controls screen) are laid over it. Every preset (E.Input.DEFAULT, PLATFORMER, THIRDPERSON, SHMUP) has the moves (up, down, left, right) and the menu's actions (start, pause, confirm, cancel). The keys held stay held (down() in the new layout, not pressed() again), and a press no step has seen counts in it
 - `input.value(a)` †: how far action a is pressed, 0 to 1: a gamepad button by its travel (the triggers, even short of a press), a stick's direction (PadAxisUp ..., or up / down / left / right on the touch stick) by its push, any other code held 1
@@ -328,22 +345,24 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `input.aimSource = 'move'` †: what aims right now: 'move' | 'mouse' | 'pad'
 - `input.clock = 0`: seconds of input time (the steps' dt added up)
 - `input.deadzone = .18`: how far a gamepad stick moves before it counts (0..0.8)
-- `input.glyphs = 'auto'`: the gamepad's button symbols for label(): 'auto' (from the controller's name) | 'xbox' | 'playstation' | 'nintendo' | 'generic' (positions)
+- `input.glyphs = 'playstation'`: the gamepad's button symbols for label(): 'playstation' (the default: the standard is a DualSense) | 'xbox' (the Controller setting's other choice) | 'auto' (from the controller's name) | 'nintendo' | 'generic' (positions)
 - `input.held`: the key and button codes down right now ('KeyD', 'Mouse0', 'Pad0', 'Act:jump')
 - `input.invertMoveX`, `input.invertMoveY = false` †: the move stick turned round (the Controller settings)
 - `input.keysTo = null` †: the other players' inputs the keyboard's codes go to as well (players sharing it, each with half its keys: game.players)
-- `input.lastDevice = 'keyboard'`: 'keyboard' | 'mouse' | 'gamepad' | 'touch', the last one used (show the right button prompts)
+- `input.lastDevice`: 'keyboard' | 'mouse' | 'gamepad' | 'touch', the last one used (show the right button prompts)
 - `input.map`: each action's codes ({ jump: ['Space', 'Pad0', 'Act:jump'] }); every action also answers to 'Act:<name>' (DOM buttons with data-act, tap, hold)
 - `input.mouse`: { cx, cy } its page position, active once it has moved over the canvas, t the input clock when it last moved
 - `input.names = null` †: the actions' names on the Controls screen ({ attack: 'Sword' }; false hides one from rebinding: the game's menu.controls); onBindings(b): called with the player's new bindings (the game saves and applies them)
 - `input.pad = 'any'` †: the gamepad this input reads: 'any' (the first connected one another player hasn't: player 1's), an index (a joined player's own), or null (none)
 - `input.padAim = null` †: its right stick, or null when centered
 - `input.padAxes = []` †: the gamepad's raw axes
+- `input.padCursor = false` †: true gives the gamepad a cursor (a game the mouse plays: point-and-click, strategy): while the pad is the device in use, the left stick moves pointer(), ✕ clicks there (clicked()), the engine draws it; a scene's cursor: true sets it. setPointer(x, y) puts it somewhere, cursorSnap(points, radius) eases it onto things
 - `input.padId = ''`, `input.padIndex = null`: the gamepad in use (null and '' without one)
 - `input.padLost = false`: true for the step after the gamepad in use was unplugged (a pausable scene pauses)
 - `input.padMove = [0, 0]`: the gamepad's left stick after the dead zone
 - `input.padPrev = []`: which gamepad buttons were down at the last step
 - `input.padValues = []` †: each gamepad button's travel, 0 to 1 (the triggers; input.value reads them)
+- `input.pinches = false` †: true reads a pinch (zoom()) even where the scene doesn't zoom the camera: a game with a zoom of its own
 - `input.preset` †: the layout last given to use() (E.Input.DEFAULT, PLATFORMER, SHMUP or your own)
 - `input.rumbleScale = .6` †: vibration strength 0..1 (0 = off; game.settings.rumble sets it)
 - `input.screen`: the game's screen (mouse positions are read through it)
@@ -356,10 +375,13 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `input.stickSide = 'left'` †: 'left' or 'right', the half of the screen the stick lives on
 - `input.touchEnabled = true` †: false turns the touch stick off
 - `input.zones = null` †: areas of the screen a finger holds an action down in, [{ x0, y0, x1, y1, act }] (fractions of the canvas, 0..1; the first that holds the finger wins), or null: a pinball's two halves, a rhythm game's lanes. A finger landing in one presses act until it lifts (several fingers, several zones), and starts no stick
+- `E.assist`: the touch standard's assists (docs/CONTROLS.md): what makes up for a thumb on glass. Gate each on input.assist, so a gamepad, a keyboard or a mouse plays as before. Targets are { x, y } objects (bodies, foes) or [x, y] pairs, in the same space as the point given (world units, or screen pixels)
+- `E.assist.aim(x, y, dx, dy, targets, o = {})`: aim assist: the direction (dx, dy) from (x, y) turned onto the target that lies nearest it within cone radians either side (default .35, about 20 degrees) and range, as a unit vector [dx, dy]; the direction given, made a unit, when none does (or [0, 0] for none). o: { cone, range }
+- `E.assist.nearest(x, y, targets, range = Infinity)`: the target nearest (x, y) within range, or null: nearest(hero.x, hero.y, foes, 120) (a target with dead or hp <= 0 is skipped)
 
 ## 6. Pixel fonts
 
-- `E.font`: Pixel fonts. 'normal' (default) is a 5x7 proportional font with lower case; 'tiny' is the 3x5 upper-case font. text(g, str, x, y, color, opts) where opts is an outline color, false, or { font: 'normal' | 'tiny', outline: '#0b0814' | false, shadow: '#000' (1 px drop shadow), gradient: ['#fff', '#8ad'] (top to bottom), scale: 1, align: 'left' | 'center' | 'right', wrap: maxWidthPx, lineGap } '\n' starts a new line. Returns { w, h } of the drawn block. title(...) draws big logo text. A letter the font lacks (Chinese, Cyrillic, Arabic, Hindi ...) is drawn with the device's font, a run at a time (section 6b): a line with letters written right to left is drawn whole, and in a box (wrap) starts at its right edge; in a language whose text needs the device's font (E.lang.big) lines are taller, to fit it.
+- `E.font`: Pixel fonts. 'normal' (default) is a 5x7 proportional font with lower case; 'tiny' is the 3x5 upper-case font. text(g, str, x, y, color, opts) where opts is an outline color, false, or { font: 'normal' | 'tiny', outline: '#0b0814' | false, shadow: '#000' (1 px drop shadow), gradient: ['#fff', '#8ad'] (top to bottom), scale: 1, align: 'left' | 'center' | 'right', wrap: maxWidthPx, lineGap, glyphs: false (✕ ○ □ △ in the text's colour, not the PlayStation buttons' own: prompts from input.label() draw them in theirs) } '\n' starts a new line. Returns { w, h } of the drawn block. title(...) draws big logo text. A letter the font lacks (Chinese, Cyrillic, Arabic, Hindi ...) is drawn with the device's font, a run at a time (section 6b): a line with letters written right to left is drawn whole, and in a box (wrap) starts at its right edge; in a language whose text needs the device's font (E.lang.big) lines are taller, to fit it.
 - `E.font.covers(s, o)`: true when the font draws every letter of s itself (none from the device's font). opts: { font }
 - `E.font.default` †: the font used when none is named: 'normal' (5 x 7) or 'tiny' (3 x 5)
 - `E.font.height(lines = 1, o, lineGap)`: the height in pixels of that many lines (with o's scale and font, and lineGap between them)
@@ -386,6 +408,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `E.lang.fake(line, max, code = this.code)`: a test language's line, made from the game's own before its blanks are filled: accented and longer in brackets (en-XA, exactly max wide when there is one), Chinese characters without spaces (zh-XC), Arabic letters (ar-XB)
 - `E.lang.fillPage(root = typeof document !== 'undefined' ? document : null)`: HTML in the page with data-line="id" gets its line (and the direction); call it once the page has loaded
 - `E.lang.has(id)`: true when the game's lines (or the engine's) have this id
+- `E.lang.keys(text)`: text a game draws itself (not a line) with its {key:action} tags filled: E.font.text(g, E.lang.keys('{key:jump} to jump'), ...) shows the player's own key or button for it, on the device used last
 - `E.lang.letters(s)`: whole letters in s, tags left out (a Chinese, Japanese or Korean character is one)
 - `E.lang.list(a, o)`: a list joined in the player's language: list(['Pip', 'Vex', 'Lynx']) is 'Pip, Vex, and Lynx' in English
 - `E.lang.load(o)`: read the page's two blocks and choose the language (the first E.t does it; call it again after changing them). o, in place of the page and the address (Node, tests): { lines: a game-lines object, translations, lang }
@@ -462,7 +485,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `r.groundDisc(x, y, rad, color, alpha = 1, z = 0)`: a dithered disc lying on the ground (radius in world units, z its height): shadows, auras, area attacks
 - `r.groundPts(x, y, rad, n = 18, z = 0)`: n screen points round a circle of radius rad on the ground at (x, y), height z: the outline of a ring or a fan
 - `r.groundRing(x, y, rad, color, alpha = 1, z = 0)`: a ring lying on the ground (radius in world units)
-- `r.marker(x, y, z = 0, o = {})`: an objective marker over a world point: a bobbing diamond (and its label) while it is on screen, an arrow at the screen's edge pointing to it while it is off (offscreen: false hides it then). o: { label, color: '#ffd040', offscreen: 'arrow' }
+- `r.marker(x, y, z = 0, o = {})`: an objective marker over a world point: a bobbing diamond (and its label) while it is on screen, an arrow at the screen's edge pointing to it while it is off (offscreen: false hides it then). o: { label, color: '#ffd040', offscreen: 'arrow', font: 'tiny' (the label's; 'normal' reads from a sofa) }
 - `r.overlay(fn)`: draw fn(g) on top of everything, in screen pixels (HUD, dialog, menus)
 - `r.pick(sx, sy)` †: what was drawn under a screen point (the HUD's pixels: input.clicked(), input.pointer()) in the last frame, front to back: the pick values of the actors, sprites, props and queued draws given one (r.actor(x, y, z, fn, { pick: unit })), each where its pixels went (an actor's drawn bounds; others' box, or a body's size round its point). [] for none
 - `r.ppu` †: pixels per world unit on the ground here: the view's scale times the zoom (iso 1.41, the others 1.5, overhead 1, at zoom 1). Rigs, maps and props grow with it; a sprite's pixel is a screen pixel at zoom 1 unless drawn with world: true
@@ -515,7 +538,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `game.after(seconds, fn, o = {})`: run fn once after `seconds` of game time. Cleared on scene change, unless { keep: true } (a site's clock, a watcher of the whole game: it outlives scenes, as a kept tween does). Returns { cancel() }
 - `game.allowJoin(o = {})` †: let players join, up to max (2..4): Start on a gamepad no one holds, or 2 on the keyboard (o.keys: false not); onJoin (input, number) as each does. allowJoin(false) closes it (the names split and join are String's and Array's)
 - `game.back()`: a step back, as a phone's back gesture asks for (the engine calls it for one; a back button of the game's own can): the open menu screen goes back one; else the scene's own back() takes it (it returns true when it did); else a scene in play pauses into the menu, and a paused one goes on. Returns false where there is nowhere to go (a title)
-- `game.cornerArea()` †: where the corner's buttons (menu and full screen, top right; the touch START) cover the screen, in screen pixels { x0, y0, x1, y1 } (r.W and r.H's space), or null while none show: keep a HUD clear of it
+- `game.cornerArea(o)` †: where the corner's buttons (menu and full screen, top right; the touch START) cover the screen, in screen pixels { x0, y0, x1, y1 } (r.W and r.H's space), or null while none show: keep a HUD clear of it. o: { pinned: true } only where the menu button stays in play (a touch screen), so a HUD doesn't jump as the mouse nears the top
 - `game.dispose()`: end the game for good: stop the loop and remove everything the engine added to the page (its listeners on the window, the document, the canvas and the buttons, the touch controls, the GPU lighting's canvas) and close the sound. Tests and tools that make many games call it; the canvas stays
 - `game.enableGPU(o = {})` †: turn on WebGPU lighting: where it can't draw (no WebGPU, a side view) the canvas lighting stands in, with its own ambient (game.lights.ambient) and the same lights. opts: { map, bands, ambient, fallback, ... }
 - `game.every(seconds, fn, o = {})`: run fn every `seconds` of game time. Cleared on scene change, unless { keep: true }. Returns { cancel() }
@@ -523,10 +546,11 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `game.flash(color = '#ffffff', seconds = .12, strength = 1)`: flash the whole screen with a color for `seconds` (dithered fade out): hits, explosions, lightning. Shorter when reduceMotion, dimmer by the player's settings.flashes
 - `game.focus(x, y, z = 0)`: camera follows this world point. Side-scrollers: game.focus(x, 0, z)
 - `game.follow(target, o = {})`: keep the camera on an object automatically (instead of calling focus every update). opts: { z: extra height to look at (default 16), lead: look ahead in the facing / moving direction }. follow(null) stops.
-- `game.freeze(s)`: hit-stop: the game stands still for s seconds (.04-.08 for a hit); input still ticks
+- `game.freeze(s)`: hit-stop: the game stands still for s seconds (.04-.08 for a hit); input still ticks, and a key, button or click pressed or let go in it is pressed(), released() or clicked() on the first step after it, once
 - `game.go(name, data, o = {})`: switch scene: game.go('play', { level: 2 }). It fades through black (dithered) unless opts.fade is 0 (a cut) or another number of seconds; opts.fade can name a transition instead: 'black', 'white', 'wipe', 'iris', 'mosaic', 'swirl' or 'dissolve', each way taking opts.seconds (.4), round opts.at (iris and swirl: a world point { x, y, z }, which each scene's camera places, or [x, y] on the screen; its centre by default). With reduce motion each is a plain fade
 - `game.hitFx(x, y, z, o = {})`: everything a good hit needs in one call: hit-stop, shake, an impact star, sparks along the hit direction, a sound, a damage number and a rumble on a gamepad. hitFx(x, y, z, { power: 1, angle, damage, color, sound: 'hit', rumble: true })
 - `game.hook(kind, fn)` †: a function of the game's own on the engine's clock: kind 'input' fn(dt) every step, paused or not, after the input is read (a host's guard, an idle timer); 'step' fn(dt) every update step in play, before the scene's update (an attract mode's watcher); 'enter' fn(name, data) as a scene starts. Returns a function that removes it
+- `game.joinPrompt()` †: how a player joins, in the player's own words and symbols: 'Press Options on a controller, or 2 on the keyboard' (Menu with Xbox symbols; only the controller where allowJoin's keys are off). A join screen's line, with no START or 2 written into it
 - `game.menu(name, o)`: open the menu (the corner's menu button and the touch START do it): a pausable scene (or a game started without scenes) pauses on its pause screen; any other scene, a title, waits under the settings. menu('settings') or menu('controls') opens that screen. Without a menu (menu: false, or the agent edition) it pauses a scene in play. o: { pause: false } opens it over a world that keeps stepping, as game.live does for every pause. Returns true when a menu opened
 - `game.mouseGround()`: the mouse's point on the ground: [x, y] in world units (an array, not { x, y }), or null with no mouse over the canvas
 - `game.nextView(dir = 1)`: cycle through game.views (or every view): bind it to a key for players who like to switch
@@ -546,15 +570,15 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `game.shaking` †: how hard the screen shakes now (0 still, up to 10): shake() adds to it and it dies away. A camera of the game's own (a 3D world's) shakes by it
 - `game.splitScreen(n, o = {})` †: split the screen into n viewports (2 to 4; 0 or 1: one screen again), o: { layout: 'auto' (side by side on a wide screen, stacked on a tall one; a grid for 3 or 4) | 'columns' | 'rows' | 'grid', follow: [targets], z: 16, gap: 1 }
 - `game.start(hooks)`: Start the loop. Either one scene: game.start({ update(dt), draw(r) }) or several: game.start({ scenes: { title: {...}, play: {...} }, scene: 'title' }) A scene is { enter(data), exit(), update(dt), draw(r), back(), pausable, view, views, input, res, expand, touch, camera } (all optional). start() with nothing resumes a stopped loop. A headless game, or one made with loop: false, runs only by advance().
-- `game.start({ view, views, input, res, expand, touch })`: a scene's, applied when it starts: input ('PLATFORMER'), res ('snes'), expand (true), touch (['jump', 'attack']); res and expand stay until another scene sets them
-- `game.start({ back })`: a scene's back() takes a phone's back gesture (game.back()) first: return true when it went back somewhere (a sub-menu closed)
+- `game.start({ view, views, input, res, expand, touch, cursor })`: a scene's, applied when it starts: input ('PLATFORMER'), res ('snes'), expand (true), touch (['jump', 'attack'], or { buttons, layout: 'diamond', slide: true }: touchButtons' options), cursor (true: the pad's cursor, input.padCursor); res and expand stay until another scene sets them
+- `game.start({ back })`: a scene's back() takes a phone's back gesture (game.back()) first: return true when it went back somewhere (a sub-menu closed); escape: 'back' lets Escape ask it first too, before the pause (a PC's Esc closes the open window)
 - `game.start({ camera })`: a scene's { zoom: [.75, 2], start: 1, tall: 1.5, wheel: true }: the player zooms the camera within zoom (the wheel, - and =, a pinch, Settings, Camera zoom: theirs, kept, on top of the game's; false or none: they can't; a function of the game: a range per screen shape, g => [g.upright ? 1 : .85, 2]), from start, the zoom it starts at (tall: on a screen held upright, game.upright; 1 without); wheel: false leaves the mouse wheel to the game
 - `game.start({ boot })`: { title, version, steps: [[label, fn]], messages, min, checks, accent } runs the boot first (section 10c): the steps one a frame behind the boot screen (all at once when headless or loop: false); boot: false hides a splash
 - `game.stop()`: stop the loop; the game keeps its state, and start() resumes it
 - `game.tween(target, to, seconds, o)` †: ease target's numbers to new values over seconds of game time: game.tween(door, { y: 40 }, .5, { ease: 'outBack', delay, repeat (more plays; -1 forever), yoyo (every other play runs back), onDone(target), keep (outlive the scene) }). ease: a name in E.ease ('outQuad' by default) or a function of u 0..1. It starts from the values the target has once its delay is over. Returns the Tween: tween.done, tween.cancel()
 - `game.upright`: true while the game's screen (r.W x r.H) is upright, taller than 1.3 times its width: a phone held upright, with expand: true (a fixed res keeps its own shape on any phone, so it is never upright there). A scene's camera.tall zoom applies then: it zooms a tall picture in to fill it
 - `game.viewports` †: a split screen's viewports ({ i, x, y, w, h, cam, focus(x, y, z), follow(target, { z }): game.splitScreen), or [] on one screen
-- `game.zoomBy(k)` †: the player zooms the camera by a factor (1.1: 10% closer, .9: farther), as the wheel, - and = and a pinch do (a zoom button of the game's own can): within the scene's camera.zoom range, kept as their setting (settings.zoom, on top of the game's zoom), and noted at the top of the screen ('ZOOM 1.65x': the number a scene's camera.start takes). Does nothing where the scene doesn't let the player zoom. Returns the zoom
+- `game.zoomBy(k, at = null)` †: the player zooms the camera by a factor (1.1: 10% closer, .9: farther), as the wheel, - and = and a pinch do (a zoom button of the game's own can): within the scene's camera.zoom range, kept as their setting (settings.zoom, on top of the game's zoom), and noted at the top of the screen ('ZOOM 1.65x': the number a scene's camera.start takes). Does nothing where the scene doesn't let the player zoom. at: the screen point [x, y] a free camera keeps still (the wheel's pointer, a pinch's middle), the screen's middle when left out (a pad's trigger, a button). Returns the zoom
 - `game.zoomRange()` †: the zooms the player may take the camera to here, [min, max] (the scene's camera.zoom, or the game's; a function of the game gives one per screen shape or level), or null where they can't (camera.zoom false or none)
 - `game.alpha = .5`: the fraction of a fixed step (0..1) of real time not yet run: interpolate drawing with it if motion must be smooth at any refresh rate. The accumulator starts half a step in, so frame times that wobble keep a steady step count
 - `game.audio`: chip-sound synthesizer: game.audio.sfx('jump'), game.audio.music(song)
@@ -1102,7 +1126,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 
 - `E.note(n)`: note name -> frequency: E.note('A4') = 440, E.note('C#5'), E.note('Bb2'). Numbers pass through
 - `E.songs: title, adventure, dungeon, boss, victory`: ready-made chiptune loops (original compositions). game.audio.music('adventure')
-- `game.audio.applyVolume()`: apply volume, musicVolume, sfxVolume and mute after setting them directly (setVolume and mute call it)
+- `game.audio.applyVolume()`: apply volume, musicVolume, sfxVolume and mute after setting them directly (setVolume and mute call it). Inside 52in1 (window.AIHubSettings) the music is also times its Music volume and every other sound its Sound effects volume, again on its change event; the hub applies its master volume itself
 - `game.audio.at(step, fn)` †: call fn(step) on the update step the music reaches step (counted from its start, on as it loops); the song's change cancels it. Returns { cancel() }
 - `game.audio.bus(name = 'sfx')`: a bus for a sound of the game's own (Web Audio nodes it makes on audio.ctx: a babble voice, a loop, an instrument) to connect to, so it follows the volume, the mute and the player's settings: 'sfx', 'music', 'voice' (its level is voiceVolume) or 'master'. Returns a GainNode, or null where there is no sound (headless, no Web Audio)
 - `game.audio.calibrate()` †: the audio offset's calibration: a click on each beat (100 bpm, the first of a bar higher) as the music; tap(time) on each one heard (an event's timeStamp, or nothing: this update step). After 8 taps, result is the offset to set (ms: settings.audioOffset) and done is true; taps go on refining it. stop() puts the music back
@@ -1116,7 +1140,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `game.audio.pos` †: where the music is, on the game's clock (headless too): { t: seconds since it started, step (from 0, counting on as it loops), beat, bar (four beats), at (the step in its loop), loop (times round), bpm, layers (each track's volume), playing }
 - `game.audio.ready`: true once the browser lets the game make sound
 - `game.audio.setVolume(v)`: set the master volume, 0..1
-- `game.audio.sfx(what, o = {})`: Play a sound effect: a preset name ('jump', 'coin', 'hit', 'explode', ...), a voice object, or a list of voices. opts: { vol: 0..1, pitch: multiplier, vary: random pitch spread (default 0.03), step: a step of the music playing (it sounds on that step of the music clock, scheduled with the music: a rhythm game's calls and claps), pan: -1 (left) .. 1 (right), loop: true (it sounds on until stopped: an engine, rain; through the effects' bus, so it follows the volume and the mute) }. Returns its handle: { stop(fade .03), set({ pan, vol }), playing, pan }: a handle that does nothing when nothing plays (headless, before the first key, an unknown name)
+- `game.audio.sfx(what, o = {})`: Play a sound effect: a preset name ('jump', 'coin', 'hit', 'explode', ...), a voice object, or a list of voices. opts: { vol: 0..1, pitch: multiplier, vary: random pitch spread (default 0.03), step: a step of the music playing (it sounds on that step of the music clock, scheduled with the music: a rhythm game's calls and claps), pan: -1 (left) .. 1 (right), loop: true (it sounds on until stopped: an engine, rain; through the effects' bus, so it follows the volume and the mute), bus: an AudioNode on audio.ctx to play it into instead of the effects' bus (a speaker of the game's own: the dualsense module's controller speaker) }. Returns its handle: { stop(fade .03), set({ pan, vol }), playing, pan }: a handle that does nothing when nothing plays (headless, before the first key, an unknown name)
 - `game.audio.sting(song, o = {})` †: play a short song once over the music (a goal's jingle): o.at 'now', 'beat' or 'bar' (on the music's next beat or bar), o.duck (the music's volume under it, .4)
 - `game.audio.stopMusic(fade)`: stop the music (it fades out over fade seconds, .06 by default)
 - `game.audio.tempo(bpm)` †: change the music's tempo as it plays (hurry up!): where it is stays, the steps after come at the new bpm
@@ -1189,7 +1213,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `talk.vars = null`: the values {$name} in the text reads (say's vars first)
 - `talk.voice = 'text'`: the sound effect each letter blips ('text'; null for silence), or a function (letter, index, dialog) called once for each letter as it types (a babble voice: Animalese; dialog.name is the speaker)
 - `talk.width = 0`: the box's width in pixels (320 at most by default, the screen's less 12 at most)
-- `new E.Menu(game, items, o = {}) → menu`: Menu with a cursor (title screens, pause menus, shops, battle commands). const menu = new E.Menu(game, ['START', 'OPTIONS', { label: 'CONTINUE', disabled: !save }], { onPick(i, item) {...}, onCancel() {...} }); update: menu.update(dt) draw: menu.draw(r) opts: { x: 'center' | px, y: 'center' | px, title, box: true, color, pick: '#ffd36a', columns: 1 }
+- `new E.Menu(game, items, o = {}) → menu`: Menu with a cursor (title screens, pause menus, shops, battle commands). const menu = new E.Menu(game, ['START', 'OPTIONS', { label: 'CONTINUE', disabled: !save }], { onPick(i, item) {...}, onCancel() {...} }); update: menu.update(dt) draw: menu.draw(r) opts: { x: 'center' | px, y: 'center' | px, title, box: true, color, pick: '#ffd36a', columns: 1 } By touch its rows are a thumb's size (44 CSS px each way) and it stays on the screen, a list too long for it scrolling under a finger.
 - `menu.draw(r)`: draw it to the overlay
 - `menu.rowAt(i)` †: entry i's box on the screen, [x, y, w, h] in screen pixels: where a click or tap picks it (a test's feed('down') and feed('up') there); null while it is scrolled out of view
 - `menu.selected`: the entry under the cursor
@@ -1207,6 +1231,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `menu.onMove = null`: called (i, item) when the cursor moves
 - `menu.onPick = null`: called (i, item) on confirm
 - `menu.pick = '#ffd36a'`: the color of the one under the cursor
+- `menu.pointer = true` †: false, the mouse and taps leave it alone (a menu read here but drawn by the game somewhere else)
 - `menu.rows = 0` †: at most that many entries shown, the list scrolling under its cursor (0: all)
 - `menu.scale = 1` †: its text and rows that many times (2, 3: across a room on a TV)
 - `menu.sound = true`: false silences it
@@ -1221,12 +1246,12 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 ## 21d. Shell
 
 - `new E.Shell(game, o = {}) → shell`: new E.Shell(game, { theme, screens: { name: spec }, settings: { items, onChange(settings, key) }, store: 'shell-settings', meters: .125, standard: true }): an HTML interface over the game (see the section's header)
-- `new E.Shell({ theme })`: CSS variables (ink, paper, accent, muted, danger, line, font: a family, titleFont), and scale: the whole interface that many times (a number, or a function of the window) for a TV across a room; tv: true picks one by the window's width (14 px text at 875 px, up to 30 at 1,875)
+- `new E.Shell({ theme })`: CSS variables (ink, paper, accent, muted, danger, line, font: a family, titleFont), and scale: the whole interface that many times (a number, or a function of the window). By default it grows with the window for a TV across a room (14 px text up to 875 px wide, 30 at 1,875: the 10-foot standard); tv: true starts at 18 px, tv: false keeps it at 14
 - `new E.Shell({ screens })`: specs ui.show(name) starts from (the pause screen follows game.paused; screens: { pause: false } leaves it out)
 - `new E.Shell({ settings })`: settings.items: the game's own settings, { key, label, type: 'toggle' | 'slider' | 'select', min, max, step, options, value } (kept in game.settings, beside the standard ones)
 - `new E.Shell({ store, meters })`: store: where an older version saved them; meters: meters per world unit for distances
 - `new E.Shell({ standard })`: false leaves out the standard menu (the pause screen's Settings, Controls, Full screen and Quit, and the settings' groups)
-- `shell.back()` †: what cancel does: the screen's own back(), or close it (back to the screen under it; closing the pause screen resumes)
+- `shell.back()` †: what cancel does: the screen's own back(), or close it (back to the screen under it; closing the pause screen resumes). Called from inside the screen's own back(), it closes the screen: back: () => { tidy(); shell.back(); }
 - `shell.dispose()` †: take its elements away and let go of the game (game.dispose() does it)
 - `shell.hide()` †: close every screen (and resume, when the menu paused the game)
 - `shell.hud(st = {})` †: the HUD, from this step's state (call it every step; a piece left out is hidden, and only what changed is redrawn)
@@ -1234,16 +1259,16 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `shell.hud({ status, place, tip })` †: status: 'UNSEEN' or { text, color }; place: 'The Old Harbour'; tip: 'text' or { title, text }
 - `shell.hud({ bars, counts })` †: bars: [{ label, value, max, kind: 'bar' | 'pips', color }] (health, stamina, a meter); counts: [[label, value]]
 - `shell.hud({ prompt })` †: { key: 'E' (or act: 'interact': its key on the player's device), label, hint, progress: 0..1 }
-- `shell.hud({ keys, buttons })` †: keys: [['WASD', 'Move'], ...] (hidden on touch screens); buttons: [[label, fn or action]] (top right: pause and map where there is no Escape key)
+- `shell.hud({ keys, buttons })` †: keys: [['WASD', 'Move'], [{ act: 'jump' }, 'Jump'], ...] (an act: its key or button on the device in use, as a chip; hidden on touch screens); buttons: [[label, fn or action]] (top right: pause and map where there is no Escape key)
 - `shell.hud({ minimap })` †: { map, at (with facing), markers: [{ x, y, kind: 'dot' | 'diamond' | 'ring' | 'cross', color }], onClick(x, y) (the world point clicked), fog (an E.Fog: unseen cells black, seen ones dim), camera: true (the ground the screen shows) }
 - `shell.screen` †: the name of the open screen ('pause', 'settings', 'controls', ...), or null while the game plays
 - `shell.settings` †: the player's settings: game.settings (the standard ones and the game's own, by key)
-- `shell.show(name, spec = {})` †: open a screen: 'title' | 'pause' | 'settings' | 'help' | 'results' | 'map' or a name of your own, from spec over o.screens[name]. A spec: { kicker, title, text (strings or functions), actions: [[label, fn] or { label, fn, act, primary, disabled }], back (fn for cancel), rows: ['glyphs', 'invertY', '#A heading'] (settings' rows, changed as on the settings screen) }. From another screen it stacks (back() returns); shown again, it updates (the new spec over the old). 'settings' takes its items
+- `shell.show(name, spec = {})` †: open a screen: 'title' | 'pause' | 'settings' | 'help' | 'results' | 'map' or a name of your own, from spec over o.screens[name]. A spec: { kicker, title, text (strings or functions), actions: [[label, fn] or { label, fn, act, primary, disabled }], back (fn for cancel; shell.back() in it closes the screen), rows: ['glyphs', 'invertY', '#A heading'] (settings' rows, changed as on the settings screen) }. From another screen it stacks (back() returns); shown again, it updates in place (the new spec over the old; the focus stays). 'settings' takes its items
 - `shell.show('title')` †: { name, subtitle, meta: [...], footer }
 - `shell.show('help')` †: { keys: [[key, what]], sections: [[heading, text]] }
 - `shell.show('results')` †: { emblem, stats: [[value, label]], medals: [[label, earned]] }
 - `shell.show('map')` †: { map, at, markers (a list or a function), labels: [[text, x, y]], onPick(x, y) }
-- `shell.toast(title, text = '', seconds = 4)` †: a message that slides in at the top for a few seconds
+- `shell.toast(title, text = '', seconds = 4)` †: a message that slides in at the top for a few seconds (on a screen 640 px wide or less, up from the bottom: above the touch buttons, the card and the minimap, or beside them, as every piece at the bottom stands)
 - `shell.tutorial(title, text = '', seconds = 15)` †: a tutorial card (bottom left, dismissable) for some seconds; tutorial(null) takes it away
 - `shell.root = null` †: game: the game it is over; o: its options; root: its DOM element (null in a headless game)
 
@@ -1275,6 +1300,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `E.session.record(on)` †: turn recording on or off for the next page loads (each load is a session of its own)
 - `E.session.recording` †: true while this page load is recorded
 - `E.session.replaying` †: true while it is a replay
+- `E.session.stream(name, v)` †: a value the game reads from outside the page's events (a DualSense's motion, over WebHID or from 52in1): stream(name, value) returns value; while recording it is kept when it changes, and in a replay the recorded one comes back, read by read, as the gamepads' readings do. Call it once a step, recording or not, so the reads line up
 - `E.session.wanted()` †: true when recording is on for page loads (record(true))
 
 ## Module arcade: the coin-op's frame: scores, high-score tables and initials, lives, credits, turns, cards, the attract mode (engine/modules/arcade.js)
@@ -1286,7 +1312,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `arcade.carding`: is a card up? (hold play while it is)
 - `arcade.clear()`: take every card and word down
 - `arcade.coin()`: add a coin (credits on); returns the credits
-- `arcade.continue(seconds = 10, done)`: a continue: CONTINUE? counts down seconds; start, confirm or a tap continues (with the credits it takes): every player's lives back, the scores kept, done(true); at zero, done(false)
+- `arcade.continue(seconds = 10, done)`: a continue: CONTINUE? counts down seconds; start, confirm or a tap continues (with the credits it takes): every player's lives back, the scores kept, done(true); at zero, or cancel or a flick once it has been up half a second (a bomb button mashed as the last life went is not a no), done(false)
 - `arcade.continuing`: is the continue counting down?
 - `arcade.die()`: a life lost: 'again' (lives left), 'next' (the other player's turn) or 'over' (none left for anyone)
 - `arcade.draw(r, box)`: the frame over the game, after its drawing: the HUD (o.hud: 1UP, HI, 2UP in a row) along the top of box [x, y, w, h] (the playfield; the screen when none), the lives along its foot, the cards, DEMO, the continue and the entry
@@ -1380,12 +1406,13 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `car.vx`, `car.vy`: its speed on the ground (E.Body's): along its heading and the slide
 - `new E.Race(o = {}) → race`: new E.Race({ path, laps, checkpoints, countdown, width, items }): a race round a closed path (the manual)
 - `race.add(car, o = {})`: a racer: its car, o.name, o.input (a player's controls) or o.ai ({ skill, rubber, lane }); returns it
-- `race.box(x, y)`: an item box at (x, y): a racer that drives through it gets an item (when it holds none)
+- `race.box(x, y, z)`: an item box at (x, y) (z: its pass, where a track with heights crosses itself): a racer that drives through it gets an item (when it holds none)
 - `race.drive(R, dt)`: a racer's way round: the intent race.update gives an AI racer's car (look ahead along the line, bends, overtakes, unsticking, the rubber band)
-- `race.grid(n)`: the start: n places behind the line, two by two, facing along it: [{ x, y, angle }]
+- `race.grid(n)`: the start: n places behind the line, two by two, facing along it: [{ x, y, z (the line's, with heights), angle }]
 - `race.hud(r, R, o = {})`: the standard HUD for a racer, in its viewport: place, lap, time, item, the countdown, WRONG WAY, FINISH (o.color; o.right: the x its right-hand text ends before, clear of a corner button)
 - `race.update(dt, map)`: one step: the countdown, every car, bumps, items, progress, laps, wrong way, places, the finish
 - `race.use(R)`: fire a racer's item: boost (now), shot (ahead along its heading), hazard (behind it)
+- `race.wantsItem(R, k)`: would a driver use racer R's item now (the CPU's own test: a boost on a straight, a shot with a car ahead, a hazard with one behind)? A touch assist uses it to fire the player's item by itself. k: the bend ahead (the CPU's own)
 - `race.boxes = []`, `race.hazards = []`, `race.shots = []`: the items on the track
 - `race.go = false`: racing (the countdown over)
 - `race.o`: its options
@@ -1395,6 +1422,12 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `race.results = []`: the racers as they finished
 - `race.t`: seconds since GO (- before it)
 
+## Module dualsense: a DualSense's extras: light bar, adaptive triggers, gyro aim, touchpad, speaker and mic (engine/modules/dualsense.js)
+
+- `E.DualSense` †: attach(game, o) gives a game its DualSense extras (the manual above); effect(e) a trigger effect's bytes
+- `E.DualSense.attach(game, o = {})` †: the extras a game uses: one DualSense object per game, its rows in the settings (the manual above)
+- `E.DualSense.effect(e)` †: a trigger effect's 11 bytes (null, { resist }, { weapon }, { pulse }), as the output report carries it: for a tool or a test
+
 ## Module fight: one-on-one fighting: fighters with frame data, guards, throws, specials, a meter; rounds; a CPU; training (engine/modules/fight.js)
 
 - `E.FIGHT_KEYS: up, down, left, right, lp, hp, lk, hk, start, pause, confirm, cancel` †: the fighting preset (a scene's input): the moves and menu keys of E.Input.DEFAULT, light and heavy punch (U, I; a pad's X, Y), light and heavy kick (J, K; A, B)
@@ -1403,7 +1436,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `fightai.level` †: how well it fights (1 to 8)
 - `fightai.react` †: seconds before it sees what its foe does
 - `fightai.rng` †: its own randomness (the seed's: the same match each time)
-- `new E.FightSelect(game, o = {}) → fightselect` †: new E.FightSelect(game, { roster: [{ id, name, rig, about }], inputs: [p1, p2 or null], cpu: [false, true], seed, onDone: ids => {} }): a character select
+- `new E.FightSelect(game, o = {}) → fightselect` †: new E.FightSelect(game, { roster: [{ id, name, rig, about }], inputs: [p1, p2 or null], cpu: [false, true], seed, onDone: ids => {}, onBack }): a character select (onBack: on a sideways swipe)
 - `fightselect.draw(r)` †: draw the roster, the cursors and each side's fighter large
 - `fightselect.update(dt)` †: move the cursors, take the picks; onDone(ids) once both have one
 - `fightselect.at` †: each side's cursor
@@ -1546,25 +1579,45 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `turns.sides`: the sides in their order (phase; null: as the actors have them)
 - `E.tint(r, cells, color, alpha = .4, T = 16, height = null)`: tints on cells' tops: E.tint(r, cells ([[cx, cy], ...]), color, alpha = .4, T = 16, height(cx, cy) = 0): a move range, a path, an attack's reach, drawn on the floor (decals) where height is 0; on a raised top (a TileMap wall's) it sorts with the map: over that top, under whoever stands on it, behind what is in front
 
+## Module mesh: low-poly models of flat-shaded polygons, drawn crisp through any camera's projection (engine/modules/mesh.js)
+
+- `new E.Mesh(parts = []) → mesh`: new E.Mesh(parts): a model of flat-shaded faces (the manual above)
+- `E.Mesh.shade()`: the shading draw uses: E.shade's step, cached (a color lightened or darkened by a, -1..1)
+- `mesh.at(lx, ly, lz, o = {})`: a point of the model (its own units) in the world, for the place and turn draw is given (o: x, y, z, yaw, pitch, roll, scale)
+- `mesh.draw(g, project, o = {})`: draw it through project(x, y, z) -> [sx, sy, k] (or null: that face is left out) for o (the manual above); returns how many faces it drew
+- `mesh.part(q)`: add a part ([kind, ...]: 'box', 'tube', 'ball', 'face'; the manual above); returns the model
+- `mesh.bounds = 0`: its radius from its origin
+- `mesh.faces = []`: [{ p: [[x, y, z], ...], c (a color or a name), both, n (its normal) }]
+
+## Module mga: game.audio plays my-game-audio songs (orchestral, synthwave, chiptune scores as code) (engine/modules/mga.js)
+
+- `E.MGA` †: my-game-audio songs on game.audio
+- `E.MGA.attach()` †: attach(game, MyGameAudio, opts): game.audio plays my-game-audio songs from then on; returns { player, song, cue }
+- `E.MGA.clock()` †: clock(song, cue): the silent chip song's numbers for a cue: { bpm, steps: 4, len, intro, start, stepAt(t), bpmAt(t), varies } (steps; stepAt: where the music is t seconds in)
+- `E.MGA.isSong()` †: isSong(x): true for a my-game-audio song (sections and a form, no tracks)
+
 ## Module mode7: a perspective floor drawn a row at a time, a sky that turns with it, everything on it scaled by its distance (engine/modules/mode7.js)
 
-- `new E.Mode7(o = {}) → mode7`: new E.Mode7({ floor, size, outside, wrap, sky, fog, far }): a Mode 7 view (the manual above)
-- `mode7.add(x, y, z, fn)`: gather a billboard: fn(g, sx, sy, k) draws it with its foot at (sx, sy), k screen pixels per unit
+- `new E.Mode7(o = {}) → mode7`: new E.Mode7({ floor, size, texel, outside, wrap, sky, fog, far, curve }): a Mode 7 view (the manual above)
+- `mode7.add(x, y, z, fn, hit, deep, layer)`: gather a billboard: fn(g, sx, sy, k) draws it with its foot at (sx, sy), k screen pixels per unit; hit: { target, w, h } gives m7.pick its box (w x h world units over its foot); everything sorts by its depth from the camera (one under another behind it); deep: it draws its own shape, each point projected (models and quads are), so on a globe it is kept with its foot past the edge, what stands above the edge shown; layer: a lower one is drawn first
 - `mode7.begin(rect = {}, cam = this.cam)`: set up the projection for a camera (default this.cam) and a rectangle of the screen ({ W, H, x, y, cx, cy }: its size, its top left and its centre; focal: screen pixels per unit at a distance of one, instead of the fov)
 - `mode7.chase(b, o = {})`: the camera behind a body each step: back units behind it, h high, looking along its angle (o.angle to set one)
-- `mode7.draw(r, cam = this.cam)`: draw the view as an overlay over r's frame (in a split screen, r.viewport's part): sky, floor, fog, then the billboards far to near (gathered with add, rig, sprite; they are used up)
+- `mode7.draw(r, cam = this.cam)`: draw the view as an overlay over r's frame (in a split screen, r.viewport's part): sky, floor, fog, then the billboards far to near (gathered with add, rig, sprite, mesh, quad; they are used up)
 - `mode7.drawFloor(g, vp)`: draw the floor below the horizon in the rectangle ({ x, y, w, h }), a row at a time, and the fog over it
 - `mode7.drawSky(g, r, vp)`: the sky above the horizon: a Backdrop turned with the heading, or a gradient of two colors
 - `mode7.fullRes(game, on)`: draw at the screen's own pixels (on, called each step: sharper, slower) or the game's again (off); returns the pixel size the game had (1 when it had no other)
-- `mode7.project(x, y, z = 0)`: a world point -> [screen x, screen y, screen pixels per unit there], or null at or behind the camera
+- `mode7.mesh(model, x, y, z = 0, o = {})`: gather a model (the mesh module's E.Mesh, or any { draw(g, project, o) }) at (x, y, z), drawn through this camera: o as its draw takes (yaw, pitch, roll, scale, colors), o.target (m7.pick finds it by the box it was drawn in)
+- `mode7.pick(sx, sy, list)`: what was drawn under a screen point (sx, sy) in the view last drawn, nearest first: { target, k }, or null; with a list ([{ x, y, z, w, h, target }]: boxes w x h world units over those feet), those boxes through the camera begun, nothing drawn (gameplay that replays: m7.begin(rect, cam) in update first)
+- `mode7.project(x, y, z = 0)`: a world point -> [screen x, screen y, screen pixels per unit there], or null at or behind the camera (or past a globe's edge)
+- `mode7.quad(pts, color, target = null, layer = 0)`: gather a flat polygon in the world ([[x, y, z], ...]: a wall, a fence, a sign), sorted with the billboards by its middle's depth (one lying flat, a floor or a track, by its far edge: what stands on it draws over it); target: m7.pick finds it (null: it only blocks what is behind it); layer -1: drawn before the rest (a pillar under a raised track, which no sort by depth keeps behind it)
 - `mode7.refresh()`: forget the floor's baked texture (after changing the map or the function: it bakes again)
 - `mode7.rig(rig, x, y, z = 0)`: gather a rig, drawn by the engine at the size its distance gives, from the camera's side (it faces rig.facing)
-- `mode7.rowDepth(sy)`: a screen row's floor distance ahead of the camera, or 0 at or above the horizon
+- `mode7.rowDepth(sy)`: a screen row's floor distance ahead of the camera, or 0 at or above the horizon (a flat floor, unrolled)
 - `mode7.shape(id, x, y, z = 0, o = {})`: gather one of the engine's shapes (r.shape's: 'barrel', 'tree', ...; the full engine), seen from the camera's side at its distance's size: o.facing (radians), o.size (1), o.params and o.mats (as r.shape's: a door's angle, a crate's wood)
-- `mode7.sprite(spr, x, y, z = 0, o = {})`: gather a sprite (E.sprite, or E.anim's frames at o.t, the game's time by default), its foot at the point: o.scale (world units a sprite pixel, 1), o.flip
+- `mode7.sprite(spr, x, y, z = 0, o = {})`: gather a sprite (E.sprite, or E.anim's frames at o.t, the game's time by default), its foot at the point: o.scale (world units a sprite pixel, 1), o.flip, o.target (m7.pick finds it by the box it was drawn in)
 - `mode7.toFloor(sx, sy)`: a screen point -> the floor point under it [x, y], or null above the horizon
 - `mode7.view(k)`: the engine view a rig is drawn with at k pixels per unit, seen from the camera's heading (sixteenths, reused) and pitch (whole degrees: a bobbing camera makes no new view each frame)
-- `mode7.cam`: the camera ({ x, y, h, angle, pitch, fov })
+- `mode7.cam`: the camera ({ x, y, h, angle, pitch, fov, roll })
 - `mode7.horizon = 0`: the screen row of the horizon in the last drawing
 - `mode7.items = []`: the billboards gathered for the next draw
 - `mode7.o`: its options
@@ -1597,6 +1650,16 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `physics.on`: its events
 - `physics.sleep`: bodies at rest sleep
 - `physics.substeps`: steps per step(dt)
+
+## Module rewind: time run backwards: the game's state kept a moment at a time, walked back on request (engine/modules/rewind.js)
+
+- `new E.Rewind(o = {}) → rewind`: new E.Rewind({ seconds, every }): a rewind (the manual above)
+- `rewind.back(dt, speed = 1)`: rewinding: step back dt * speed seconds; the snapshot to put back (null when none is kept)
+- `rewind.clear()`: forget every snapshot (a new stage, a restart)
+- `rewind.keep(dt, fn)`: in play: take a snapshot (fn() -> a fresh copy of the state) when one is due; returns the rewind
+- `rewind.seconds`: how many seconds of play are kept now
+- `rewind.o`: its options
+- `rewind.ring = []`: the snapshots kept, oldest first
 
 ## Module rhythm: charts on a song's steps, judged on the music clock: combos, grades, holds, a highway (engine/modules/rhythm.js)
 
@@ -1635,9 +1698,11 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `new E.Road(o = {}) → road`: new E.Road({ segment, width, lanes, rumble, draw, fov, height, colors, fog, sky }): a road (the manual above)
 - `road.add(n, o = {})`: n segments more, bending (curve) and climbing (hill: units up, - down), eased in and out; o.tunnel, o.colors
 - `road.ahead(h = this.o.height, r)`: how far past the camera the player's car stands when drawn at the screen's bottom, for a camera h over the road; square, that depends on the screen's shape: give r (draw's), and draw the camera that far behind the car (keep the car's own place along the road as it was: the game plays the same on any screen)
+- `road.centers(z)`: the roads' middles at a distance, in half roads from the line the camera follows ([0]; a split's two)
 - `road.curveAt(z)`: how hard the road bends at a distance
 - `road.draw(r, v = {})`: draw the road over r's frame (an overlay; r.viewport's part in a split screen): { z, x, h, turn, cars }
 - `road.hits(z, x, w)`: the scenery a body w half roads wide at (z, x) touches
+- `road.mesh(model, z, x, o = {})`: a car for draw's cars: a model (the mesh module's E.Mesh) at distance z, x half roads across, drawn through the road's projection (its forward along the road; o: yaw, pitch, roll, scale, colors, y its height over the road)
 - `road.place(z, offset, what, scale = 8)`: scenery at distance z, offset across: what = an E.sprite or E.anim (scale: world units a pixel, 8) or { draw(g, sx, sy, scale), w }
 - `road.project(z, x, y = 0)`: a point (distance z, across x in half roads, height y over the road) -> [sx, sy, scale] for the camera last drawn, or null behind it
 - `road.seg(z)`: the segment at a distance (it wraps)
@@ -1679,7 +1744,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 ## Module rpg: items, inventories, equipment, shops, a party's stats and levels, status, damage, encounters (engine/modules/rpg.js)
 
 - `new E.RPG(o = {}) → rpg`: new E.RPG({ items, monsters, status, curve }): the rules of a role-playing game (the manual above)
-- `rpg.card(g, x, y, m, o = {})`: a member's card: o.portrait (a Humanoid) beside its name, level, HP and MP bars, its stats and effects; → { w, h }
+- `rpg.card(g, x, y, m, o = {})`: a member's card: o.portrait (a Humanoid) beside its name, level, HP and MP bars, its stats and effects; o.big: the ten-foot card (a Status page: 176 x 92, the labels and stats in the normal font, two stats a row); → { w, h }
 - `rpg.damage(a, b, o = {})`: a hit: { hp, crit } (a's attack, or its magic with kind 'mag', less half b's defense or magic; a tenth either way; a critical hit, physical only, ignores armor; guard halves it)
 - `rpg.encounters(zones, o)`: random encounters by zone: { zone: { every: [min, max], troops: [[weight, ids]] } }
 - `rpg.icon(id)`: item id's icon: its own sprite, or one for its kind (a flask red for HP, blue for MP)
@@ -1749,9 +1814,9 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `strategy.ai(side, plan)` †: run side by plan ({ build: [[kind, n]], waves: { first, every, min }, script }): see the manual
 - `strategy.canPlace(kind, cx, cy, by = null)` †: can a building of kind stand on cells cx, cy (its corner)? On the map, walkable, no unit there (but by, its builder), seen by the player (when it is theirs)
 - `strategy.cancel(b)` †: take back the last in building's queue (refunded)
-- `strategy.draw(r)` †: after the world: a ring under each selected unit, health bars over the selected and the hurt, the box being drawn
+- `strategy.draw(r)` †: after the world: a ring under each selected unit (a dashed one under the hovered: green the player's, red a foe's, gold a resource's), health bars over the selected and the hurt, the box being drawn
 - `strategy.ghost(r, kind, cx, cy)` †: the placement ghost: kind's cells at cx, cy, green where it fits, red where it doesn't
-- `strategy.input(o = {})` †: the player's pointer and keys, each step (see the manual): selection, groups, orders. o.order: the action that orders (Mouse2 by default where it is bound); o.at(sx, sy) -> the world point under a screen point (map.pick's, by default)
+- `strategy.input(o = {})` †: the player's pointer and keys, each step (see the manual): selection, groups, orders. o.order: the action that orders (Mouse2 by default where it is bound); o.kind: the action that takes every one of the kind under the pointer on the screen ('kind' where it is bound: a pad's double click); o.at(sx, sy) -> the world point under a screen point (map.pick's, by default)
 - `strategy.minimap(colors = {})` †: E.Shell's minimap spec: the map, the fog, the camera's view, the units seen as dots by side, a click moving the camera
 - `strategy.of(side, kind)` †: the side's standing units of a kind (or all of them, without kind)
 - `strategy.order(units, kind, target, o = {})` †: give units an order: kind 'move' | 'attack' | 'amove' | 'gather' | 'build' | 'patrol' | 'stop', target ({ x, y }, a unit, or { kind, cx, cy } to build), o.queue: after the orders they have
@@ -1766,6 +1831,7 @@ The line each section starts on, and the name its classes' instances go by: `E.A
 - `strategy.fog` †: an E.Fog of the player's sight (walls block it, buildings don't), or null with fog: false
 - `strategy.game` †: the game it runs in
 - `strategy.groups` †: control groups: groups[1..9], kept with Ctrl and a digit
+- `strategy.hover = null` †: the unit under the pointer (a mouse's or a pad's cursor, not a finger's), or null: draw() rings it, dashed
 - `strategy.kinds` †: the kinds by id (units, buildings, resources: see the manual)
 - `strategy.map` †: the TileMap it stands on (a building blocks its cells)
 - `strategy.on` †: its events: { attack, death, made, built, gathered, ordered }

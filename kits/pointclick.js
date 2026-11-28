@@ -1,5 +1,5 @@
 // The POINT-AND-CLICK kit's game (an adventure of three rooms: a dock, a tavern, a lighthouse; four puzzles, the nine verbs or a verb coin, an inventory, a riddle contest), readable: the starter's shell (src/starter/00-shell.js), then
-// the slice from line 164 (src/starter/15-pointclick.js: its header says what it plays and how), then the start (90-start.js), as the
+// the slice from line 190 (src/starter/15-pointclick.js: its header says what it plays and how), then the start (90-start.js), as the
 // single-file kit holds them between GAME START and GAME END. pointclick.html plays it; node kits/test.mjs pointclick runs it headless.
 /* ============================== GAME START ==============================
  * MY-3D2DGE STARTER: a title menu and vertical slices, one per genre (a genre kit file holds one; the file with every
@@ -26,7 +26,7 @@ const P = game.particles, L = game.lights, A = game.audio;
 const scenes = {};
 let gpu = null;                               // WebGPU lighting, used by the adventure slice only
 const best = (k, v) => { const old = E.store.get('best:' + k, 0); if (v > old) E.store.set('best:' + k, v); return Math.max(old, v); };
-// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, 'X Sword' on a pad, 'ATTACK Sword' (the
+// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, '□ Sword' on a pad (X with Xbox's), 'ATTACK Sword' (the
 // button's name) on a touch screen, where the buttons sit over the bottom corner: touch() says so, to move a prompt off it.
 // word is a line (E.t), and the two are a line too (starter.prompt), so a language can put them the other way round
 const prompt = (a, word) => E.t('starter.prompt', { key: game.input.label(a), word }), touch = () => game.input.lastDevice === 'touch';
@@ -40,10 +40,14 @@ const SLICES = [
   { id: 'brawler', label: 'BRAWLER', about: 'SIDE-SCROLLING BEAT-EM-UP', family: 'FIGHTING' },
   { id: 'fighting', label: 'FIGHTING', about: 'ONE ON ONE, BEST OF THREE', family: 'FIGHTING' },
   { id: 'shooter', label: 'SHOOTER', about: 'VERTICAL SHOOT-EM-UP', family: 'ARCADE' },
+  { id: 'blaster', label: 'BLASTER', about: 'INTO THE SCREEN: SIX STAGES, FOUR BOSSES', family: 'ARCADE' },
   { id: 'arcade', label: 'ARCADE', about: 'A CABINET OF THREE CLASSICS', family: 'ARCADE' },
   { id: 'pinball', label: 'PINBALL', about: 'ONE TABLE: RAMP, MULTIBALL, JACKPOT', family: 'ARCADE' },
   { id: 'kart', label: 'KART', about: 'MODE 7 KARTS, THREE LAPS', family: 'RACING' },
-  { id: 'road', label: 'ROAD', about: 'A COAST ROAD AGAINST THE CLOCK', family: 'RACING' },
+  { id: 'road', label: 'ROAD', about: 'RACE, FIGHT, CHASE AND FLY DOWN THE ROAD', family: 'RACING' },
+  { id: 'zero', label: 'ZERO', about: 'ANTI-GRAVITY: A CITY, A RIBBON IN THE SKY', family: 'RACING' },
+  { id: 'special', label: 'SPECIAL', about: 'A PLANET, A HALF-PIPE, AN ARENA, A FORT, A ROOM', family: 'ARCADE' },
+  { id: 'sky', label: 'SKY', about: 'PLANE, SKYDIVE, BELT, GLIDER, HELICOPTER, AIRSHIP', family: 'FLIGHT' },
   { id: 'puzzle', label: 'PUZZLE', about: 'FALLING BLOCKS AND FALLING PAIRS', family: 'PUZZLE' },
   { id: 'rhythm', label: 'RHYTHM', about: 'STEP UP! FOUR LANES, TWO SONGS', family: 'MUSIC' },
   { id: 'rpg', label: 'RPG', about: 'A JOURNEY: TOWN, WORLD, CAVE, BATTLES', family: 'RPG' },
@@ -61,8 +65,9 @@ const SLICES = [
    top of the slice's start: tall on a phone held upright). Keys every slice shares besides: V changes the camera view,
    [ and ] turn it (camera.rotate), 0 resets it (the player's zoom too), G toggles GPU lighting, M mutes */
 const camOpt = () => (game.scene && game.scene.camera) || {};
+const bound = code => Object.values(game.input.map).some(cs => cs.includes(code));   // (a key the scene's own controls use is theirs: the shell's stands aside)
 addEventListener('keydown', e => {
-  if (e.repeat) return;
+  if (e.repeat || bound(e.code)) return;
   if (e.code === 'KeyV') { game.nextView(); game.note(E.lang.upper(E.t('starter.note.view', { view: game.view.label }))); }
   else if (e.code === 'Digit0') { game.settings.set('zoom', 1); game.resetCamera(); game.note(E.t('starter.note.camera_reset')); }   // (resetCamera draws it at once)
   else if ((e.code === 'BracketLeft' || e.code === 'BracketRight') && camOpt().rotate) { game.rotateView(e.code === 'BracketLeft' ? -45 : 45); game.note(E.t('starter.note.turn', { angle: game.yaw })); }
@@ -86,8 +91,24 @@ const HEROES = [   // six heroes, each dressed with the HD rig options
 HEROES.forEach((h, i) => { h.x = MID + (i - 2.5) * 35; });
 // the corner's buttons (menu, full screen, the page's ? API) in game pixels: about 170 x 60 CSS pixels at the top right
 const corner = () => { const S = game.screen, k = S.dpr / S.S; return [170 * k, 60 * k]; };
-// where a HUD's top-right corner ends: left of the corner's menu button while it stays there (a touch screen), else the edge
-const cornerX = () => { const ca = touch() && game.cornerArea(); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// where a HUD's top-right corner ends: left of the corner's menu button while it stays there in play (a touch screen,
+// from the first frame, before any touch: cornerArea's pinned), else the edge
+const cornerX = () => { const ca = game.cornerArea({ pinned: true }); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// the touch buttons upright: a row of four or five reaches across the screen's middle into the move stick's half, under
+// the left thumb set down to steer, so a slice with that many lays them out in two columns in the corner while the screen
+// is taller than wide (the ones that come and go first: the top row, where they leave a gap and move none), its row on its
+// side. fit = touchColumns(TOUCH, { labels }); enter: fit.reset() (the scene's row is laid out); each step, before its
+// touchSet calls: fit(), or fit(list), the buttons the player's settings can show (null: the row). Cheap: it lays them out
+// again only when that changes (the phone turned, a setting)
+const touchColumns = (actions, o = {}) => {
+  let was = null;   // (the list in two columns, or null: the scene's row)
+  const fit = (list = actions) => { const now = (game.screen.portrait && list) || null; if (now === was) return; was = now; game.input.touchButtons(now || actions, now ? Object.assign({}, o, { layout: 'grid' }) : o); };
+  fit.reset = () => { was = null; };
+  return fit;
+};
+// a result menu's way back to the title (○, Backspace, a sideways swipe; Esc where the scene leaves it to the menu), read
+// once the menu has shown t > .4 s: a dodge or a skip mashed as the game ends is no answer. Each step: backOut(menu, t)
+const toTitle = () => game.go('title'), backOut = (m, t) => { m.onCancel = t > .4 ? toTitle : null; };
 /* ---- THE PROOF (tools/kits-test.mjs runs each slice's twice and compares): proof(id, n, script, state, fresh) enters the
  * slice afresh on a game clock at 0, with Math.random seeded, runs n fixed steps of 1/120 s with script(i, key) pressing
  * keys (key.hold('right'), key.up('right'), key.tap('attack')), and gives a hash of what state() returns: the numbers that
@@ -108,14 +129,18 @@ const proof = (id, n, script, state, fresh) => {
 };
 // a proof's walk: every `every` steps it lets go of the directions and holds the next of `dirs`
 const walk = (i, key, dirs, every) => { if (i % every) return; for (const d of dirs) key.up(d); key.hold(dirs[(i / every) % dirs.length]); };
-// START picks too (the touch START, a pad's Start), as Enter does: any player's
-const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } };
+// START picks too (the touch START; Enter), any player's; a pad's Options or Esc opens the standard menu
+const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } else if (game.input.map.options && game.input.pressed('options')) { game.input.consumeAll(); game.menu(); } };
+// a title's and a game over's keys: the moves and the menu's, Enter starts, and Options or Esc opens the standard menu
+// (Settings, Controls, Button symbols), so a controller reaches them before it plays (on a game over Esc is a cancel key
+// first: it goes back with ○, Options opens the menu)
+const MENU_IN = { ...E.Input.MENU, start: ['Enter', 'NumpadEnter'], options: ['Escape', 'Pad9'] };
 /** the title's menu for the slices in this file: grouped by family when there are several (FamilyMenu, in 05-families.js:
  *  the reference editions carry it, a genre kit of one slice doesn't), else a plain E.Menu */
 const menuOf = (slices, o) => new Set(slices.map(s => s.family)).size > 1 ? new FamilyMenu(slices, o) : new E.Menu(game, slices.map(s => s.label), o);
 let titleMenu = null;   // (made at the start, once the file's slices are known)
 scenes.title = {
-  view: 'side', views: ['side', 'brawler'], input: 'DEFAULT', res: 'ps1',
+  view: 'side', views: ['side', 'brawler'], input: MENU_IN, res: 'ps1',
   enter() { A.music('title'); game.resetCamera(); game.follow(null); game.cam.room = null; game.cam.bounds = null; if (gpu) gpu.enabled = false; L.enabled = false; },
   update(dt) {
     if (!titleMenu.update(dt)) pickOnStart(titleMenu);
@@ -146,14 +171,15 @@ scenes.title = {
   }
 };
 
-/* ---- GAME OVER: shared by every slice ---- */
+/* ---- GAME OVER: shared by every slice. ○, Backspace, Esc or a sideways swipe goes back to the title (as the scene's
+ * back() and every kit's result menu: backOut), Options opens the standard menu ---- */
 const overMenu = new E.Menu(game, [E.t('starter.over.retry'), E.t('starter.over.title')], { y: 118, onPick: i => game.go(i === 0 ? overMenu.from : 'title') });
 const overBg = new E.Backdrop({ sky: ['#12040c', '#3a0c1c', '#6a1a28'], moon: { x: .5, y: .3, r: 16, color: '#e8a0a0' }, stars: 30,
   layers: [{ kind: 'mountains', color: '#2a0c16', y: .72, height: .3, parallax: 0 }, { kind: 'fog', color: '#8a2a3a', y: .9, height: .12, parallax: 0, drift: 4 }] });
 scenes.over = {
-  view: 'side', input: 'DEFAULT', res: 'ps1',
-  enter(d) { overMenu.from = d.from; overMenu.i = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
-  update(dt) { if (!overMenu.update(dt)) pickOnStart(overMenu); },
+  view: 'side', input: MENU_IN, res: 'ps1',
+  enter(d) { overMenu.from = d.from; overMenu.i = 0; overMenu.t = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
+  update(dt) { backOut(overMenu, overMenu.t += dt); if (!overMenu.update(dt)) pickOnStart(overMenu); },
   back() { game.go('title'); return true; },   // a phone's back gesture: to the title, not off the page
   draw(r) {   // centred on any screen
     const y = Math.round(r.H / 2) - 60; overMenu.y = y + 58;
@@ -162,7 +188,7 @@ scenes.over = {
 };
 
 /* =====================================================================================
- * SLICE 18  POINT-AND-CLICK  (Monkey Island, Day of the Tentacle, Broken Sword). @modules click story
+ * SLICE 18  POINT-AND-CLICK  (Monkey Island, Day of the Tentacle, Broken Sword). @modules click story dualsense
  * THE LIGHT ON GULL ROCK: dusk on a fishing harbour, and the lighthouse out on Gull Rock has gone dark with the fleet out
  * in the fog. PIP, a deckhand, relights it. Three painted rooms (the dock, the Salty Gull tavern, the lighthouse's lamp
  * room), eight hotspots or fewer in each, and a chain of four puzzles: a ROPE and a HOOK make a GRAPPLE that fishes
@@ -171,11 +197,18 @@ scenes.over = {
  * it. The people talk through E.Story (choices, flags), with live close-ups. The interface is a setting (Point and
  * click, Interface): SCUMM's nine verbs, Sierra's icons, a verb coin or two buttons. An opening, an ending and THE END.
  * The mouse: a click walks, or does the verb on what it points at; an item, then a hotspot (or another item), uses it;
- * a right click looks; a double click runs. TOUCH: a tap walks; a tap on a hotspot shows its verbs; the inventory by
- * taps; a long press looks. HOW IT WORKS: E.Click (the click module) keeps the rooms, the walk areas (E.Walkbox: the
- * lamp, the table, Finn and the hatch are holes), the depth scale, the hotspots, the inventory and the rules (data);
- * the rooms are painted once by code. bot() clicks through the whole chain with input.feed, a wrong riddle first
- * (tools/kits-test.mjs). Deep link: #pointclick.
+ * a right click looks (at an item too); a double click runs; the button under it lights. The keys pick SCUMM's verbs: G
+ * give, P pick up, U use, O open, L look at, S push, C close, T talk to, Y pull (Esc pauses). A PAD plays it as two
+ * buttons whatever the interface: a cursor on the left stick that eases onto things, ✕ does what a thing is for (or
+ * the chosen verb), □ looks, △ shows every verb, L1 R1 hop the cursor from thing to thing (or button to button on the
+ * panel), ○ drops the item; a hint along the top says so. A DualSense's gyro fine-tunes the cursor (Settings, Controls),
+ * its light bar is the lighthouse's (dark blue, then gold once it is lit). TOUCH: a tap walks; a tap on a hotspot (or a
+ * thumb's width off one, with Touch assists on) shows its verbs; the inventory by taps, DROP while an item is held; a
+ * long press looks; a swipe closes the verbs, drops the item, turns a line and leaves THE END (as ○ does); held upright
+ * the room is drawn twice the size and scrolls with Pip. HOW IT WORKS: E.Click (the click module) keeps the rooms, the
+ * walk areas (E.Walkbox: the lamp, the table, Finn and the hatch are holes), the depth scale, the hotspots, the inventory
+ * and the rules (data); the rooms are painted once by code. bot() clicks through the whole chain with input.feed, a wrong
+ * riddle first (tools/kits-test.mjs). Deep link: #pointclick.
  * ===================================================================================== */
 const POINTCLICK = (() => {
   const px = E.px, hash = E.hash2, TAU = Math.PI * 2;
@@ -484,10 +517,12 @@ const POINTCLICK = (() => {
   };
 
   /* ---- 3. THE GAME: the opening card and talk, play, the ending, THE END ---- */
-  let pc = null, story = null, rigs = null, mode = 'open', modeT = 0, acts = 0, played = 0, caption = null;
+  let pc = null, story = null, rigs = null, mode = 'open', modeT = 0, acts = 0, played = 0, caption = null, ds = null, lit = null;
+  const VERB_KEYS = ['give', 'pickup', 'use', 'open', 'look', 'push', 'close', 'talk', 'pull'];   // (SCUMM's hotkeys: the actions v_give, v_pickup...)
+  const buzz = (s, t) => { if (game.input.lastDevice === 'gamepad') game.input.rumble(s, t); };   // (a shake in the player's hands, a gamepad only)
   // the interface (Settings, Point and click): the nine verbs, the icons, the coin or two buttons
   game.settings.define({ key: 'pcInterface', group: E.t('pointclick.setting.group'), label: E.t('pointclick.setting.ui'), options: ['verbs', 'icons', 'coin', 'two'].map(v => [v, E.t('pointclick.setting.ui.' + v)]), value: 'verbs',
-    help: E.t('pointclick.setting.ui.help'), apply: (g, v) => { if (pc) pc.ui = v; } });
+    help: E.t('pointclick.setting.ui.help', { look: '{key:look}' }), apply: (g, v) => { if (pc) pc.ui = v; } });   // ({look}: a {key:look} the Shell fills for the device in use)
   const endMenu = new E.Menu(game, [E.t('pointclick.end.again'), E.t('pointclick.end.title')], { y: 0, onPick: i => i === 0 ? game.go('pointclick', null, { fade: 'iris' }) : game.go('title') });
   function start() {
     rigs = {
@@ -501,9 +536,10 @@ const POINTCLICK = (() => {
     story = new E.Story(game, { people: { pip: { name: E.t('pointclick.name.pip'), portrait: rigs.pip }, finn: { name: E.t('pointclick.name.finn'), portrait: rigs.finn }, morwen: { name: E.t('pointclick.name.morwen'), portrait: rigs.morwen }, bruno: { name: E.t('pointclick.name.bruno'), portrait: rigs.bruno } },
       nodes: NODES, vars: { tries: 0 }, on: { key: () => { pc.give('key'); A.sfx('key'); } } });
     pc = new E.Click(game, { rooms: ROOMS, items: ITEMS, rules: RULES, story, hero: { rig: rigs.pip, speed: 52 }, ui: game.settings.pcInterface || 'verbs', room: 'dock', at: [40, 140],
-      on: { done: (pc, verb) => { acts++; if (verb === 'pickup' && !pc.line) A.sfx('pickup'); }, enter: (pc, id) => { A.sfx('door'); if (id === 'lamp' && !story.get('climbed')) { story.set('climbed'); pc.say(E.t('pointclick.lamp.climbed')); } } } });
+      on: { done: (pc, verb) => { acts++; if (verb === 'pickup' && !pc.line) { A.sfx('pickup'); buzz(.25, .08); } }, enter: (pc, id) => { A.sfx('door'); if (id === 'lamp' && !story.get('climbed')) { story.set('climbed'); pc.say(E.t('pointclick.lamp.climbed')); } } } });
     mode = 'open'; modeT = 0; acts = 0; played = 0; caption = null; pc.panel = false;
     game.input.touchEnabled = false; L.enabled = false; game.follow(null); A.music(SONG);
+    ds = E.DualSense.attach(game, { light: true, gyro: true }); lit = null;   // (a DualSense: the light bar, gyro on the cursor)
   }
   // the rowboat: chained, then oarless, then off to Gull Rock
   function row() {
@@ -514,13 +550,20 @@ const POINTCLICK = (() => {
   function bell() { A.sfx({ wave: 'triangle', freq: 392, to: 388, dur: 1.4, vol: .35 }); pc.say(E.t('pointclick.lamp.bell.ring')); }
   // the matches on the oiled lamp: it blazes, the beams sweep, Pip's last words, THE END
   function light() {
-    story.set('lit'); mode = 'lit'; modeT = 0; pc.panel = false; A.sfx('powerup'); A.music(HYMN); game.flash('#fff6d0', .5);
+    story.set('lit'); mode = 'lit'; modeT = 0; pc.panel = false; A.sfx('powerup'); A.music(HYMN); game.flash('#fff6d0', .5); buzz(.4, .8);   // (a long soft shake as it blazes)
   }
   function update(dt) {
     modeT += dt; if (caption) caption.t += dt;
     const I = game.input;
+    // the pad's cursor in play (talk and the menus take the d-pad and ✕ as theirs); a DualSense's gyro fine-tunes it; the
+    // light bar is the lighthouse's: harbour blue while it is dark, gold once lit
+    I.padCursor = mode === 'play' && !story.running;
+    const gy = ds.gyroAim(dt), q = (gy[0] || gy[1]) && I.padCursor && I.lastDevice === 'gamepad' && I.pointer(); if (q) I.setPointer(q[0] + gy[0], q[1] + gy[1]);
+    const bar = story.get('lit') ? '#ffb040' : '#1a3a8a'; if (bar !== lit) { lit = bar; ds.light(bar); }
+    // SCUMM's verb keys, in the nine verbs' interface
+    if (mode === 'play' && pc.ui === 'verbs' && !story.running) for (const v of VERB_KEYS) if (I.pressed('v_' + v)) { pc.verb = v; pc.item = null; }
     if (mode === 'open') { if (modeT > 3.5 || (modeT > .4 && (I.clicked() || I.pressed('confirm')))) { I.consumeAll(); mode = 'play'; pc.panel = true; story.run('intro'); } return; }
-    if (mode === 'end') { if (!endMenu.update(dt)) pickOnStart(endMenu); return; }
+    if (mode === 'end') { backOut(endMenu, modeT); if (!endMenu.update(dt)) pickOnStart(endMenu); return; }   // (THE END's menu: ○, Backspace or a sideways swipe to the title, as back())
     if (mode === 'play') played += dt;
     pc.update(dt);
     if (mode === 'lit' && modeT > 2.5 && !story.running && !story.get('said')) { story.set('said'); story.run('ending', { onDone: () => { mode = 'end'; modeT = 0; } }); }
@@ -530,6 +573,8 @@ const POINTCLICK = (() => {
     r.overlay(g => {
       const W = r.W, H = r.H;
       if (caption && caption.t < 3) E.font.text(g, caption.s, W / 2, 20, '#ffe8b0', { align: 'center', shadow: '#000', outline: false });
+      const I = game.input;   // on a pad, in play: its buttons along the top, from labels (the mouse and a touch screen need none)
+      if (mode === 'play' && I.lastDevice === 'gamepad' && !story.running) E.font.text(g, [prompt('confirm', E.t('pointclick.hint.do')), prompt('look', E.t('pointclick.hint.look')), prompt('verbs', E.t('pointclick.hint.verbs')), E.t('pointclick.hint.spots', { prev: I.label('prevSpot'), next: I.label('nextSpot') })].join('   '), W / 2, 4, '#c8e8ff', { align: 'center', shadow: '#000', outline: false });
       if (mode === 'open') {
         const a = Math.min(1, modeT * 2) * (modeT > 3 ? Math.max(0, 1 - (modeT - 3) * 2) : 1);
         g.fillStyle = 'rgba(5,4,10,' + (.55 * a).toFixed(2) + ')'; g.fillRect(0, H / 2 - 40, W, 70);
@@ -541,7 +586,7 @@ const POINTCLICK = (() => {
         E.font.title(g, E.t('pointclick.end'), W / 2, y, { align: 'center', scale: 4, colors: ['#fffbe8', '#ffe08a', '#ffb347', '#e0662a'], depth: 3 });
         E.font.text(g, E.t('pointclick.title'), W / 2, y + 40, '#e8e0ff', { align: 'center', shadow: '#000', outline: false });
         const m = Math.floor(played / 60), s = Math.floor(played % 60);
-        E.font.text(g, E.t('pointclick.end.stats', { time: m + ':' + String(s).padStart(2, '0'), actions: acts, missed: story.get('tries') || 0 }), W / 2, y + 54, '#b8b0d8', { align: 'center', shadow: '#000', outline: false, font: 'tiny' });
+        E.font.text(g, E.t('pointclick.end.stats', { time: m + ':' + String(s).padStart(2, '0'), actions: acts, missed: story.get('tries') || 0 }), W / 2, y + 54, '#b8b0d8', { align: 'center', shadow: '#000', outline: false });
         endMenu.y = y + 72;
       }
     });
@@ -590,10 +635,15 @@ const POINTCLICK = (() => {
     } finally { Math.random = was; }
   }
 
-  return { view: 'side', views: ['side'], res: 'ps1', pausable: true, touch: [], camera: { zoom: false },
-    input: { ...E.Input.DEFAULT, look: ['Mouse2'] },
+  // the keys: the menus' own and the moves on the arrows and d-pad (S and P are SCUMM's verbs here, so no WASD), look on the right
+  // button and □, every verb on △, L1 R1 from thing to thing, the nine verbs on their letters; cursor: the pad's cursor
+  const D = E.Input.DEFAULT;
+  return { view: 'side', views: ['side'], res: 'ps1', pausable: true, touch: [], camera: { zoom: false }, cursor: true,
+    input: { up: ['ArrowUp', 'Pad12'], down: ['ArrowDown', 'Pad13'], left: ['ArrowLeft', 'Pad14'], right: ['ArrowRight', 'Pad15'], start: D.start, pause: ['Escape', 'Pad9'], confirm: D.confirm, cancel: D.cancel,
+      look: ['Mouse2', 'Pad2'], verbs: ['Pad3'], prevSpot: ['Pad4'], nextSpot: ['Pad5'],
+      v_give: ['KeyG'], v_pickup: ['KeyP'], v_use: ['KeyU'], v_open: ['KeyO'], v_look: ['KeyL'], v_push: ['KeyS'], v_close: ['KeyC'], v_talk: ['KeyT'], v_pull: ['KeyY'] },
     enter: start, update, draw, bot,
-    exit() { if (pc) pc.end(); game.input.touchEnabled = true; },
+    exit() { if (pc) pc.end(); const I = game.input; I.touchEnabled = true; I.padCursor = false; I.cursorSnap(null); if (ds) ds.clear(); },
     back() { if (mode === 'end' || mode === 'open') { game.go('title'); return true; } if (pc && pc.item) { pc.item = null; return true; } return false; },
     /** for tests: the click module's E.Click (pc), the story, the scene's mode, the actions taken */
     state: () => ({ pc, story, mode, acts, room: pc && pc.room, inv: pc ? pc.inv.slice() : [] }),

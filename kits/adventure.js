@@ -1,5 +1,5 @@
 // The ADVENTURE kit's game (a top-down action adventure: a village, ruins and a shrine, a sword, a key and a great door, talk with portraits; Zelda and Secret of Mana), readable: the starter's shell (src/starter/00-shell.js), then
-// the slice from line 164 (src/starter/10-adventure.js: its header says what it plays and how), then the start (90-start.js), as the
+// the slice from line 190 (src/starter/10-adventure.js: its header says what it plays and how), then the start (90-start.js), as the
 // single-file kit holds them between GAME START and GAME END. adventure.html plays it; node kits/test.mjs adventure runs it headless.
 /* ============================== GAME START ==============================
  * MY-3D2DGE STARTER: a title menu and vertical slices, one per genre (a genre kit file holds one; the file with every
@@ -26,7 +26,7 @@ const P = game.particles, L = game.lights, A = game.audio;
 const scenes = {};
 let gpu = null;                               // WebGPU lighting, used by the adventure slice only
 const best = (k, v) => { const old = E.store.get('best:' + k, 0); if (v > old) E.store.set('best:' + k, v); return Math.max(old, v); };
-// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, 'X Sword' on a pad, 'ATTACK Sword' (the
+// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, '□ Sword' on a pad (X with Xbox's), 'ATTACK Sword' (the
 // button's name) on a touch screen, where the buttons sit over the bottom corner: touch() says so, to move a prompt off it.
 // word is a line (E.t), and the two are a line too (starter.prompt), so a language can put them the other way round
 const prompt = (a, word) => E.t('starter.prompt', { key: game.input.label(a), word }), touch = () => game.input.lastDevice === 'touch';
@@ -40,10 +40,14 @@ const SLICES = [
   { id: 'brawler', label: 'BRAWLER', about: 'SIDE-SCROLLING BEAT-EM-UP', family: 'FIGHTING' },
   { id: 'fighting', label: 'FIGHTING', about: 'ONE ON ONE, BEST OF THREE', family: 'FIGHTING' },
   { id: 'shooter', label: 'SHOOTER', about: 'VERTICAL SHOOT-EM-UP', family: 'ARCADE' },
+  { id: 'blaster', label: 'BLASTER', about: 'INTO THE SCREEN: SIX STAGES, FOUR BOSSES', family: 'ARCADE' },
   { id: 'arcade', label: 'ARCADE', about: 'A CABINET OF THREE CLASSICS', family: 'ARCADE' },
   { id: 'pinball', label: 'PINBALL', about: 'ONE TABLE: RAMP, MULTIBALL, JACKPOT', family: 'ARCADE' },
   { id: 'kart', label: 'KART', about: 'MODE 7 KARTS, THREE LAPS', family: 'RACING' },
-  { id: 'road', label: 'ROAD', about: 'A COAST ROAD AGAINST THE CLOCK', family: 'RACING' },
+  { id: 'road', label: 'ROAD', about: 'RACE, FIGHT, CHASE AND FLY DOWN THE ROAD', family: 'RACING' },
+  { id: 'zero', label: 'ZERO', about: 'ANTI-GRAVITY: A CITY, A RIBBON IN THE SKY', family: 'RACING' },
+  { id: 'special', label: 'SPECIAL', about: 'A PLANET, A HALF-PIPE, AN ARENA, A FORT, A ROOM', family: 'ARCADE' },
+  { id: 'sky', label: 'SKY', about: 'PLANE, SKYDIVE, BELT, GLIDER, HELICOPTER, AIRSHIP', family: 'FLIGHT' },
   { id: 'puzzle', label: 'PUZZLE', about: 'FALLING BLOCKS AND FALLING PAIRS', family: 'PUZZLE' },
   { id: 'rhythm', label: 'RHYTHM', about: 'STEP UP! FOUR LANES, TWO SONGS', family: 'MUSIC' },
   { id: 'rpg', label: 'RPG', about: 'A JOURNEY: TOWN, WORLD, CAVE, BATTLES', family: 'RPG' },
@@ -61,8 +65,9 @@ const SLICES = [
    top of the slice's start: tall on a phone held upright). Keys every slice shares besides: V changes the camera view,
    [ and ] turn it (camera.rotate), 0 resets it (the player's zoom too), G toggles GPU lighting, M mutes */
 const camOpt = () => (game.scene && game.scene.camera) || {};
+const bound = code => Object.values(game.input.map).some(cs => cs.includes(code));   // (a key the scene's own controls use is theirs: the shell's stands aside)
 addEventListener('keydown', e => {
-  if (e.repeat) return;
+  if (e.repeat || bound(e.code)) return;
   if (e.code === 'KeyV') { game.nextView(); game.note(E.lang.upper(E.t('starter.note.view', { view: game.view.label }))); }
   else if (e.code === 'Digit0') { game.settings.set('zoom', 1); game.resetCamera(); game.note(E.t('starter.note.camera_reset')); }   // (resetCamera draws it at once)
   else if ((e.code === 'BracketLeft' || e.code === 'BracketRight') && camOpt().rotate) { game.rotateView(e.code === 'BracketLeft' ? -45 : 45); game.note(E.t('starter.note.turn', { angle: game.yaw })); }
@@ -86,8 +91,24 @@ const HEROES = [   // six heroes, each dressed with the HD rig options
 HEROES.forEach((h, i) => { h.x = MID + (i - 2.5) * 35; });
 // the corner's buttons (menu, full screen, the page's ? API) in game pixels: about 170 x 60 CSS pixels at the top right
 const corner = () => { const S = game.screen, k = S.dpr / S.S; return [170 * k, 60 * k]; };
-// where a HUD's top-right corner ends: left of the corner's menu button while it stays there (a touch screen), else the edge
-const cornerX = () => { const ca = touch() && game.cornerArea(); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// where a HUD's top-right corner ends: left of the corner's menu button while it stays there in play (a touch screen,
+// from the first frame, before any touch: cornerArea's pinned), else the edge
+const cornerX = () => { const ca = game.cornerArea({ pinned: true }); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// the touch buttons upright: a row of four or five reaches across the screen's middle into the move stick's half, under
+// the left thumb set down to steer, so a slice with that many lays them out in two columns in the corner while the screen
+// is taller than wide (the ones that come and go first: the top row, where they leave a gap and move none), its row on its
+// side. fit = touchColumns(TOUCH, { labels }); enter: fit.reset() (the scene's row is laid out); each step, before its
+// touchSet calls: fit(), or fit(list), the buttons the player's settings can show (null: the row). Cheap: it lays them out
+// again only when that changes (the phone turned, a setting)
+const touchColumns = (actions, o = {}) => {
+  let was = null;   // (the list in two columns, or null: the scene's row)
+  const fit = (list = actions) => { const now = (game.screen.portrait && list) || null; if (now === was) return; was = now; game.input.touchButtons(now || actions, now ? Object.assign({}, o, { layout: 'grid' }) : o); };
+  fit.reset = () => { was = null; };
+  return fit;
+};
+// a result menu's way back to the title (○, Backspace, a sideways swipe; Esc where the scene leaves it to the menu), read
+// once the menu has shown t > .4 s: a dodge or a skip mashed as the game ends is no answer. Each step: backOut(menu, t)
+const toTitle = () => game.go('title'), backOut = (m, t) => { m.onCancel = t > .4 ? toTitle : null; };
 /* ---- THE PROOF (tools/kits-test.mjs runs each slice's twice and compares): proof(id, n, script, state, fresh) enters the
  * slice afresh on a game clock at 0, with Math.random seeded, runs n fixed steps of 1/120 s with script(i, key) pressing
  * keys (key.hold('right'), key.up('right'), key.tap('attack')), and gives a hash of what state() returns: the numbers that
@@ -108,14 +129,18 @@ const proof = (id, n, script, state, fresh) => {
 };
 // a proof's walk: every `every` steps it lets go of the directions and holds the next of `dirs`
 const walk = (i, key, dirs, every) => { if (i % every) return; for (const d of dirs) key.up(d); key.hold(dirs[(i / every) % dirs.length]); };
-// START picks too (the touch START, a pad's Start), as Enter does: any player's
-const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } };
+// START picks too (the touch START; Enter), any player's; a pad's Options or Esc opens the standard menu
+const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } else if (game.input.map.options && game.input.pressed('options')) { game.input.consumeAll(); game.menu(); } };
+// a title's and a game over's keys: the moves and the menu's, Enter starts, and Options or Esc opens the standard menu
+// (Settings, Controls, Button symbols), so a controller reaches them before it plays (on a game over Esc is a cancel key
+// first: it goes back with ○, Options opens the menu)
+const MENU_IN = { ...E.Input.MENU, start: ['Enter', 'NumpadEnter'], options: ['Escape', 'Pad9'] };
 /** the title's menu for the slices in this file: grouped by family when there are several (FamilyMenu, in 05-families.js:
  *  the reference editions carry it, a genre kit of one slice doesn't), else a plain E.Menu */
 const menuOf = (slices, o) => new Set(slices.map(s => s.family)).size > 1 ? new FamilyMenu(slices, o) : new E.Menu(game, slices.map(s => s.label), o);
 let titleMenu = null;   // (made at the start, once the file's slices are known)
 scenes.title = {
-  view: 'side', views: ['side', 'brawler'], input: 'DEFAULT', res: 'ps1',
+  view: 'side', views: ['side', 'brawler'], input: MENU_IN, res: 'ps1',
   enter() { A.music('title'); game.resetCamera(); game.follow(null); game.cam.room = null; game.cam.bounds = null; if (gpu) gpu.enabled = false; L.enabled = false; },
   update(dt) {
     if (!titleMenu.update(dt)) pickOnStart(titleMenu);
@@ -146,14 +171,15 @@ scenes.title = {
   }
 };
 
-/* ---- GAME OVER: shared by every slice ---- */
+/* ---- GAME OVER: shared by every slice. ○, Backspace, Esc or a sideways swipe goes back to the title (as the scene's
+ * back() and every kit's result menu: backOut), Options opens the standard menu ---- */
 const overMenu = new E.Menu(game, [E.t('starter.over.retry'), E.t('starter.over.title')], { y: 118, onPick: i => game.go(i === 0 ? overMenu.from : 'title') });
 const overBg = new E.Backdrop({ sky: ['#12040c', '#3a0c1c', '#6a1a28'], moon: { x: .5, y: .3, r: 16, color: '#e8a0a0' }, stars: 30,
   layers: [{ kind: 'mountains', color: '#2a0c16', y: .72, height: .3, parallax: 0 }, { kind: 'fog', color: '#8a2a3a', y: .9, height: .12, parallax: 0, drift: 4 }] });
 scenes.over = {
-  view: 'side', input: 'DEFAULT', res: 'ps1',
-  enter(d) { overMenu.from = d.from; overMenu.i = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
-  update(dt) { if (!overMenu.update(dt)) pickOnStart(overMenu); },
+  view: 'side', input: MENU_IN, res: 'ps1',
+  enter(d) { overMenu.from = d.from; overMenu.i = 0; overMenu.t = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
+  update(dt) { backOut(overMenu, overMenu.t += dt); if (!overMenu.update(dt)) pickOnStart(overMenu); },
   back() { game.go('title'); return true; },   // a phone's back gesture: to the title, not off the page
   draw(r) {   // centred on any screen
     const y = Math.round(r.H / 2) - 60; overMenu.y = y + 58;
@@ -162,13 +188,20 @@ scenes.over = {
 };
 
 /* =====================================================================================
- * SLICE 1  ADVENTURE  (Secret of Mana, Zelda: ALttP). Three rooms: village, ruins, shrine. Talk, clear the ruins for
- * the key, open the great door, claim the crystal. THE LOOK: wall MATERIALS, ONE floorTex with PAINTED LIGHT, pitched
- * roofs, leaf-clump bushes, light shafts, dialog PORTRAITS.
- * KEYS: WASD or arrows move, J or X swings the sword, Enter or Space talks. TOUCH: the stick, ATTACK, CONFIRM.
+ * SLICE 1  ADVENTURE  (Secret of Mana, Zelda: ALttP). @modules dualsense
+ * Three rooms: village, ruins, shrine. Talk, clear the ruins for the key, open the great door, claim the crystal. THE
+ * LOOK: wall MATERIALS, ONE floorTex with PAINTED LIGHT, pitched roofs, leaf-clump bushes, light shafts, dialog PORTRAITS.
+ * KEYS (its own, ADV_KEYS: one action a key): WASD or arrows move; J, X or a left click swings the sword (a click swings
+ * toward the pointer; hold to charge a spin); E, Enter, Space or F talks and turns the page (a click on a villager in
+ * reach talks too: the one under the pointer is the one spoken to); C changes the camera. PAD: the stick moves, □ or R2
+ * swings, ✕ talks, R3 the camera, Options pauses. DUALSENSE: the light bar is his hearts, R2 buzzes once the spin is
+ * charged; any pad rumbles on hits, the charged spin and the great door. TOUCH: the stick, SWORD, and TALK (NEXT in a
+ * dialog) only beside someone; a tap on a villager talks; with Touch assists on (Settings) the sword swings by itself at
+ * a foe in reach and a press turns him to the nearest; a swipe takes the area's name and the end's box away.
  * ANY SCREEN: rooms are 4:3 in a world that goes on past them (forest above and below, the next rooms beside), so a
- * screen of any shape is filled. CAMERA (Settings, or C): ROOMS slides screen by screen as Zelda's does, the rooms beside
- * this one under a dim CURTAIN (they wait, as their monsters do); SCROLL follows the hero. The HUD sits in the corners.
+ * screen of any shape is filled. CAMERA (Settings, or C / R3): ROOMS slides screen by screen as Zelda's does, the rooms
+ * beside this one under a dim CURTAIN (they wait, as their monsters do); SCROLL follows the hero. The HUD sits in the
+ * corners.
  * ===================================================================================== */
 const ADV = (() => {
   const T = 16, ROOM = [14 * T, 12 * T], AREAS = ['village', 'ruins', 'shrine'].map(a => E.t('adventure.area.' + a));   // the rooms' names (lines)
@@ -294,12 +327,13 @@ const ADV = (() => {
     florist: { name: E.t('adventure.npc.lise'), face: Math.PI, idle: ['kneel', 'kneel', null], near: 36, talk: ['hips', 'cast'],   // tends the flower bed
       chore: () => new E.Attack('plunge', { hand: 'both', a0: -.5, a1: -.9, r0: 4, r1: 9, wind: .3, active: .16, recover: .45 }),
       lines: [E.t('adventure.lise.1'), E.t('adventure.lise.2')] },
-    villager: { name: E.t('adventure.npc.pip'), idle: [null, 'hips'], near: 50, wave: true, talk: ['hips', null], lines: [E.t('adventure.pip.1'), () => E.t('adventure.pip.2')] }   // a function: the player's own key ({key:attack})
+    villager: { name: E.t('adventure.npc.pip'), idle: [null, 'hips'], near: 50, wave: true, talk: ['hips', null], lines: [E.t('adventure.pip.1'), () => E.t('adventure.pip.2')] }   // a function: the player's own key ({key:attack}), on the device in use while the box is open
   };
   // BACKDROP (iso view): a sea of clouds
   const bg = new E.Backdrop({ sky: ['#3a74c8', '#8ac2ea', '#e4f2f4', '#9ccae6', '#5a90c8'], layers: [{ kind: 'clouds', color: '#ffffff', y: .3, height: .16, parallax: .04, drift: 3 },
     { kind: 'clouds', color: '#ffffff', y: .98, height: .4, parallax: .1, drift: 3, seed: 9 }] });
   let map, relic, entry, hero, npcs, foes, pets, items, things, roofs, shots, talk, speaker, won, keys, gems, area, held, fx;
+  let ds = null, padLight = null, padTrig = null;   // the DualSense's extras (the dualsense module), and what they show now
   // CAMERA, the player's choice: 'rooms' slides screen by screen (Zelda), 'scroll' follows the hero (Settings, or C)
   const GROUP = E.t('adventure.setting.group');   // (the settings screen's group for the slice's own settings)
   game.settings.define({ key: 'advCamera', group: GROUP, label: E.t('adventure.setting.camera'), options: ['rooms', 'scroll'].map(v => [v, E.t('adventure.setting.camera.' + v)]), value: 'rooms', help: E.t('adventure.setting.camera.help') });
@@ -309,11 +343,21 @@ const ADV = (() => {
   const gpuWanted = () => game.settings.advLight === 'gpu' || (game.settings.advLight === 'auto' && !!(window.matchMedia && matchMedia('(pointer: fine)').matches));
   const lighting = () => { if (!map) return; if (gpuWanted() && !gpu) gpu = game.enableGPU({ map }); if (gpu) Object.assign(gpu, { map, enabled: gpuWanted(), bands: 24, wrap: .5 }); };
   game.settings.define({ key: 'advLight', group: GROUP, label: E.t('adventure.setting.light'), options: ['auto', 'gpu', 'fast'].map(v => [v, E.t('adventure.setting.light.' + v)]), value: 'auto', help: E.t('adventure.setting.light.help'), apply: () => { if (game.sceneName === 'adventure') lighting(); } });
-  addEventListener('keydown', e => { if (e.code !== 'KeyC' || e.repeat || game.sceneName !== 'adventure' || game.paused) return; const v = game.settings.advCamera === 'rooms' ? 'scroll' : 'rooms'; game.settings.set('advCamera', v); game.note(E.t('adventure.note.camera', { mode: E.lang.upper(E.t('adventure.setting.camera.' + v)) })); });
+  // THE KEYS, the action adventure's (docs/CONTROLS.md): DEFAULT's moves and menus, the sword on J, X, a left click, □ and
+  // R2, talking on E, Enter, Space, F (and Z) and ✕, so no key both swings and talks (J and ✕ did: beside a villager the
+  // sword never came out); the camera on C and R3. DEFAULT's dash, skill and jump this game never reads are left out
+  const ADV_KEYS = Object.assign((({ dash, skill, jump, ...k }) => k)(E.Input.DEFAULT), {
+    attack: ['KeyJ', 'KeyX', 'Mouse0', 'Pad2', 'Pad7'], confirm: ['KeyE', 'Enter', 'NumpadEnter', 'Space', 'KeyF', 'KeyZ', 'Pad0'],
+    cancel: ['Escape', 'Backspace', 'KeyK', 'Pad1'], camera: ['KeyC', 'Pad11'] });
+  const camera = () => { const v = game.settings.advCamera === 'rooms' ? 'scroll' : 'rooms'; game.settings.set('advCamera', v); game.note(E.t('adventure.note.camera', { mode: E.lang.upper(E.t('adventure.setting.camera.' + v)) })); };
   const sliding = () => !!game.cam.room && game.cam.moving;   // a room slide holds the world still
   const roomOf = x => Math.floor(x / ROOM[0]), mod = (a, n) => ((a % n) + n) % n, near = (cx, cy, tag) => map.floorAt((cx + .5) * T, (cy + .5) * T) === tag;
   const txt = (g, s, x, y, c, o) => E.font.text(g, s, x, y, c, { shadow: '#07040c', outline: false, ...o });
-  const talkable = () => npcs.find(n => E.dist(hero, n) < 34);
+  // who he can talk to: a villager in reach, the one under the mouse first (hover moves the focus); pickNpc(q): the one
+  // in reach drawn at a screen point (r.pick: the villagers are drawn with pick), for a click or a tap on one
+  const pickNpc = q => q && game.r ? game.r.pick(q[0], q[1]).find(v => npcs.includes(v) && E.dist(hero, v) < 34) || null : null;
+  const hovered = () => game.input.lastDevice === 'mouse' ? pickNpc(game.input.pointer()) : null;
+  const talkable = () => hovered() || npcs.find(n => E.dist(hero, n) < 34);
   // CONTACT SHADOWS: a darker core in a soft ellipse, cool purple
   const shadow = (r, x, y, rad) => { r.shadow(x, y, rad, .28, '#2a2048'); r.shadow(x, y, rad * .6, .22, '#2a2048'); };
 
@@ -382,7 +426,7 @@ const ADV = (() => {
     const at = map.find('hero');
     // SWORD (Secret of Mana): J chains slash, backslash, spin, kept low (a raised blade crosses his face); short holds (hold)
     // let the follow-through settle instead of freezing; hold J to CHARGE
-    hero = Object.assign(new E.Body({ ...at, r: 4.5 }), { hp: 3, max: 3, facing: Math.PI / 2, inv: 0, hurt: 0, charge: 0, rig: RIGS.hero(),
+    hero = Object.assign(new E.Body({ ...at, r: 4.5 }), { hp: 3, max: 3, facing: Math.PI / 2, inv: 0, hurt: 0, charge: 0, autoT: 0, rig: RIGS.hero(),
       combo: new E.Combo([new E.Attack('slash', { z0: -8, z1: -11, a1: -1.2, wind: .12, hold: .1 }), new E.Attack('backslash', { z0: -11, z1: -9, a1: 1.2, hold: .1 }), new E.Attack('spin', { ...WAIST, hold: .15 })], { window: .3 }),
       spin: new E.Attack('spin', { ...WAIST, active: .36, reach: 10, lean: .3, hold: .12 }) });
     hero.sw = hero.combo;   // the attack running now
@@ -418,9 +462,20 @@ const ADV = (() => {
     // the floor is lit already; GPU lighting (if any) adds light pools and shadows
     L.enabled = false; lighting(); mood(MOOD[0]); A.music('adventure');
     game.input.touchSet('attack', E.t('adventure.touch.sword'));
+    ds = E.DualSense ? E.DualSense.attach(game, { light: true, triggers: true }) : null; padLight = padTrig = null;
+  }
+  // haptics on any pad (a DualSense's or another's), only while it is what the player plays with
+  const buzz = (s, t) => game.input.lastDevice === 'gamepad' && game.input.rumble(s, t);
+  // the DUALSENSE: the light bar is his hearts (green; amber; one left, red and pulsing; white while hurt, the crystal's
+  // blue at the end), R2 buzzes while a charged spin waits to be let go. Each is sent as it changes
+  function padExtras() {
+    if (!ds) return;
+    const h = hero, k = h.hp / h.max, c = won ? '#bff8ff' : h.hurt > 0 ? '#ffffff' : k > .67 ? '#3a8a4a' : k > .34 ? '#e8a030' : Math.floor(game.real * 3) % 2 ? '#e8283a' : '#5a0a14';
+    if (c !== padLight) ds.light(padLight = c);
+    const t = h.charge >= .6 ? 'charged' : null; if (t !== padTrig) { padTrig = t; ds.trigger('right', t && { pulse: [.1, 18, .25] }); }
   }
   // DIALOG: E.Dialog types and pages; portrait: a live close-up of the speaker
-  const say = (who, name, text) => { speaker = who; talk.say(typeof text === 'function' ? text() : text, { name, portrait: who.rig, portraitSize: 50, portraitOpts: { zoom: 2.6, turn: -.25, cape: false, bg: FACE_BG } }); };   // (at the bottom, clear of the touch buttons)
+  const say = (who, name, text) => { speaker = who; talk.say(text, { name, portrait: who.rig, portraitSize: 50, portraitOpts: { zoom: 2.6, turn: -.25, cape: false, bg: FACE_BG } }); };   // (at the bottom, clear of the touch buttons)
   function hurtHero(ang) {   // flinch, knockback, blink; true if it hurt
     if (hero.inv > 0 || won || hero.hp <= 0) return false; hero.hp -= .5; hero.inv = 1; hero.hurt = .25; hero.charge = 0; hero.combo.cancel(); hero.spin.cancel(); hero.push(Math.cos(ang) * 160, Math.sin(ang) * 160);
     game.hitFx(hero.x + Math.cos(ang) * 3, hero.y + Math.sin(ang) * 3, 12, { power: .9, angle: ang + Math.PI, color: '#ff8a6a', sound: 'hurt' }); game.flash('#ff4a3a', .06, .4);
@@ -466,23 +521,44 @@ const ADV = (() => {
   }
   function update(dt) {
     const h = hero, room = roomOf(h.x), inp = game.input, npc = talkable();
+    if (inp.pressed('camera')) camera();   // C or R3, any time (Settings has it too)
     inp.touchSet('confirm', E.t(talk.open ? 'adventure.touch.next' : 'adventure.touch.talk'), talk.open || !!npc);   // a CONTEXT button: there only when there is someone to talk to
     if (held) held.t -= dt;
     for (const n of npcs) npcLife(n, dt);
-    if (talk.update(dt)) { poseHero(dt); return; }   // dialog pauses the world
+    padExtras();
+    if (talk.update(dt)) { poseHero(dt); return; }   // dialog pauses the world (a swipe skips it: E.Dialog)
     mood(MOOD[room]);
     if (room !== area.room) area = { room, t: 2.6 }; else area.t -= dt;
+    // a swipe on a touch screen takes what is temporary away: the end's box (to the title at once), the area's name
+    if (won && held.t < 98.5 && inp.swipe(true)) return void game.go('title');
+    if (area.t > 0 && inp.swipe(true)) area.t = 0;
     if (sliding() || won || held && held.t > 0) { poseHero(dt); return; }   // the room slides or the hero cheers
     h.inv -= dt; h.hurt -= dt; if (h.hp <= 0) return;
-    if (npc && inp.pressed('confirm')) return void say(npc, npc.name, npc.lines[npc.said++ % npc.lines.length]);
+    // talk: confirm beside a villager; a left click on the one under the pointer (it doesn't swing); a tap on one in reach
+    const tap = inp.lastDevice === 'touch' && pickNpc(inp.clicked()), click = !!npc && npc === hovered() && inp.pressed('attack');
+    const who = tap || (npc && (inp.pressed('confirm') || click) ? npc : null);
+    if (who) { inp.consume('attack'); return void say(who, who.name, who.lines[who.said++ % who.lines.length]); }
     // screen-relative keys become a ground direction; swings root the hero
     const mv = inp.move(), md = game.view.screenDirToGround(mv[0], mv[1]), sp = h.sw.busy ? 20 : h.charge > .15 ? 45 : 80;
     if (Math.hypot(md[0], md[1]) > .1 && !h.sw.busy) h.facing = Math.atan2(md[1], md[0]);
     const hurt = h.hurt > 0, acc = (hurt ? 400 : 900) * dt; h.vx = approach(h.vx, hurt ? 0 : md[0] * sp, acc); h.vy = approach(h.vy, hurt ? 0 : md[1] * sp, acc);
-    // sword: one hit per target per swing; a press chains the combo; holding J charges, letting go spins
-    if (inp.buffered('attack') && !h.spin.busy && h.combo.press()) { inp.consume('attack'); h.charge = 0; }
-    if (inp.down('attack') && !h.sw.busy) { if (h.charge < .6 && (h.charge += dt) >= .6) { A.sfx('charge'); P.glints(...h.rig.tip(), 6); game.flash('#fff4c0', .1, .35); h.rig.kick(5); } }
+    // sword: one hit per target per swing; a press chains the combo; holding J charges, letting go spins. A swing from a
+    // left click goes toward the pointer (the keys and a pad swing the way he faces)
+    const prey = () => foes.filter(f => f.room === room && !f.hang && !(f.dying > 0));   // (what the touch assists swing at)
+    if (inp.buffered('attack') && !h.spin.busy && h.combo.press()) {
+      inp.consume('attack'); h.charge = 0;
+      const m = inp.lastDevice === 'mouse' && game.r && inp.pointer(), at = m && game.r.w(h.x, h.y, h.z + 10), d = m && game.view.screenDirToGround(m[0] - at[0], m[1] - at[1]);   // (the pointer and him on screen)
+      const t = !m && inp.assist && E.assist.nearest(h.x, h.y, prey(), 32);   // TOUCH ASSIST: a press turns him to the nearest foe
+      if (d && (d[0] || d[1])) h.facing = Math.atan2(d[1], d[0]); else if (t) h.facing = E.angleTo(h, t);
+    }
+    if (inp.down('attack') && !h.sw.busy) { if (h.charge < .6 && (h.charge += dt) >= .6) { A.sfx('charge'); P.glints(...h.rig.tip(), 6); game.flash('#fff4c0', .1, .35); h.rig.kick(5); buzz(.35, .1); } }
     else { if (h.charge >= .6 && h.spin.start()) game.shake(2); h.charge = 0; }
+    // TOUCH ASSIST (input.assist: touch play with Settings, Touch assists on): the sword swings by itself at a foe in reach,
+    // so the thumb is free to move; the charged spin stays the player's
+    h.autoT -= dt;
+    if (inp.assist && !h.combo.busy && !h.spin.busy && !inp.down('attack') && h.charge === 0 && h.autoT <= 0) {
+      const t = E.assist.nearest(h.x, h.y, prey(), 24); if (t && h.combo.press()) { h.facing = E.angleTo(h, t); h.autoT = .35; }
+    }
     if (h.charge >= .6 && Math.random() < dt * 12) P.glints(...h.rig.tip(), 1, '#fff4a0', 4);
     for (const a of [h.combo, h.spin]) if (a.update(dt) === 'active') A.sfx(a === h.combo && h.combo.step < 2 ? 'swing' : 'whoosh');
     const sw = h.sw = h.spin.busy ? h.spin : h.combo, round = sw === h.spin || h.combo.step === 2;   // spins hit all around
@@ -503,13 +579,13 @@ const ADV = (() => {
     }
     // the key opens the door and warps the hero inside
     if (keys > 0 && !gate.open && E.dist(h, gate) < 22) {
-      gate.open = true; keys--; A.sfx('door'); game.shake(3); P.dust(gate.x, gate.y + 10, 2, 14, { color: '#8a7a6a', speed: 50 });
+      gate.open = true; keys--; A.sfx('door'); game.shake(3); buzz(.6, .3); P.dust(gate.x, gate.y + 10, 2, 14, { color: '#8a7a6a', speed: 50 });
       game.after(.5, () => { Object.assign(h, { x: entry.x, y: entry.y, vx: 0, vy: 0, facing: -Math.PI / 2 }); game.cam.snap = true; game.flash('#07040c', .5); A.sfx('warp'); });
     }
     for (const it of items) if (!it.got && it.kind === 'relic' && Math.random() < dt * 5) P.glints(it.x, it.y, 22, 1, '#bff8ff', 14);   // the relic sparkles
     for (const it of items) if (!it.got && E.dist(it, h) < (it.kind === 'relic' ? 15 : 10)) {
       it.got = true; P.glints(it.x, it.y, 6, 4); if (it.kind === 'gem') { gems++; A.sfx('coin'); } else if (it.kind === 'heart') { h.hp = Math.min(h.max, h.hp + 1); A.sfx('heal'); }
-      else { won = true; held = { spr: CRYSTALS[1], t: 99 }; game.flash('#ffffff', .2); P.glints(it.x, it.y, 20, 24, '#bff8ff', 30); A.music('victory'); game.after(6, () => game.go('title')); }
+      else { won = true; held = { spr: CRYSTALS[1], t: 99 }; game.flash('#ffffff', .2); buzz(.5, .4); P.glints(it.x, it.y, 20, 24, '#bff8ff', 30); A.music('victory'); game.after(6, () => game.go('title')); }
     }
     // enemies act only in the hero's room. A hit stuns (no AI); the last plays the death, then vanish()
     for (const f of foes) {
@@ -641,7 +717,7 @@ const ADV = (() => {
       if (it.kind === 'relic') r.sprite(it.x, it.y, 18 + bob, CRYSTALS[0], { glow: .5 });   // (its sparkle comes from update: draw changes nothing)
       else { shadow(r, it.x, it.y, 3); r.sprite(it.x, it.y, 3 + bob, it.kind === 'gem' ? GEM : HEART, { glow: .5 }); }
     }
-    for (const b of [...npcs, ...pets]) r.actor(b.x, b.y, b.z || 0, (g, ox, oy) => (b.rig || b.look).draw(g, ox, oy, view), { every: 2, key: b });   // townsfolk animate every other frame (a phone's frame time goes to the hero and foes)
+    for (const b of [...npcs, ...pets]) r.actor(b.x, b.y, b.z || 0, (g, ox, oy) => (b.rig || b.look).draw(g, ox, oy, view), { every: 2, key: b, pick: npcs.includes(b) ? b : undefined });   // townsfolk animate every other frame (a phone's frame time goes to the hero and foes); a villager can be clicked (r.pick)
     for (const f of foes) if (!f.dead) {   // tells shiver (a goblin's builds); dying foes blink before the poof
       const c = f.atk, tell = f.tell ? .7 : f.kind === 'goblin' && c.phase === 'wind' ? .3 + c.u * 1.5 : 0;
       r.actor(f.x + shiver(tell), f.y, f.z, (g, ox, oy) => f.look.draw(g, ox, oy, view), { flash: f.flash > 0 || f.dying > 0 && f.dying < .4 && Math.floor(game.time * 16) % 2 });
@@ -691,15 +767,16 @@ const ADV = (() => {
         return txt(g, E.t('adventure.won.score', { gems, best: best('adventure', gems) }), r.W / 2, wy + 34, '#ffe08a', { align: 'center' });
       }
       if (talk.open) return;
-      if (!touch()) {
-        const a = prompt('attack', E.t('adventure.prompt.sword')), b = prompt('confirm', E.t('adventure.prompt.talk')), w = E.font.width(a) + E.font.width(b) + 26, cx = r.W - w - 4, cy = r.H - 22;
+      if (!touch()) {   // (above the touch buttons where they show: a tablet played with keys or a pad)
+        const ta = game.input.touchArea(), a = prompt('attack', E.t('adventure.prompt.sword')), b = prompt('confirm', E.t('adventure.prompt.talk')), w = E.font.width(a) + E.font.width(b) + 26, cx = r.W - w - 4, cy = ta ? Math.round(ta.y0) - 22 : r.H - 22;
         E.ui.box(g, cx, cy, w, 18, WIN); txt(g, a, cx + 8, cy + 5, '#d8d0f0');
         txt(g, b, cx + w - 8 - E.font.width(b), cy + 5, npc && Math.floor(game.real * 3) % 2 ? '#ffe08a' : '#d8d0f0');   // 'Talk' blinks near a villager
       }
-      if (npc) {   // a speech bubble: you can talk
-        const [fx, fy] = r.w(npc.x, npc.y, 0), q = E.charView(r.view).p(0, 0, 44), x = Math.round(fx + q[0]), y = Math.round(fy + q[1]);
-        E.ui.box(g, x - 11, y - 14, 22, 12, WIN); px.poly(g, [[x - 4, y - 3], [x + 2, y - 3], [x - 3, y + 1]], WIN.border);
-        for (let k = 0; k < 3; k++) px.rect(g, x - 6 + k * 5, y - 9 - (Math.floor(game.real * 3) % 3 === k ? 1 : 0), 2, 2, '#ffe08a');
+      if (npc) {   // a speech bubble: you can talk; with keys or a pad it holds the key that talks (✕, E), read from ten feet
+        const [fx, fy] = r.w(npc.x, npc.y, 0), q = E.charView(r.view).p(0, 0, 44), x = Math.round(fx + q[0]), y = Math.round(fy + q[1]), k = !touch() && game.input.label('confirm'), bw = k ? Math.max(22, E.font.width(k) + 10) : 22;
+        E.ui.box(g, x - Math.round(bw / 2), y - 14, bw, 12, WIN); px.poly(g, [[x - 4, y - 3], [x + 2, y - 3], [x - 3, y + 1]], WIN.border);
+        if (k) txt(g, k, x, y - 11 - (Math.floor(game.real * 3) % 2), '#ffe08a', { align: 'center' });
+        else for (let j = 0; j < 3; j++) px.rect(g, x - 6 + j * 5, y - 9 - (Math.floor(game.real * 3) % 3 === j ? 1 : 0), 2, 2, '#ffe08a');
       }
       if (area.t > 0) {   // the area's name drops in, then goes
         const w = E.font.width(AREAS[area.room]) + 20, y = Math.round(42 - (Math.max(0, area.t - 2.3) + Math.max(0, .3 - area.t)) * 120);
@@ -713,7 +790,7 @@ const ADV = (() => {
     for (let i = 0; i < 3; i++) { px.rect(g, x + i * (w + 2), y, w, h, i === room ? '#fff4c0' : '#1a1838'); px.rect(g, x + i * (w + 2) + 1, y + 1, w - 2, h - 2, i === room ? C[i] : E.shade(C[i], -.45)); }
     if (Math.floor(game.real * 3) % 2) px.rect(g, x + Math.round(hero.x / ROOM[0] * (w + 2)) - 1, y + 1 + Math.round(clamp((hero.y - OY) / ROOM[1], 0, 1) * (h - 4)), 2, 2, '#ffffff');
   }
-  return { view: 'threequarter', views: ['threequarter', 'topdown', 'iso'], input: 'DEFAULT', res: 'ps1', propSize: 1.25, pausable: true, touch: ['attack', 'confirm'], enter: start, update, draw,
+  return { view: 'threequarter', views: ['threequarter', 'topdown', 'iso'], input: ADV_KEYS, res: 'ps1', propSize: 1.25, pausable: true, touch: ['confirm', 'attack'], enter: start, update, draw,   // (TALK first: as it pops up, SWORD stays under the thumb)
     // the player zooms in to 2x, and out as far as the world round the rooms fills the screen: to .85x on a wide one, not
     // at all held upright (its forest is sized for 1x there). A TileMap scene rotates cleanly
     camera: { zoom: g => [g.upright ? 1 : .85, 2], rotate: true },
@@ -721,7 +798,7 @@ const ADV = (() => {
     /** the proof: a walk round the village and into the ruins, the sword swinging and every word read; a hash of the run */
     run: (n = 600) => proof('adventure', n, (i, k) => { walk(i, k, ['right', 'down', 'left', 'up'], 90); if (i % 40 === 20) k.tap('attack'); if (i % 120 === 60) k.tap('confirm'); },
       () => [hero.x, hero.y, hero.hp, gems, keys, area, won, foes.map(f => [f.x, f.y, f.hp])]),
-    exit() { game.cam.room = null; game.cam.smooth = .18; if (gpu) gpu.enabled = false; L.enabled = false; } };
+    exit() { game.cam.room = null; game.cam.smooth = .18; if (gpu) gpu.enabled = false; L.enabled = false; if (ds) ds.clear(); } };
 })();
 scenes.adventure = ADV;
 

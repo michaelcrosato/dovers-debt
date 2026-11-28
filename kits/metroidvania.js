@@ -1,5 +1,5 @@
 // The METROIDVANIA kit's game (a world of rooms: its map, two abilities that open its gates, a save room, two bosses), readable: the starter's shell (src/starter/00-shell.js), then
-// the slice from line 164 (src/starter/25-metroidvania.js: its header says what it plays and how), then the start (90-start.js), as the
+// the slice from line 190 (src/starter/25-metroidvania.js: its header says what it plays and how), then the start (90-start.js), as the
 // single-file kit holds them between GAME START and GAME END. metroidvania.html plays it; node kits/test.mjs metroidvania runs it headless.
 /* ============================== GAME START ==============================
  * MY-3D2DGE STARTER: a title menu and vertical slices, one per genre (a genre kit file holds one; the file with every
@@ -26,7 +26,7 @@ const P = game.particles, L = game.lights, A = game.audio;
 const scenes = {};
 let gpu = null;                               // WebGPU lighting, used by the adventure slice only
 const best = (k, v) => { const old = E.store.get('best:' + k, 0); if (v > old) E.store.set('best:' + k, v); return Math.max(old, v); };
-// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, 'X Sword' on a pad, 'ATTACK Sword' (the
+// a prompt in the player's own controls, after rebinding: 'J Sword' on a keyboard, '□ Sword' on a pad (X with Xbox's), 'ATTACK Sword' (the
 // button's name) on a touch screen, where the buttons sit over the bottom corner: touch() says so, to move a prompt off it.
 // word is a line (E.t), and the two are a line too (starter.prompt), so a language can put them the other way round
 const prompt = (a, word) => E.t('starter.prompt', { key: game.input.label(a), word }), touch = () => game.input.lastDevice === 'touch';
@@ -40,10 +40,14 @@ const SLICES = [
   { id: 'brawler', label: 'BRAWLER', about: 'SIDE-SCROLLING BEAT-EM-UP', family: 'FIGHTING' },
   { id: 'fighting', label: 'FIGHTING', about: 'ONE ON ONE, BEST OF THREE', family: 'FIGHTING' },
   { id: 'shooter', label: 'SHOOTER', about: 'VERTICAL SHOOT-EM-UP', family: 'ARCADE' },
+  { id: 'blaster', label: 'BLASTER', about: 'INTO THE SCREEN: SIX STAGES, FOUR BOSSES', family: 'ARCADE' },
   { id: 'arcade', label: 'ARCADE', about: 'A CABINET OF THREE CLASSICS', family: 'ARCADE' },
   { id: 'pinball', label: 'PINBALL', about: 'ONE TABLE: RAMP, MULTIBALL, JACKPOT', family: 'ARCADE' },
   { id: 'kart', label: 'KART', about: 'MODE 7 KARTS, THREE LAPS', family: 'RACING' },
-  { id: 'road', label: 'ROAD', about: 'A COAST ROAD AGAINST THE CLOCK', family: 'RACING' },
+  { id: 'road', label: 'ROAD', about: 'RACE, FIGHT, CHASE AND FLY DOWN THE ROAD', family: 'RACING' },
+  { id: 'zero', label: 'ZERO', about: 'ANTI-GRAVITY: A CITY, A RIBBON IN THE SKY', family: 'RACING' },
+  { id: 'special', label: 'SPECIAL', about: 'A PLANET, A HALF-PIPE, AN ARENA, A FORT, A ROOM', family: 'ARCADE' },
+  { id: 'sky', label: 'SKY', about: 'PLANE, SKYDIVE, BELT, GLIDER, HELICOPTER, AIRSHIP', family: 'FLIGHT' },
   { id: 'puzzle', label: 'PUZZLE', about: 'FALLING BLOCKS AND FALLING PAIRS', family: 'PUZZLE' },
   { id: 'rhythm', label: 'RHYTHM', about: 'STEP UP! FOUR LANES, TWO SONGS', family: 'MUSIC' },
   { id: 'rpg', label: 'RPG', about: 'A JOURNEY: TOWN, WORLD, CAVE, BATTLES', family: 'RPG' },
@@ -61,8 +65,9 @@ const SLICES = [
    top of the slice's start: tall on a phone held upright). Keys every slice shares besides: V changes the camera view,
    [ and ] turn it (camera.rotate), 0 resets it (the player's zoom too), G toggles GPU lighting, M mutes */
 const camOpt = () => (game.scene && game.scene.camera) || {};
+const bound = code => Object.values(game.input.map).some(cs => cs.includes(code));   // (a key the scene's own controls use is theirs: the shell's stands aside)
 addEventListener('keydown', e => {
-  if (e.repeat) return;
+  if (e.repeat || bound(e.code)) return;
   if (e.code === 'KeyV') { game.nextView(); game.note(E.lang.upper(E.t('starter.note.view', { view: game.view.label }))); }
   else if (e.code === 'Digit0') { game.settings.set('zoom', 1); game.resetCamera(); game.note(E.t('starter.note.camera_reset')); }   // (resetCamera draws it at once)
   else if ((e.code === 'BracketLeft' || e.code === 'BracketRight') && camOpt().rotate) { game.rotateView(e.code === 'BracketLeft' ? -45 : 45); game.note(E.t('starter.note.turn', { angle: game.yaw })); }
@@ -86,8 +91,24 @@ const HEROES = [   // six heroes, each dressed with the HD rig options
 HEROES.forEach((h, i) => { h.x = MID + (i - 2.5) * 35; });
 // the corner's buttons (menu, full screen, the page's ? API) in game pixels: about 170 x 60 CSS pixels at the top right
 const corner = () => { const S = game.screen, k = S.dpr / S.S; return [170 * k, 60 * k]; };
-// where a HUD's top-right corner ends: left of the corner's menu button while it stays there (a touch screen), else the edge
-const cornerX = () => { const ca = touch() && game.cornerArea(); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// where a HUD's top-right corner ends: left of the corner's menu button while it stays there in play (a touch screen,
+// from the first frame, before any touch: cornerArea's pinned), else the edge
+const cornerX = () => { const ca = game.cornerArea({ pinned: true }); return ca && ca.y0 < 40 ? Math.floor(ca.x0) - 4 : game.W; };
+// the touch buttons upright: a row of four or five reaches across the screen's middle into the move stick's half, under
+// the left thumb set down to steer, so a slice with that many lays them out in two columns in the corner while the screen
+// is taller than wide (the ones that come and go first: the top row, where they leave a gap and move none), its row on its
+// side. fit = touchColumns(TOUCH, { labels }); enter: fit.reset() (the scene's row is laid out); each step, before its
+// touchSet calls: fit(), or fit(list), the buttons the player's settings can show (null: the row). Cheap: it lays them out
+// again only when that changes (the phone turned, a setting)
+const touchColumns = (actions, o = {}) => {
+  let was = null;   // (the list in two columns, or null: the scene's row)
+  const fit = (list = actions) => { const now = (game.screen.portrait && list) || null; if (now === was) return; was = now; game.input.touchButtons(now || actions, now ? Object.assign({}, o, { layout: 'grid' }) : o); };
+  fit.reset = () => { was = null; };
+  return fit;
+};
+// a result menu's way back to the title (○, Backspace, a sideways swipe; Esc where the scene leaves it to the menu), read
+// once the menu has shown t > .4 s: a dodge or a skip mashed as the game ends is no answer. Each step: backOut(menu, t)
+const toTitle = () => game.go('title'), backOut = (m, t) => { m.onCancel = t > .4 ? toTitle : null; };
 /* ---- THE PROOF (tools/kits-test.mjs runs each slice's twice and compares): proof(id, n, script, state, fresh) enters the
  * slice afresh on a game clock at 0, with Math.random seeded, runs n fixed steps of 1/120 s with script(i, key) pressing
  * keys (key.hold('right'), key.up('right'), key.tap('attack')), and gives a hash of what state() returns: the numbers that
@@ -108,14 +129,18 @@ const proof = (id, n, script, state, fresh) => {
 };
 // a proof's walk: every `every` steps it lets go of the directions and holds the next of `dirs`
 const walk = (i, key, dirs, every) => { if (i % every) return; for (const d of dirs) key.up(d); key.hold(dirs[(i / every) % dirs.length]); };
-// START picks too (the touch START, a pad's Start), as Enter does: any player's
-const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } };
+// START picks too (the touch START; Enter), any player's; a pad's Options or Esc opens the standard menu
+const pickOnStart = m => { const P = game.players; if (P.some(I => I.pressed('start'))) { P.forEach(I => I.consumeAll()); m.onPick(m.i, m.items[m.i]); } else if (game.input.map.options && game.input.pressed('options')) { game.input.consumeAll(); game.menu(); } };
+// a title's and a game over's keys: the moves and the menu's, Enter starts, and Options or Esc opens the standard menu
+// (Settings, Controls, Button symbols), so a controller reaches them before it plays (on a game over Esc is a cancel key
+// first: it goes back with ○, Options opens the menu)
+const MENU_IN = { ...E.Input.MENU, start: ['Enter', 'NumpadEnter'], options: ['Escape', 'Pad9'] };
 /** the title's menu for the slices in this file: grouped by family when there are several (FamilyMenu, in 05-families.js:
  *  the reference editions carry it, a genre kit of one slice doesn't), else a plain E.Menu */
 const menuOf = (slices, o) => new Set(slices.map(s => s.family)).size > 1 ? new FamilyMenu(slices, o) : new E.Menu(game, slices.map(s => s.label), o);
 let titleMenu = null;   // (made at the start, once the file's slices are known)
 scenes.title = {
-  view: 'side', views: ['side', 'brawler'], input: 'DEFAULT', res: 'ps1',
+  view: 'side', views: ['side', 'brawler'], input: MENU_IN, res: 'ps1',
   enter() { A.music('title'); game.resetCamera(); game.follow(null); game.cam.room = null; game.cam.bounds = null; if (gpu) gpu.enabled = false; L.enabled = false; },
   update(dt) {
     if (!titleMenu.update(dt)) pickOnStart(titleMenu);
@@ -146,14 +171,15 @@ scenes.title = {
   }
 };
 
-/* ---- GAME OVER: shared by every slice ---- */
+/* ---- GAME OVER: shared by every slice. ○, Backspace, Esc or a sideways swipe goes back to the title (as the scene's
+ * back() and every kit's result menu: backOut), Options opens the standard menu ---- */
 const overMenu = new E.Menu(game, [E.t('starter.over.retry'), E.t('starter.over.title')], { y: 118, onPick: i => game.go(i === 0 ? overMenu.from : 'title') });
 const overBg = new E.Backdrop({ sky: ['#12040c', '#3a0c1c', '#6a1a28'], moon: { x: .5, y: .3, r: 16, color: '#e8a0a0' }, stars: 30,
   layers: [{ kind: 'mountains', color: '#2a0c16', y: .72, height: .3, parallax: 0 }, { kind: 'fog', color: '#8a2a3a', y: .9, height: .12, parallax: 0, drift: 4 }] });
 scenes.over = {
-  view: 'side', input: 'DEFAULT', res: 'ps1',
-  enter(d) { overMenu.from = d.from; overMenu.i = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
-  update(dt) { if (!overMenu.update(dt)) pickOnStart(overMenu); },
+  view: 'side', input: MENU_IN, res: 'ps1',
+  enter(d) { overMenu.from = d.from; overMenu.i = 0; overMenu.t = 0; A.music(null); A.sfx('die'); game.follow(null); game.focus(0, 0, 0); if (gpu) gpu.enabled = false; L.enabled = false; },
+  update(dt) { backOut(overMenu, overMenu.t += dt); if (!overMenu.update(dt)) pickOnStart(overMenu); },
   back() { game.go('title'); return true; },   // a phone's back gesture: to the title, not off the page
   draw(r) {   // centred on any screen
     const y = Math.round(r.H / 2) - 60; overMenu.y = y + 58;
@@ -162,17 +188,25 @@ scenes.over = {
 };
 
 /* =====================================================================================
- * SLICE 12  METROIDVANIA  (Metroid, Super Metroid, Symphony of the Night). @modules rooms
+ * SLICE 12  METROIDVANIA  (Metroid, Super Metroid, Symphony of the Night). @modules rooms dualsense
  * A research station buried in a moon: twelve rooms on a grid of screens (the landing site, the caverns, a grotto, a
  * flooded shaft, a shrine under the water, the save room, a tower, the nest, the laboratory, the cold store, a lift
  * shaft, the reactor). Two abilities found on the way open the gates: the SPRING BOOTS (a second jump in the air; the
  * green hatch and the tower's climb), in the shrine at the shaft's foot, and the PHASE DASH (the blue hatch), which the
  * CARAPACE guards at the top of the tower. The WARDEN waits in the reactor.
- * KEYS: arrows / WASD move, Space / Z jump, X / J fire (hold it: a charged shot), E / F the lash (a short energy whip
- *   from the cannon: it cuts, knocks shots away and catches the rings to swing from), Shift / C dash, Q held stands
- *   still to aim, Tab / R the map. The cannon aims eight ways: up, up and forward, forward, and in the air down and
- *   forward, or down (crouched, it fires low). Down crouches and crawls; a ledge caught when falling is climbed with up.
- * TOUCH: the stick (it aims too), JUMP, FIRE (beside a foe, or near a ring in the air, it lashes), DASH and MAP.
+ * KEYS: arrows / WASD move, Space / Z jump, X / J / a left click fire (hold it: a charged shot), E / F / a right click
+ *   the lash (a short energy whip from the cannon: it cuts, knocks shots away and catches the rings to swing from),
+ *   Shift / C dash, Q held stands still to aim, Tab / R the map. The cannon aims eight ways: up, up and forward, forward,
+ *   and in the air down and forward, or down (crouched, it fires low). Down crouches and crawls; a ledge caught when
+ *   falling is climbed with up. THE MOUSE aims too, the eight ways, where it points (moved in the last two seconds, and
+ *   no up or down key held: those win); standing, a point behind the hero turns him.
+ * PAD: the stick or d-pad moves and aims, ✕ jump, □ or R2 fire, △ the lash, R1 (or ○) dash, L1 or L2 held aims in
+ *   place, the touchpad or Create the map, Options pauses. DUALSENSE: the light bar is the suit's energy (green, amber,
+ *   red and flashing low; white as it saves), R2 clicks as it fires and buzzes once a charged shot is ready; any pad
+ *   rumbles on hits taken, kills, the bosses' blows, a charged shot and a pickup.
+ * TOUCH: the stick (it aims too), JUMP, FIRE, DASH (once found) and MAP (upright, in two columns in the corner, the
+ *   stick's half clear); with Touch assists on (Settings), FIRE beside a foe, or near a ring in the air, lashes (it says
+ *   LASH: a context button). A swipe closes the map and takes the banners, the controls hint and the end's box away.
  * THE MAP: the rooms seen, cell by cell, their doors, the save room (S) and the bosses' (B); the corner shows the cells
  * round you. SAVE: step onto the station (it refills energy); the next visit starts there.
  * Deep links: #metroidvania/miniboss and #metroidvania/boss (a practice: the abilities given, at the arena's door),
@@ -182,8 +216,15 @@ scenes.over = {
  * the bosses and the look.
  * ===================================================================================== */
 const MVANIA = (() => {
-  const T = 16, KEYS = Object.assign({}, E.Input.PLATFORMER, { fire: ['KeyX', 'KeyJ', 'Mouse0', 'Pad2', 'Pad7'], melee: ['KeyE', 'KeyF', 'Pad3'], lock: ['KeyQ', 'Pad4', 'Pad6'], map: ['Tab', 'KeyR', 'Pad8'] });
+  // THE KEYS: PLATFORMER's moves and jump; fire and the lash on a mouse's buttons too; the dash's R1 first (a pad's prompt
+  // names it; ○ still dashes); the map on the DualSense's touchpad as well as Create (first: other pads' prompt). No M for
+  // the map: the shell's M mutes
+  const T = 16, KEYS = Object.assign({}, E.Input.PLATFORMER, { fire: ['KeyX', 'KeyJ', 'Mouse0', 'Pad2', 'Pad7'], melee: ['KeyE', 'KeyF', 'Mouse2', 'Pad3'], lock: ['KeyQ', 'Pad4', 'Pad6'], map: ['Tab', 'KeyR', 'Pad8', 'Pad17'],
+    dash: ['ShiftLeft', 'ShiftRight', 'KeyC', 'KeyL', 'Pad5', 'Pad1'] });
   delete KEYS.attack; delete KEYS.skill;
+  // the touch buttons (MELEE first: it pops up only with the assists off, so the others stay under the thumb); upright, in
+  // two columns in the corner, without MELEE while Settings, Touch assists keeps it away (FIRE lashes then), MAP in the corner
+  const TOUCH = ['melee', 'jump', 'fire', 'dash', 'map'], TOUCH_ASSIST = TOUCH.slice(1), fit = touchColumns(TOUCH);
   /* ---- THE WORLD: each room's top-left screen on the grid, its name (a line) and area (the look), its rows (top first) ---- */
   const ROOMS = {
     landing: { at: [0, 1], name: E.t('metroidvania.room.landing'), area: 'cave', rows: [
@@ -501,6 +542,18 @@ const MVANIA = (() => {
     colors: { skin: '#f0c8a8', cloth: '#d86a24', pants: '#b85a1c', boot: '#6a3218', metal: '#5ad050', glove: '#e8c040', belt: '#e8c040', trim: '#f0d048' } });
   let seals = [], recharge = null, onRe = false, world, hero, rig, hp, inv, aim, aimA, charge, cool, lash, foes, items, rings, orbs, gates, station, ship, fx, banner, got, mapOpen, dead, won, wonT, visited, song, onPad, mode = null, age, hint, bolt;
   const tanks = () => [...world.got].filter(g => g.startsWith('tank:')).length, MAXHP = () => 99 + tanks() * 100;
+  // the DUALSENSE (the dualsense module): the light bar is the suit's energy (green, amber, red and flashing low; white
+  // as it saves), R2 clicks like a gun's trigger as it fires and buzzes while a charged shot waits. Each is sent as it
+  // changes. buzz: a rumble on any pad, while it is what the player plays with
+  let ds = null, padLight = null, padTrig = null;
+  const buzz = (s, t) => game.input.lastDevice === 'gamepad' && game.input.rumble(s, t);
+  function padExtras() {
+    if (!ds) return;
+    const k = hp / MAXHP(), c = won ? '#ffd060' : dead > 0 ? '#400808' : got && got.title === E.t('metroidvania.saved') && got.t < 1.5 ? '#ffffff' : k > .5 ? '#5ad050' : k > .25 ? '#e8a030' : Math.floor(game.real * 6) % 2 ? '#ff2a2a' : '#5a0a0a';
+    if (c !== padLight) ds.light(padLight = c);
+    const t = mapOpen || dead > 0 || won ? null : charge >= .7 ? 'ready' : 'gun';
+    if (t !== padTrig) { padTrig = t; ds.trigger('right', t === 'ready' ? { pulse: [0, 30, .35] } : t && { weapon: [.15, .45, .5] }); }
+  }
   // a new run in a world: loaded from its save unless fresh; at: a practice's room (got: what it is given)
   function start(o = {}) {
     world = makeWorld(o.id || 'metroidvania'); won = false; wonT = 0; visited = new Set(); song = null; fx = []; banner = got = null; mapOpen = false; dead = 0; age = 0; hint = 7;
@@ -514,7 +567,7 @@ const MVANIA = (() => {
   const ENTRY = { arena: [17 * T, 2 * T], reactor: [2.5 * T, 2 * T] };   // (a practice's start: inside the door)
   // into a room: its creatures (the bosses beaten stay beaten), what is still to find, the rings, the hatches, the song
   function arrive() {
-    const R = world.room, m = R.map; foes = []; items = []; rings = []; orbs = []; shots.clear(); lash = null; if (hero.swinging) hero.release();
+    const R = world.room, m = R.map; foes = []; items = []; rings = []; orbs = []; shots.clear(); lash = null; if (hero.swinging) hero.release();   // (the hero's room, entered)
     for (const s of m.spawns) {
       const k = s.tag;
       if (FOES[k]) { if (!(k === 'carapace' && world.has('dash')) && !(k === 'warden' && won)) foes.push(spawn(k, s, m)); }
@@ -544,9 +597,19 @@ const MVANIA = (() => {
   }
 
   /* ---- PLAY ---- */
-  // the cannon's aim from the stick, one of eight ways ([x, z], a unit): forward by default; crouched it fires low
+  // THE MOUSE aims where it points: the way from the hero's chest to the pointer on screen (x right, y down, as the
+  // stick's), while it aimed last (moved or clicked in the last two seconds) and no up or down key is held; else null
+  function mouseAim(I) {
+    if (I.aimSource !== 'mouse' || !(I.mouse.t > I.clock - 2) || I.down('up') || I.down('down') || !game.r) return null;
+    const m = I.pointer(), c = game.r.w(hero.x, 0, hero.z + 16); if (!m) return null;   // (the pointer and him on screen, the last frame's)
+    const dx = m[0] - c[0], dy = m[1] - c[1], l = Math.hypot(dx, dy); return l > 6 ? [dx / l, dy / l] : null;
+  }
+  // the cannon's aim from the stick (or the mouse), one of eight ways ([x, z], a unit): forward by default; crouched it
+  // fires low. The mouse behind him turns him while he stands; running, he aims on the side he runs
   function aimFrom(I, lock) {
-    const [mx, my] = I.move(), sx = Math.abs(mx) > .35 ? Math.sign(mx) : 0, up = my < -.45, dn = my > .45, air = !hero.onGround && !hero.swimming;
+    const ma = mouseAim(I), [mx, my] = ma || I.move(), up = my < -.45, dn = my > .45, air = !hero.onGround && !hero.swimming;
+    let sx = Math.abs(mx) > .35 ? Math.sign(mx) : 0;
+    if (ma && sx && sx !== hero.facing) { if (Math.abs(I.move()[0]) > .35) sx = hero.facing; else hero.facing = sx; }
     if (lock && sx) hero.facing = sx;
     const f = hero.facing, k = Math.SQRT1_2;
     return up ? (sx || lock && mx ? [sx * k, k] : [0, 1]) : dn && (air || lock) ? (sx ? [sx * k, -k] : air ? [0, -1] : [f * k, -k]) : [f, 0];
@@ -588,7 +651,7 @@ const MVANIA = (() => {
   }
   function kill(f) {
     f.dead = true; const z = f.kind === 'warden' ? f.z + 46 : f.z + f.h / 2;
-    P.explosion(f.x, 0, z, f.boss ? 2.2 : .7, { debris: DEBRIS[f.kind] }); A.sfx('explode'); game.shake(f.boss ? 8 : 2);
+    P.explosion(f.x, 0, z, f.boss ? 2.2 : .7, { debris: DEBRIS[f.kind] }); A.sfx('explode'); game.shake(f.boss ? 8 : 2); buzz(f.boss ? .9 : .2, f.boss ? .5 : .05);
     if (!f.boss && Math.random() < .4) orbs.push({ x: f.x, z: f.z + 4, vx: 0, vz: 110, w: 8, h: 8, t: 0 });
     if (f.boss) game.after(.8, frame);   // (the camera back on the hero)
     if (f.kind === 'carapace') { items.push({ kind: 'dash', x: clamp(f.x, 3 * T, world.map.w * T - 3 * T), z: f.z + 10, w: 14, h: 14, float: true }); tune(); game.flash('#ffffff', .5, .4); }
@@ -596,7 +659,7 @@ const MVANIA = (() => {
   }
   function hurt(n, dir) {
     if (inv > 0 || dead || won) return;
-    hp -= n; inv = 1.1; hero.knock(dir || -hero.facing, 110, 150, .22); A.sfx('hurt'); game.flash('#ff3030', .12, .2); game.shake(2);
+    hp -= n; inv = 1.1; hero.knock(dir || -hero.facing, 110, 150, .22); A.sfx('hurt'); game.flash('#ff3030', .12, .2); game.shake(2); buzz(.5, .15);
     P.text(hero.x, 0, hero.z + 40, '-' + n, '#ff8a8a');
     if (hp <= 0) { hp = 0; dead = 2; A.music(null); song = null; A.sfx('die'); P.explosion(hero.x, 0, hero.z + 14, 1, { debris: ['#d86a24', '#e8c040', '#5ad050'] }); }
   }
@@ -635,9 +698,9 @@ const MVANIA = (() => {
     const m = world.map; f.vz -= 900 * dt;
     if (f.state === 'idle') { f.dir = Math.sign(dx) || f.dir; f.vx = approach(f.vx, f.dir * 38, 220 * dt); if (f.st > 1.4 && f.onGround) { f.st = 0; f.state = f.n++ % 3 === 2 ? 'leap' : 'rear'; } }
     else if (f.state === 'rear') { f.vx = approach(f.vx, 0, 400 * dt); if (f.st > .6) { f.state = 'charge'; f.st = 0; A.sfx('whoosh', { pitch: .5 }); } }
-    else if (f.state === 'charge') { f.vx = f.dir * 215; if (f.hitWall || f.st > 2.5) { f.state = 'dazed'; f.st = 0; f.vx = -f.dir * 70; f.vz = 170; game.shake(5); A.sfx('stomp'); P.dust(f.x + f.dir * 20, 0, f.z + 10, 14); } }
+    else if (f.state === 'charge') { f.vx = f.dir * 215; if (f.hitWall || f.st > 2.5) { f.state = 'dazed'; f.st = 0; f.vx = -f.dir * 70; f.vz = 170; game.shake(5); buzz(.5, .2); A.sfx('stomp'); P.dust(f.x + f.dir * 20, 0, f.z + 10, 14); } }
     else if (f.state === 'dazed') { if (f.onGround) f.vx = approach(f.vx, 0, 260 * dt); if (f.st > 1.6) { f.state = 'idle'; f.st = 0; } }
-    else if (f.state === 'leap') { if (f.st < dt * 1.5) { f.vz = 390; f.vx = clamp(dx * 1.1, -150, 150); f.dir = Math.sign(dx) || f.dir; } else if (f.onGround && f.st > .25) { f.state = 'idle'; f.st = 0; game.shake(4); P.dust(f.x, 0, f.z, 12); A.sfx('stomp', { pitch: .7 }); } }
+    else if (f.state === 'leap') { if (f.st < dt * 1.5) { f.vz = 390; f.vx = clamp(dx * 1.1, -150, 150); f.dir = Math.sign(dx) || f.dir; } else if (f.onGround && f.st > .25) { f.state = 'idle'; f.st = 0; game.shake(4); buzz(.5, .2); P.dust(f.x, 0, f.z, 12); A.sfx('stomp', { pitch: .7 }); } }
     m.move(f, dt);
   }
   // the WARDEN: the reactor's core, grown into its far wall. Its shell shuts while it fires (a fan of orbs at the hero;
@@ -652,7 +715,7 @@ const MVANIA = (() => {
         A.sfx('laser', { pitch: .4, vol: .5 }); }
       if (f.n >= 3 && f.cool <= 0) { f.state = half && f.beams++ % 2 === 0 ? 'beam' : 'open'; f.st = 0; f.n = 0; }
     } else if (f.state === 'beam') {   // a warning line, then the beam
-      if (f.st > .9 && f.st - dt <= .9) { A.sfx('explode', { pitch: 1.6 }); game.shake(3); }
+      if (f.st > .9 && f.st - dt <= .9) { A.sfx('explode', { pitch: 1.6 }); game.shake(3); buzz(.7, .5); }
       if (f.st > .9 && f.st < 1.5 && hero.z < 30) hurt(22, -1);
       if (f.st > 1.7) { f.state = 'open'; f.st = 0; }
     } else if (f.state === 'open') { if (f.st > 2.6) { f.state = 'fan'; f.st = 0; f.cool = .6; } }
@@ -660,7 +723,7 @@ const MVANIA = (() => {
   // is the line between two points clear of rock?
   const clearLine = (x0, z0, x1, z1) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 6); for (let i = 1; i < n; i++) if (world.map.solidAt(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n)) return false; return true; };
   // an item's banner (the world holds still a moment, as in Metroid); the room's name on a first visit
-  const say = (title, text) => { got = { title, text, t: 0 }; A.sfx('powerup'); game.flash('#ffffff', .35, .3); };
+  const say = (title, text) => { got = { title, text, t: 0 }; A.sfx('powerup'); game.flash('#ffffff', .35, .3); buzz(.3, .2); };
   function pickUp(it) {
     it.got = true; P.glints(it.x, 0, it.z + 7, 10, '#ffffff', 16);
     if (it.kind === 'boots') { world.give('boots'); say(E.t('metroidvania.item.boots'), E.t('metroidvania.item.boots.how')); }   // ({key:jump}: the player's own key)
@@ -669,15 +732,18 @@ const MVANIA = (() => {
     hp = MAXHP(); hatches();
   }
   function update(dt) {
-    const I = game.input; age += dt; hint -= dt;
+    const I = game.input; age += dt; hint -= dt; padExtras();
     if (I.pressed('map') && !dead) { mapOpen = !mapOpen; A.sfx(mapOpen ? 'select' : 'cancel'); I.consumeAll(); }
-    if (mapOpen) { if (I.pressed('confirm') || I.pressed('cancel')) { mapOpen = false; I.consumeAll(); } return; }   // (the world holds still under the map)
-    if (banner) { banner.t += dt; if (banner.t > 2.4) banner = null; }
-    if (got) { got.t += dt; if (got.t > 3.6) got = null; if (got && got.t < 1.2) return; }
+    if (mapOpen) { if (I.pressed('confirm') || I.pressed('cancel') || I.swipe(true)) { mapOpen = false; A.sfx('cancel'); I.consumeAll(); } return; }   // (the world holds still under the map; a swipe closes it)
+    // what is temporary goes at a swipe (a touch screen): the item's banner once read (1.2 s), the room's name, the hint
+    if (got) { got.t += dt; if (got.t > 3.6 || (got.t > 1.2 && I.swipe(true))) got = null; }
+    if (banner) { banner.t += dt; if (banner.t > 2.4 || (!got && I.swipe(true))) banner = null; }
+    if (hint > 0 && !got && !banner && age > 1 && I.swipe(true)) hint = 0;
+    if (got && got.t < 1.2) return;
     for (const f of fx) f.t += dt; E.prune(fx, f => f.t >= f.max);
     if (world.moving) { world.update(dt, hero); return; }   // (a room's slide: everyone holds still)
     if (dead > 0) { dead -= dt; rig.update(dt, hero.rigState({ pose: 'die' })); if (dead <= 0) start({ id: world.id }); return; }
-    if (won) { wonT += dt; if (wonT > 7 && mode !== 'bot') game.go('title'); }
+    if (won) { wonT += dt; if ((wonT > 7 || (wonT > 1.2 && I.swipe(true))) && mode !== 'bot') game.go('title'); }   // (a swipe: the title at once)
     // the abilities found: a second jump, the dash
     hero.airJumps = world.has('boots') ? 1 : 0; hero.dash = world.has('dash') ? 270 : 0;
     const lock = I.down('lock') && hero.onGround;
@@ -692,11 +758,14 @@ const MVANIA = (() => {
     // the cannon and the lash
     aim = aimFrom(I, lock); aimA = aim[0] ? Math.atan2(aim[1], Math.abs(aim[0])) : aim[1] * Math.PI / 2;
     cool -= dt; inv -= dt;
+    // beside a foe, or near a ring in the air, the lash can act. TOUCH ASSIST (input.assist: touch play, Settings' Touch
+    // assists on): there FIRE lashes (its button says LASH); with assists off the lash pops up as a button of its own.
+    // The keys and a pad lash with their own key only: FIRE always fires
     const near = foes.some(f => !f.dead && inside(f, hero.x + hero.facing * 14, hero.z + 14, 12)) || (!hero.onGround && !hero.swimming && rings.some(g => Math.hypot(g.x - hero.x, g.z - hero.z - 20) < 70 && g.z > hero.z + 12));
-    if (!lash && (I.pressed('melee') || (I.pressed('fire') && near))) { startLash(); I.consume('melee'); I.consume('fire'); charge = 0; }
+    if (!lash && (I.pressed('melee') || (I.assist && I.pressed('fire') && near))) { startLash(); I.consume('melee'); I.consume('fire'); charge = 0; }
     else if (I.pressed('fire')) { if (cool <= 0) { shoot(false); cool = .14; } charge = 0; I.consume('fire'); }
     if (I.down('fire') && !lash) { const was = charge; charge += dt; if (charge >= .7 && was < .7) A.sfx('charge'); }
-    else { if (charge >= .7) shoot(true); charge = 0; }
+    else { if (charge >= .7) { shoot(true); buzz(.35, .08); } charge = 0; }
     updateLash(dt);
     // shots: the hero's at the creatures, theirs at the hero
     shots.update(dt, world.map);
@@ -727,7 +796,9 @@ const MVANIA = (() => {
     // the suit: the cannon held out along the aim, but not on a rope, the bars or a ledge (its hands are full)
     const busy = hero.onRope || hero.onBars || hero.hanging || hero.climbUp || hero.clinging;
     rig.update(dt, hero.rigState(Object.assign({ point: !busy, aim: aimA, hurt: hero.stun > 0, expr: hero.stun > 0 ? 'wince' : null }, won && hero.onGround && { pose: 'cheer' })));
-    for (const k of ['jump', 'fire', 'dash']) game.input.touchSet(k, k === 'fire' && near ? E.t('metroidvania.touch.lash') : null, k !== 'dash' || world.has('dash'));
+    fit(game.settings.assists === false ? TOUCH : TOUCH_ASSIST);   // (by the setting, not the device in use; before the touchSet calls)
+    for (const k of ['jump', 'fire', 'dash']) game.input.touchSet(k, k === 'fire' && near && I.assist ? E.t('metroidvania.touch.lash') : null, k !== 'dash' || world.has('dash'));
+    game.input.touchSet('melee', E.t('metroidvania.touch.lash'), near && !I.assist);
   }
   /* ---- THE LOOK ---- */
   const cache = new Map(), bake = (key, w, h, fn) => { if (!cache.has(key)) { const c = E.mkCanvas(w, h); fn(E.ctx2d(c), w, h); cache.set(key, c); } return cache.get(key); };
@@ -768,7 +839,7 @@ const MVANIA = (() => {
   // the save station: a pad between two pillars, its beam when it saves
   function drawStation(r, s) {
     r.queue(s.x, -4, s.z, g => {
-      const [x, y] = r.w(s.x, -4, s.z), on = got && got.title === 'GAME SAVED' ? 1 - got.t / 3.6 : 0, k = .5 + .5 * Math.sin(game.time * 3);
+      const [x, y] = r.w(s.x, -4, s.z), on = got && got.title === E.t('metroidvania.saved') ? 1 - got.t / 3.6 : 0, k = .5 + .5 * Math.sin(game.time * 3);
       for (const d of [-1, 1]) { px.rect(g, x + d * 20 - 3, y - 40, 6, 40, '#4a5468'); px.rect(g, x + d * 20 - 3, y - 40, 6, 2, '#8a94a8'); add(g, .6 + .4 * k, () => px.rect(g, x + d * 20 - 1, y - 34, 2, 26, '#3ae0a0')); }
       px.rect(g, x - 16, y - 4, 32, 4, '#6a7488'); add(g, .7, () => px.rect(g, x - 14, y - 4, 28, 1, '#7affc8'));
       if (on > 0) add(g, on * .8, () => { px.rect(g, x - 15, y - 120, 30, 116, '#3affb0'); px.rect(g, x - 6, y - 120, 12, 116, '#d0ffe8'); });
@@ -899,11 +970,14 @@ const MVANIA = (() => {
     g.restore(); g._c = null;
     // the room's name on a first visit; an item's banner; the controls at first; the end
     if (banner && !got && !mapOpen) { const a = clamp(Math.min(banner.t * 3, (2.4 - banner.t) * 2), 0, 1); if (a > .05) px.blend(g, a, 'normal', () => { px.rect(g, 0, 34, r.W, 15, '#000000'); E.font.text(g, banner.text, r.W / 2, 38, '#e8f0ff', SC); }); }
-    if (got) { const y = Math.round(r.H * .36); E.ui.box(g, r.W / 2 - 110, y - 6, 220, 40, { bg: ['#1a2a4a', '#0a1020'], border: '#8ab0e8' }); E.font.title(g, got.title, r.W / 2, y, { scale: 2, align: 'center', colors: ['#ffffff', '#c8e0ff', '#6a9ae0'] }); E.font.text(g, got.text, r.W / 2, y + 20, '#e8f0ff', Object.assign({ font: 'tiny' }, SC)); }
+    // (text a player reads from the sofa: the normal type, a line more where it is too wide, never the tiny one)
+    const lh = E.font.lineHeight();
+    if (got) { const w = Math.min(r.W - 16, 260), L = E.font.wrap(got.text, w - 12), y = Math.round(r.H * .36); E.ui.box(g, Math.round(r.W / 2 - w / 2), y - 6, w, 30 + L.length * lh, { bg: ['#1a2a4a', '#0a1020'], border: '#8ab0e8' }); E.font.title(g, got.title, r.W / 2, y, { scale: 2, align: 'center', colors: ['#ffffff', '#c8e0ff', '#6a9ae0'] }); L.forEach((t, i) => E.font.text(g, t, r.W / 2, y + 20 + i * lh, '#e8f0ff', SC)); }
     if (hint > 0 && !got && !banner && age > 1) {
-      const s = E.t(touch() ? 'metroidvania.hint.touch' : 'metroidvania.hint.keys');
-      const ta = game.input.touchArea && game.input.touchArea(), y = ta ? Math.round(ta.y0) - 16 : r.H - 16;   // (above the touch buttons)
-      px.blend(g, .6 * clamp(hint, 0, 1), 'normal', () => px.rect(g, 0, y, r.W, 12, '#000000')); E.font.text(g, s, r.W / 2, y + 3, '#d8e0ff', Object.assign({ font: E.font.width(s) > r.W - 8 ? 'tiny' : undefined }, SC));
+      const s = E.t(touch() ? (game.input.assist ? 'metroidvania.hint.touch' : 'metroidvania.hint.touch_lash') : 'metroidvania.hint.keys'), parts = s.split('  •  '), cut = Math.ceil(parts.length / 2);
+      const L = E.font.width(s) < r.W - 8 ? [s] : parts.length > 1 ? [parts.slice(0, cut).join('  •  '), parts.slice(cut).join('  •  ')] : E.font.wrap(s, r.W - 8);   // (broken at a dot)
+      const ta = game.input.touchArea && game.input.touchArea(), h = 3 + L.length * lh, y = (ta ? Math.round(ta.y0) : r.H) - h - 4;   // (above the touch buttons)
+      px.blend(g, .6 * clamp(hint, 0, 1), 'normal', () => px.rect(g, 0, y, r.W, h, '#000000')); L.forEach((t, i) => E.font.text(g, t, r.W / 2, y + 3 + i * lh, '#d8e0ff', SC));
     }
     const bf = foes.find(f => f.boss && !f.dead);
     if (bf) { const w = Math.round(120 * bf.hp / bf.max), x = Math.round(r.W / 2 - 60), y = 16; E.font.text(g, bf.boss, r.W / 2, y - 9, '#ffb0c0', Object.assign({ font: 'tiny' }, SC)); px.rect(g, x - 1, y - 1, 122, 6, '#000000'); px.rect(g, x, y, w, 4, '#e04a6a'); px.rect(g, x, y, w, 1, '#ffb0c0'); }   // (top middle: clear of the floor it fights on)
@@ -914,7 +988,7 @@ const MVANIA = (() => {
   // the map screen: the whole grid, what was seen, the doors, S and B, the hero blinking; what was found
   function mapScreen(g, r) {
     px.blend(g, .9, 'normal', () => px.rect(g, 0, 0, r.W, r.H, '#04060e'));
-    const G = world.grid, cell = Math.max(6, Math.min(18, Math.floor((r.W - 32) / G.w), Math.floor((r.H - 96) / G.h))), w = G.w * cell, h = G.h * cell, x = Math.round((r.W - w) / 2), y = Math.round((r.H - h) / 2) + 6;
+    const G = world.grid, cell = Math.max(6, Math.min(18, Math.floor((r.W - 32) / G.w), Math.floor((r.H - 96) / G.h))), w = G.w * cell, h = G.h * cell, x = Math.round((r.W - w) / 2), y = Math.round((r.H - h) / 2) + 6, lh = E.font.lineHeight();
     E.font.title(g, E.t('metroidvania.map'), r.W / 2, y - 42, { scale: 2, align: 'center', colors: ['#ffffff', '#a0c0ff', '#4a6ad0'] });
     E.font.text(g, E.t('metroidvania.map.explored', { room: world.room.def.name, percent: explored() }), r.W / 2, y - 20, '#c8d8ff', SC);
     for (let a = 0; a <= G.w; a++) for (let b = 0; b <= G.h; b++) px.dot(g, x + a * cell, y + b * cell, '#1e2a48');
@@ -922,7 +996,12 @@ const MVANIA = (() => {
     // what was found: a square for each, lit once it is got
     const found = [['boots', E.t('metroidvania.item.boots'), world.has('boots')], ['dash', E.t('metroidvania.item.dash'), world.has('dash')], ['tank', E.t('metroidvania.item.tank'), tanks() > 0]], wd = found.reduce((s, f) => s + E.font.width(f[1]) + 18, -8);
     let fx0 = Math.round((r.W - wd) / 2); for (const [k, s, on] of found) { px.rect(g, fx0, y + h + 11, 7, 7, '#000000'); px.rect(g, fx0 + 1, y + h + 12, 5, 5, on ? ITEM[k][0] : '#2a3048'); E.font.text(g, s, fx0 + 10, y + h + 10, on ? '#e8f0ff' : '#6a7898', S); fx0 += E.font.width(s) + 18; }
-    E.font.text(g, E.t('metroidvania.map.key'), r.W / 2, y + h + 24, '#8a9ac8', Object.assign({ font: 'tiny' }, SC));
+    // the key: the save room's and a boss's cells as the map draws them (a colour and its letter: no bare S or B to be read
+    // as a button), then what closes the map; on two rows where one is too wide
+    const keyRow = [['#c8408a', E.t('engine.rooms.map.save'), E.t('metroidvania.map.save')], ['#b03a3a', E.t('engine.rooms.map.boss'), E.t('metroidvania.map.boss')], [null, '', E.t('metroidvania.map.close')]];
+    const iw = it => (it[0] ? 12 : 0) + E.font.width(it[2]), rw = row => row.reduce((a, it) => a + iw(it) + 16, -16), rows = rw(keyRow) < r.W - 8 ? [keyRow] : [keyRow.slice(0, 2), keyRow.slice(2)];
+    rows.forEach((row, j) => { let kx = Math.round((r.W - rw(row)) / 2); const ky = y + h + 24 + j * (lh + 2);
+      for (const [c, k, t] of row) { if (c) { px.rect(g, kx, ky, 9, 9, '#000000'); px.rect(g, kx + 1, ky + 1, 7, 7, c); E.font.text(g, k, kx + 5, ky + 2, '#ffffff', { align: 'center', outline: false, font: 'tiny' }); kx += 12; } E.font.text(g, t, kx, ky, '#8a9ac8', S); kx += E.font.width(t) + 16; } });
   }
 
   /* ---- THE BOT (tools/kits-test.mjs): it plays the route with the keys, from the landing site to the WARDEN ---- */
@@ -1037,7 +1116,7 @@ const MVANIA = (() => {
     } finally { for (const a of ['left', 'right', 'up', 'down', 'fire', 'lock', 'jump', 'melee']) I.hold(a, false); Math.random = was; if (!stop) mode = null; }
   }
 
-  return { view: 'side', views: ['side'], input: KEYS, res: 'ps1', pausable: true, touch: ['jump', 'fire', 'dash', 'map'], camera: { zoom: [.75, 1.5], tall: 1.6 },
+  return { view: 'side', views: ['side'], input: KEYS, res: 'ps1', pausable: true, touch: TOUCH, camera: { zoom: [.75, 1.5], tall: 1.6 },
     enter(d) {
       const part = d && d.part;
       if (mode === 'bot') { E.store.remove('rooms:mv-bot'); start({ id: 'mv-bot', fresh: true }); }
@@ -1045,9 +1124,10 @@ const MVANIA = (() => {
       else if (part === 'boss') start({ id: 'mv-practice', fresh: true, at: 'reactor', got: ['boots', 'dash'] });
       else if (part === 'miniboss') start({ id: 'mv-practice', fresh: true, at: 'arena', got: ['boots'] });
       else { start(); if (part === 'map') mapOpen = true; }
-      game.cam.align = 'center';
+      game.cam.align = 'center'; ds = E.DualSense ? E.DualSense.attach(game, { light: true, triggers: true }) : null; padLight = padTrig = null;
+      fit.reset(); game.input.touchSet('melee', E.t('metroidvania.touch.lash'), false);   // (until a foe or a ring is near)
     },
-    exit() { L.enabled = false; game.cam.align = null; }, update, draw, bot,
+    exit() { L.enabled = false; game.cam.align = null; if (ds) ds.clear(); }, update, draw, bot,
     state: () => { const b = shots.list.filter(b => b.team === 'player').pop(); return { room: world.room.id, x: hero.x, z: hero.z, hp, got: [...world.got], seen: world.seen.size, foes: foes.filter(f => !f.dead).length, mapOpen, won, dead: dead > 0, shot: b ? { vx: b.vx, vz: b.vz } : null }; },   // (for tests)
     world: () => world, hero: () => hero, rig: () => rig, foes: () => foes, go: (id, x, z) => { world.enter(id); hero.x = x; hero.z = z; hero.vx = hero.vz = 0; arrive(); world.update(0, hero); },   // (for tests)
     /** the proof: a fresh run from the landing site: right past the ship, jumping, firing, a crouch and a lash; a hash of it */
