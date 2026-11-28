@@ -2,7 +2,7 @@
 // gamepad joins as Wes with Dun, in a split screen). Each player is a Player (their rider, camera, controls, HUD,
 // weapons, Hush, wheel); horses are bodies of their own; gunmen are riders driven by their own brain. Later phases
 // add the missions, the people and the systems.
-import { E, W3, M, T, dollars } from '../core.js';
+import { E, W3, M, T, dollars, withKeys } from '../core.js';
 import { Rider } from '../play/rider.js';
 import { Horse } from '../play/horse.js';
 import { Player } from '../play/player.js';
@@ -255,7 +255,8 @@ export function makeStory(game, ctx) {
       for (const p of S.players) for (const pt of p.hush.paints) w.glow(pt.who.x, pt.who.y, pt.who.z + (pt.zone === 'head' ? (pt.who.riding ? 44 : 25) : 17), .9, '#ff5a3a');
     }
   };
-  function setHud(p) {
+  function setHud(p) { withKeys(p.input, () => hudOf(p)); }   // (each view's {key:action} names its own player's keys or buttons)
+  function hudOf(p) {
     const h = p.hud, r = p.rider, A = p.arms, W = WEAPONS[A.cur];
     { const f = p.ctl.focusP || p.ctl.focus, w = S.world, g = game, k = h.el.clientWidth / (g.W || 1);   // (who is in focus: their name over their head)
       const at = f && S.players.length === 1 && w.project ? w.project(f.x, f.y, (f.z || 0) + (f === p.ctl.focus ? 36 : f.riding ? 48 : f.crouch || f.sitting ? 22 : 32)) : null;
