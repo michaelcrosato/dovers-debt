@@ -1,0 +1,118 @@
+PASS S1
+   ✓ speeds walk/jog/sprint/crouch 28/60/105/22
+   ✓ turn begins within 1 step (0.1167 rad)
+   ✓ vault a 1.06 m rail: vault, ends past it
+   ✓ mantle a 2.1 m ledge: mantle, up 35
+   ✓ fists 12, knife 35
+   ✓ loot: searched, purse +3.50
+   ✓ tie a surrendered man (hold 1.2 s): tied
+   ✓ carry him (walk 22)
+   ✓ put him on the horse: stowed
+   ✓ soft cover: in cover true (open false); hits in 40 s: 0 of 21 shots behind the wall, 11 of 27 in the open (combat, false)
+   ✓ knife takedown from behind: down; the other man idle
+   ✓ mount and get down
+PASS S2
+   ✓ gaits walk/trot/canter/gallop 29/64/112/200
+   ✓ turn 159°/s at a walk, 60°/s at a gallop
+   ✓ bond: rear false→true at level 2; skid false→true at level 3
+   ✓ drift at level 4 turns 1.80× faster
+   ✓ spook at level 1: true, at level 4: false
+   ✓ whistle at 100 m: comes true, arrives true; at 200 m: ignored true
+   ✓ follow: 8.5 m behind after walking off
+   ✓ brush +15, again soon 0, after 2 h +15
+   ✓ gallop drains 4.0 wind a second
+   ✓ auto-ride: 38 m nearer the waypoint in 8 s, hands off, along the road
+   ✓ auto-ride with the waypoint behind her: turned and 43 m nearer in 10 s; slowest 0 (never backing)
+   ✓ lead: on the reins; she follows 2.2 m behind, Jo at a walk (28)
+   ✓ let go: yes
+   ✓ calm: fright 0.0, bond +8
+   ✓ creek 1.60 m deep: bond 2 stops 6.2 m short; spur held: 9.0 m past; bond 3: 9.7 m past
+PASS S3
+   ✓ zones head/chest/limb 100/48/24
+   ✓ revolver: 6 shots in 2 s (rate 3/s, magazine 6)
+   ✓ reload round by round: 6 in, 18 left
+   ✓ spread from the hip ×6.3 the aimed
+   ✓ condition after 120 shots 0.52, oiled 1
+   ✓ wheel: time ×0.3 while open; took repeater
+   ✓ bow: drawn and loosed, the target hit for 42
+PASS S4
+   ✓ Hush: time ×0.35, 2 painted by sweep, both hit after release (2), nerve −9.8 in 0.40 s real
+   ✓ rank 2: fire paints (0→1)
+   ✓ multiplayer Hush: time ×1, spread ×0.25
+PASS S5
+   ✓ health ring refills toward its core (48.8), slowly from a low core (42.2)
+   ✓ beans: core 50→70; tonic: ring 120 (fortified); sleep: all full
+   ✓ the horse has its own health and wind (100/100)
+   ✓ rings on the HUD: three, and the horse's two
+PASS S6
+   ✓ greetings through focus: +0.2, +0.1, +0.05, +0, +0.025, +0.0125 (the day: +0.388); Martha again: +0.00 ("talk.again")
+   ✓ two hundred more greetings the same day: the day's total +0.400000 (a series 0.2 × 0.5ⁿ⁻¹: never more than 0.4 a day, it cannot be farmed)
+   ✓ deeds: rob -2, wasteful kill -0.5, firewood 0.25 then 0 the same day, a bounty paid 0, $45 donated +1 (capped at +1)
+   ✓ beans at the Mercantile: $0.66 at Standing +6, $0.84 at −6 (×0.88 and ×1.12 of design §8's $0.75)
+   ✓ by band: Otis "talk.greet.friendly.high" at +4, "talk.greet.friendly.low" at −4; Sid "talk.camp.sid.high" / "talk.camp.sid.low"
+PASS S7
+   ✓ focus on Ade (12 m, no gun): Greet Ade Okafor | Antagonize
+   ✓ with a gun drawn: Greet Ade Okafor | Antagonize | Rob Ade Okafor
+   ✓ antagonize Wade (ornery): squares up true; the prompt becomes "Talk Wade Coyle down"; Defuse: fight over true ("talk.defused")
+   ✓ antagonize Fen (coward): runs true
+   ✓ Nell remembers: antagonized "talk.antag.friendly", then a greeting "talk.after_antag"; the next day "talk.greet.friendly.mid"
+   ✓ bumped Otis: "talk.bump"; a greeting within 3 s: "talk.apology_ok", held against her 0
+   ✓ bumped Tomas and walked on: it counts after 3 s (held against her 1)
+PASS S8
+   ✓ robbed Martha at gunpoint (talk.robbed): Standing -2.0; a witness runs to report (Martha Hollis, 12 s)
+   ✓ not stopped: wanted in town (stop), bounty $40; 2 lawmen ride out
+   ✓ lawmen within 30 m after 4.5 s (arrest,arrest): "talk.hands_up"; prompt Hands up
+   ✓ surrendered: 07:00 day 2, paid $36 of the $40 (her purse held $36), wanted false, bounty $0
+   ✓ a witness held at gunpoint (1.0 s): stopped true, wanted false
+   ✓ masked (the bandana): wanted true, bounty $0
+   ✓ out of the 250 m zone and unseen: the search given up after 31 s ("note.lost_law"), wanted false
+   ✓ a punch reported: bounty $5, level -; at the post counter "Pay your bounty ($5)": paid $5, Standing 0.00, wanted false
+   ✓ murder (Cal shot dead true, before witnesses): wanted level shoot, bounty $50, the lawmen combat,combat
+   ✓ knocked Jesse with the horse and stopped: "talk.knock_ok", Standing 0, reports 0; rode on: Standing -1, reported true
+PASS S9
+   ✓ by day on the grass: 7 pronghorn (herds), 1 rabbits, 1 coyotes
+   ✓ a herd of 7; standing at 60 m a pronghorn runs; crouched at 45 m it grazes on
+   ✓ prints on the ground: 101 (55 from the last 5 s); the oldest is 9 s old (they last 180 s)
+   ✓ Sign held: "Pronghorn ★★☆"
+   ✓ grades: pronghorn, repeater, heart: 2★ (quality 2); pronghorn, revolver, haunch: 1★ (q 1); rabbit, shotgun: 1★ (q 3)
+   ✓ carrion birds over the carcasses: 3 carcasses, 9 birds drawn
+   ✓ skinning ("Lift the carcass · hold to skin", held): 1.52 s; pelt on Juniper ["pronghorn2"], raw meat 3
+   ✓ carry the second carcass ("Lift the carcass · hold to skin"): carried true, at most a walk (22); stowed on Juniper true
+   ✓ at Okafor's: Raw meat ×3 $1.00; Pronghorn pelt ★★☆ $7.00; Pronghorn carcass $6.00; sold the 2★ pelt and the 1★ carcass for $13.00 (shown $13.00; design §8: $13), hunt money $13.00; left on Juniper: 0 pelts, a load false
+   ✓ a kill left unskinned, ridden away from: Standing -0.50
+   ✓ night near the rim: 3 wolves (attack,attack,attack); bites taken: 98 health
+PASS S10
+   ✓ at the wagon "Open the ledger": In the tin $12.00 · Owed $200 · Short $188.00
+   ✓ gave $1 (the tin $13), then $5: the tin $18, Standing +0.25; shares {"honest":18,"hard":0,"stolen":0,"bought":0}
+   ✓ the HUD keeps the debt in view: "In the tin $18 · Owed $200 · Short $182"
+   ✓ meat ×4 into the tin: +$2.00; a 3★ pronghorn pelt: +$9.60 (80 % of $12)
+   ✓ upgrades from the tin: provisions,medicine,tack ($60 out of the tin); fast travel rows 3
+   ✓ the next morning: Sid's jerky +1, Ruth's tonic +1; saddlebags hold 4 pelts
+   ✓ stew ("Eat a bowl of stew"): health core 40 → 99.9939999999998; then "The stew pot (more tomorrow)"
+   ✓ the chore ("Chop firewood"): Standing +0.25; then no more today
+   ✓ slept until 18:00 (day 2 → 2); wind 100; autosave "sleep"
+PASS S11
+   ✓ five counters (design §8), each one screen of two columns (buy | sell): {"store":"2:12","gunsmith":"2:8","butcher":"2:0","livery":"2:3","saloon":"2:3"}
+   ✓ bought beans: $0.75, beans 1 → 2
+   ✓ sold a bunch of sage on the same screen: +$0.25 (design §8: herbs $0.25), sage 1
+   ✓ services: cleaning $1 (repeater 1), stew $0.75 (health core 90), Wade's brushing $0 (bond +15)
+   ✓ a stack holds 10; with the pouch ($8) 15
+   ✓ pistol cartridges: 40 → 48 (the cap 48); again: "No room for it"
+   ✓ at the fire ("Eat a bowl of stew · hold to cook your meat", held): sage meat 1, meat 1, raw 0; the stew still waits (true)
+   ✓ from the satchel: gun oil → the revolver's condition 0.4 → 1; the bandana → masked true
+   ✓ "Ask Martha Hollis for work": four crates from the depot to the store: +$8 work money
+PASS S12
+   ✓ a day is 20 minutes: one real minute moves the clock 1.20 h (08:00 → 09:12)
+   ✓ phases and skies: dawn=dawn #273961, day=day #4f84d0, golden=golden #5677b2, dusk=dusk #313f72, night=night #0a1226
+   ✓ rain: day 1 at 7.25 h it rains (the rain layer 0.78); a dry noon 0.00
+   ✓ Martha's day plan: at 09:12 out at the store (1 m from its door); at 21:00 inside at home2
+   ✓ the Mercantile at noon "Shop at Hollis Mercantile", at 22:00 "Hollis Mercantile: closed (opens 07:00)"
+   ✓ street lamps: 12:00 false, 19:30 true, 23:00 true, 05:00 true
+   ✓ sleeping at 15:00, chose dawn: woke 06:00 on day 2
+PASS S15
+   ✓ the save screen's slots: auto,0,1,2; saving allowed in the Story: true
+   ✓ rode to Bitter Ford: autosave "Bitter Ford", day 1
+   ✓ loaded slot 3 in 5 ms: at 930,860 (saved 930,860), purse $13 ($13), apples 3, Standing 1.25, bond 150, 14:00 (14:00)
+   ✓ fell (dead true); after 3.2 s on the ground she is back at the checkpoint 930,860 (930,860) with $13; the restart itself took 0.2 ms
+   ✓ slept: autosave "Three Cottonwoods", day 2 (sleep)
+   ✓ assists (aimAssist, sprintMode, autoRide, textSize, safeMarks): text ×1.5; colour-safe markers true; run as a toggle: jog 60 → run 105 without holding, stops with her (60); auto-ride off false, on true

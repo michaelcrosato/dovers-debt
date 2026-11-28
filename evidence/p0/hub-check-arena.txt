@@ -1,0 +1,8 @@
+PASS  /lib/hub/examples/arena.html  2 players  standard
+PASS  /lib/hub/examples/arena.html  3 players  standard
+PASS  /lib/hub/examples/arena.html  4 players  standard
+PASS  /lib/hub/examples/arena.html  3 players  host-leave
+PASS  /lib/hub/examples/arena.html  2 players  server
+PASS  /lib/hub/examples/arena.html  on its own
+
+All checks passed — report in .cache/hub-check.json

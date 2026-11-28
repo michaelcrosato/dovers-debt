@@ -1,0 +1,62 @@
+[
+  {
+    "edition": "story",
+    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/0.jpg",
+    "bytes": 22069
+  },
+  {
+    "edition": "story",
+    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/1.jpg",
+    "bytes": 25767
+  },
+  {
+    "edition": "story",
+    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/2.jpg",
+    "bytes": 22431
+  },
+  {
+    "edition": "mail",
+    "file": "package/covers/droversdebt-mailrun-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/0.jpg",
+    "bytes": 21601
+  },
+  {
+    "edition": "mail",
+    "file": "package/covers/droversdebt-mailrun-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/1.jpg",
+    "bytes": 19935
+  },
+  {
+    "edition": "mail",
+    "file": "package/covers/droversdebt-mailrun-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/2.jpg",
+    "bytes": 31715
+  },
+  {
+    "edition": "posse",
+    "file": "package/covers/droversdebt-posse-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/0.jpg",
+    "bytes": 24928
+  },
+  {
+    "edition": "posse",
+    "file": "package/covers/droversdebt-posse-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/1.jpg",
+    "bytes": 23746
+  },
+  {
+    "edition": "posse",
+    "file": "package/covers/droversdebt-posse-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/2.jpg",
+    "bytes": 20760
+  },
+  {
+    "edition": "showdown",
+    "file": "package/covers/droversdebt-showdown-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/0.jpg",
+    "bytes": 21159
+  },
+  {
+    "edition": "showdown",
+    "file": "package/covers/droversdebt-showdown-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/1.jpg",
+    "bytes": 22169
+  },
+  {
+    "edition": "showdown",
+    "file": "package/covers/droversdebt-showdown-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956/2.jpg",
+    "bytes": 17828
+  }
+]

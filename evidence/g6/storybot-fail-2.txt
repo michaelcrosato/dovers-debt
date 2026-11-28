@@ -1,0 +1,143 @@
+run 1: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:27); m3 → m3.kill (day 3 06:01); m4 → m3.kill (day 3 06:01); m5 → m3.kill (day 3 06:18); played 1749 s; retries 0; page errors 0
+   ending A: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash a432e449
+   ending B: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash a432e449
+run 2: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:27); m3 → m3.kill (day 3 06:01); m4 → m3.kill (day 3 06:01); m5 → m3.kill (day 3 06:18); played 1749 s; retries 0; page errors 0
+   ending A: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash a432e449
+   ending B: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash a432e449
+the state hash repeats: true (A a432e449 / a432e449, B a432e449 / a432e449)
+
+run 1 log:
+== m1
+   wake: m1.wake → m1.greet (1 s, day 1 06:11)
+   greet: m1.greet → m1.tend (14 s, day 1 06:28)
+   tend: m1.tend → m1.ledger (7 s, day 1 06:37)
+   ledger: m1.ledger → m1.corral (10 s, day 1 06:50)
+   corral: m1.corral → m1.track (7 s, day 1 06:58)
+   track: m1.track → m1.calder (13 s, day 1 07:14)
+   calder: m1.calder → m2.ride (18 s, day 1 07:35)
+== m2
+   ride: m2.ride → m2.stranger (47 s, day 1 08:31)
+   stranger: m2.stranger → m2.draw (18 s, day 1 08:53)
+   draw: m2.draw → m2.town (22 s, day 1 09:19)
+   rode to 1205,1046 in 53 s
+   town: m2.town → m2.marshal (76 s, day 1 10:49)
+   marshal: m2.marshal → m3.sid (32 s, day 1 11:27)
+== m3
+   rode to 687,1249 in 83 s
+     at Sid: focus Sid; Jo 684,1247, Sid 686,1248, Juniper 694,1251; prompts Greet Sid Vargas/Antagonize; asked true
+   sid: m3.sid → m3.kill (130 s, day 1 14:03)
+   rode to 912,1269 in 36 s
+     stalk: start 230 m, after the ride 162 m graze, riding true
+     stalk: upright to 163 m graze, riding false
+   hunt try 0: pronghorn alive graze at 168 m; Jo hp 100 alive true; horse 7 m idle; retries 0; wolves 0
+     stalk: start 157 m, after the ride 157 m graze, riding false
+     stalk: upright to 157 m graze, riding false
+   hunt try 1: pronghorn alive graze at 160 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 156 m, after the ride 156 m graze, riding false
+     stalk: upright to 156 m graze, riding false
+   hunt try 2: pronghorn alive graze at 125 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 125 m, after the ride 125 m graze, riding false
+     stalk: upright to 125 m graze, riding false
+   hunt try 3: pronghorn alive graze at 170 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 157 m, after the ride 157 m graze, riding false
+     stalk: upright to 157 m graze, riding false
+   hunt try 4: pronghorn alive graze at 158 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 150 m, after the ride 150 m graze, riding false
+     stalk: upright to 150 m graze, riding false
+   hunt try 5: pronghorn alive graze at 178 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+   kill: m3.kill → m3.kill (1292 s, day 2 15:54)
+   skin: not the objective now (m3.kill)
+   bring: not the objective now (m3.kill)
+   rode to 673,1256 in 38 s
+   slept: day 3 06:01
+== m4
+   sentinel: not the objective now (m3.kill)
+   take: not the objective now (m3.kill)
+   gate: not the objective now (m3.kill)
+   tom: not the objective now (m3.kill)
+   load: not the objective now (m3.kill)
+== m5
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 0: horses home 0, ford held false, retries 0, Tom on Juniper false
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 1: horses home 0, ford held false, retries 0, Tom on Juniper false
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 2: horses home 0, ford held false, retries 0, Tom on Juniper false
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 3: horses home 0, ford held false, retries 0, Tom on Juniper false
+
+run 2 log:
+== m1
+   wake: m1.wake → m1.greet (1 s, day 1 06:11)
+   greet: m1.greet → m1.tend (14 s, day 1 06:28)
+   tend: m1.tend → m1.ledger (7 s, day 1 06:37)
+   ledger: m1.ledger → m1.corral (10 s, day 1 06:50)
+   corral: m1.corral → m1.track (7 s, day 1 06:58)
+   track: m1.track → m1.calder (13 s, day 1 07:14)
+   calder: m1.calder → m2.ride (18 s, day 1 07:35)
+== m2
+   ride: m2.ride → m2.stranger (47 s, day 1 08:31)
+   stranger: m2.stranger → m2.draw (18 s, day 1 08:53)
+   draw: m2.draw → m2.town (22 s, day 1 09:19)
+   rode to 1205,1046 in 53 s
+   town: m2.town → m2.marshal (76 s, day 1 10:49)
+   marshal: m2.marshal → m3.sid (32 s, day 1 11:27)
+== m3
+   rode to 687,1249 in 83 s
+     at Sid: focus Sid; Jo 684,1247, Sid 686,1248, Juniper 694,1251; prompts Greet Sid Vargas/Antagonize; asked true
+   sid: m3.sid → m3.kill (130 s, day 1 14:03)
+   rode to 912,1269 in 36 s
+     stalk: start 230 m, after the ride 162 m graze, riding true
+     stalk: upright to 163 m graze, riding false
+   hunt try 0: pronghorn alive graze at 168 m; Jo hp 100 alive true; horse 7 m idle; retries 0; wolves 0
+     stalk: start 157 m, after the ride 157 m graze, riding false
+     stalk: upright to 157 m graze, riding false
+   hunt try 1: pronghorn alive graze at 160 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 156 m, after the ride 156 m graze, riding false
+     stalk: upright to 156 m graze, riding false
+   hunt try 2: pronghorn alive graze at 125 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 125 m, after the ride 125 m graze, riding false
+     stalk: upright to 125 m graze, riding false
+   hunt try 3: pronghorn alive graze at 170 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 157 m, after the ride 157 m graze, riding false
+     stalk: upright to 157 m graze, riding false
+   hunt try 4: pronghorn alive graze at 158 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+     stalk: start 150 m, after the ride 150 m graze, riding false
+     stalk: upright to 150 m graze, riding false
+   hunt try 5: pronghorn alive graze at 178 m; Jo hp 100 alive true; horse 27 m idle; retries 0; wolves 0
+   kill: m3.kill → m3.kill (1292 s, day 2 15:54)
+   skin: not the objective now (m3.kill)
+   bring: not the objective now (m3.kill)
+   rode to 673,1256 in 38 s
+   slept: day 3 06:01
+== m4
+   sentinel: not the objective now (m3.kill)
+   take: not the objective now (m3.kill)
+   gate: not the objective now (m3.kill)
+   tom: not the objective now (m3.kill)
+   load: not the objective now (m3.kill)
+== m5
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 0: horses home 0, ford held false, retries 0, Tom on Juniper false
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 1: horses home 0, ford held false, retries 0, Tom on Juniper false
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 2: horses home 0, ford held false, retries 0, Tom on Juniper false
+   drive: not the objective now (m3.kill)
+   ford: not the objective now (m3.kill)
+   home: not the objective now (m3.kill)
+     drive, attempt 3: horses home 0, ford held false, retries 0, Tom on Juniper false

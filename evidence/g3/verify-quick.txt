@@ -1,0 +1,54 @@
+
+> drovers-debt@0.93.0 verify:quick
+> node build/verify.mjs --quick
+
+  unit: PASS (0 s)
+  systems: SKIP (20 s)
+  story: SKIP 
+  modes: PASS (58 s)
+  perf: PASS (117 s)
+  lines: PASS (40 s)
+  shapes: PASS (31 s)
+  ip: PASS (0 s)
+  catalogue: PASS (25 s)
+  sessions: PASS (221 s)
+  covers: PASS (0 s)
+VERIFY SUMMARY  2026-11-11T17:36:57Z  66b3b46+dirty  (quick)
+[PASS] unit       7 of 7 tests (sim rules)
+[SKIP] systems    S1, S2, S3, S4, S5 pass; no proof yet for S6, S7, S8, S9, S10, S11, S12, S13, S14, S15
+             PASS S1: 12 checks
+             PASS S2: 14 checks
+             PASS S3: 7 checks
+             PASS S4: 3 checks
+             PASS S5: 4 checks
+[SKIP] story      stage not built yet
+[PASS] modes      Bounty Board, Mail Run, Posse, Showdown bots finish alone; couch split screen runs with a fake second pad (quick: Mail Run)
+             mail: results after 240 s of game time (19 s real); {"0":null,"1":142041.66666664893,"2":141974.9999999822,"3":141958.3333333155}
+             couch: joined {"riders":2,"viewports":2,"cams":2}; second rider speed 105; after unplug {"riders":1,"viewports":0}
+[PASS] perf       update 0.26 ms/step (≤3), 82 draw calls (≤300), 227613 triangles (≤500k), 0 pipelines after boot, boot 2.8 s (≤10), soak 1 min flat
+             story: riding: update 0.17 ms/step, 76 draw calls, 173759 triangles
+             posse: bots: update 0.16 ms/step, 76 draw calls, 195731 triangles
+             showdown: bots: update 0.22 ms/step, 73 draw calls, 206507 triangles
+             mail: bots: update 0.26 ms/step, 82 draw calls, 227613 triangles
+             boot to title 2.8 s; pipelines at title 23, after every scene 23; soak 1 min heap 57.5→57.5 MB (growth 0 MB after the first minute), errors 0
+[PASS] lines      lines --check on 4 editions; lines-scan en-XA: 0 words outside lines (story); zh-XC and ar-XB shots saved (evidence/lines)
+             story: every word it showed is a line (0 texts drawn, 124 in the menus)
+[PASS] shapes     1600x900, 2100x900, 1200x900, 390x844: picture to every edge, 0 console errors (story edition)
+[PASS] ip         banned-terms scan clean; no file from outside; licences present (three.js, Rapier, my-3D2dge)
+             ip-check: 41 files, 60 banned terms: clean
+[PASS] catalogue  catalogue-check package: All 4 games pass. Look at every !. (online)
+             All 4 games pass. Look at every !.
+[PASS] sessions   hub-check: A, B, C, D every run PASS (10 runs, quick: 2 players standard)
+             PASS  [story]  2 players  standard
+             PASS  [story]  2 players  host-leave
+             PASS  [mail]  2 players  standard
+             PASS  [mail]  2 players  host-leave
+             PASS  [posse]  2 players  standard
+             PASS  [posse]  2 players  host-leave
+             PASS  [posse]  2 players  server
+             PASS  [showdown]  2 players  standard
+             PASS  [showdown]  2 players  host-leave
+             PASS  [showdown]  2 players  server
+[PASS] covers     12 frames, 640x480 q58 baseline, none blank, no two alike
+             least spread 29.3, least pair difference 10.2 (posse/0 vs showdown/0)
+VERIFY: INCOMPLETE (9/11)

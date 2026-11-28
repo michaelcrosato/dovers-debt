@@ -1,0 +1,157 @@
+html, body { margin: 0; height: 100%; background: #160f0a; overflow: hidden; -webkit-user-select: none; user-select: none }
+#stage { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: none }
+#view { position: absolute; left: 0; top: 0; display: block; pointer-events: none; z-index: 0 }
+#screen { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; z-index: 1; background: transparent }
+#ui { position: absolute; inset: 0; z-index: 10; pointer-events: none; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #f1e6cf;
+  --paper: #f1e6cf; --ink: #2a2118; --accent: #b5762a; --danger: #a33a2a; --sage: #8a9a6e; --shade: rgba(22, 15, 10, .72); --ts: 1 }
+#ui * { box-sizing: border-box }
+#ui [hidden] { display: none !important }
+#ui .serif { font-family: Georgia, "Times New Roman", serif }
+/* one HUD per player, laid over that player's viewport */
+.dd-hud { position: absolute; overflow: hidden; font-size: calc(15px * var(--ts)) }
+.dd-tl { position: absolute; inset-inline-start: 14px; top: 12px; max-width: min(46%, 420px); text-shadow: 0 1px 2px #000c; background: rgba(22, 15, 10, .5); padding: 4px 10px 5px; border-radius: 7px }
+.dd-tl:empty { display: none }
+.dd-tl .obj { font: 600 calc(17px * var(--ts))/1.25 Georgia, "Times New Roman", serif }
+.dd-tl .sub { opacity: .85; margin-top: 3px }
+.dd-tr { position: absolute; inset-inline-end: 14px; top: 64px; text-align: end; background: rgba(22, 15, 10, .58); padding: 5px 10px 6px; border-radius: 7px; text-shadow: 0 1px 2px #000c; white-space: nowrap }
+.dd-tr .big { font: 600 calc(20px * var(--ts)) Georgia, "Times New Roman", serif; color: #ffd98a }
+.dd-bl { position: absolute; inset-inline-start: 14px; bottom: 14px; display: flex; align-items: flex-end; gap: 8px }
+.dd-radar { width: 118px; height: 118px; border-radius: 50%; background: radial-gradient(circle, rgba(40,30,20,.55), rgba(20,14,9,.78)); border: 2px solid rgba(241,230,207,.55); position: relative; overflow: hidden }
+.dd-radar i { position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: #f1e6cf }
+.dd-radar i.me { width: 0; height: 0; margin: -6px -5px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 12px solid #ffd98a; border-radius: 0; background: none }
+.dd-radar i.foe { background: #e0543a } .dd-radar i.goal { background: #ffd24a; width: 9px; height: 9px; margin: -4.5px; transform: rotate(45deg); border-radius: 1px }
+.dd-radar i.ally { background: #7fb2ff } .dd-radar i.horse { background: #c99a5a } .dd-radar i.ghost { background: rgba(200,220,255,.75) }
+.dd-rings { display: flex; flex-direction: column; gap: 5px }
+.dd-ring { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #2a2118;
+  background: conic-gradient(var(--c) calc(var(--v) * 1%), rgba(255,255,255,.18) 0); box-shadow: 0 0 0 2px rgba(20,14,9,.7) }
+.dd-ring b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--k) * 1%), rgba(20,14,9,.85) 0) }
+.dd-prompts { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 70% }
+.dd-prompt { position: relative; overflow: hidden; background: var(--shade); border: 1px solid rgba(241,230,207,.35); border-radius: 6px; padding: 5px 10px; white-space: nowrap }
+.dd-prompt kbd { font: 700 12px system-ui, sans-serif; border: 1px solid var(--accent); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: #ffd98a; margin-inline-end: 6px }
+.dd-center { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); text-align: center; text-shadow: 0 2px 6px #000 }
+.dd-count { font: 700 calc(64px * var(--ts)) Georgia, "Times New Roman", serif; color: #ffd98a }
+.dd-note { font: 600 calc(22px * var(--ts)) Georgia, "Times New Roman", serif }
+.dd-toast { position: absolute; left: 50%; top: 14%; transform: translateX(-50%); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 8px 16px; box-shadow: 0 6px 22px #0008; max-width: 80%; text-align: center }
+.dd-cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2px solid rgba(255,245,220,.85); box-shadow: 0 0 2px #000 }
+.dd-cross.hot { border-color: #ff6a4a }
+.dd-cross.dot { width: 6px; height: 6px; margin: -3px; background: rgba(255,245,220,.9); opacity: 0 }   /* (no dot over the picture until she aims) */
+.dd-hush { position: absolute; inset: 0; box-shadow: inset 0 0 160px 40px rgba(120, 70, 20, .55); pointer-events: none }
+/* full-screen panels: title, results */
+.dd-screen { position: absolute; inset: 0; pointer-events: auto; display: grid; place-items: center start; background: linear-gradient(90deg, rgba(22,15,10,.88), rgba(22,15,10,.55) 45%, rgba(22,15,10,0) 80%); padding: max(28px, env(safe-area-inset-top)) 6vw }
+.dd-screen .col { max-width: min(560px, 92vw) }
+/* right to left: the HUD's corners trade sides (logical insets above); the objective, now under the corner buttons, drops below them; the title's shade and column mirror */
+.dd-hud[dir=rtl] .dd-tl { top: 64px } .dd-hud[dir=rtl] .dd-tr { top: 12px }
+.dd-screen[dir=rtl] { background: linear-gradient(270deg, rgba(22,15,10,.88), rgba(22,15,10,.55) 45%, rgba(22,15,10,0) 80%) } .dd-screen[dir=rtl] .col { padding-inline-start: min(120px, 18vw) }   /* (clear of the corner buttons at its start, the top right: not pushed down, where the menu would run off the bottom) */
+.dd-title { font: 700 clamp(40px, 8.5vw, 88px)/1 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: #f6e7c8; text-shadow: 0 3px 12px #000a }
+.dd-tag { font: italic clamp(16px, 2.2vw, 22px) Georgia, serif; color: #e8b46a; margin: 10px 0 22px }
+.dd-menu { display: flex; flex-direction: column; gap: 6px; min-width: min(340px, 86vw) }
+.dd-menu button { font: 600 16px Georgia, "Times New Roman", serif; letter-spacing: .03em; text-align: start; color: #f1e6cf; background: rgba(22,15,10,.55); border: 1px solid rgba(241,230,207,.25); border-radius: 4px; padding: 10px 14px; cursor: pointer; min-height: 44px }
+.dd-menu button.on { background: #b5762a; border-color: #e8b46a; color: #1b120b }
+.dd-menu button .mark { font: 11px system-ui, sans-serif; letter-spacing: .08em; opacity: .8; margin-inline-start: 10px }
+.dd-menu button:disabled { opacity: .45 }
+.dd-foot { margin-top: 18px; font-size: 12px; opacity: .7 }
+.dd-results { place-items: center; background: rgba(22,15,10,.78) }
+.dd-card { background: var(--paper); color: var(--ink); border-radius: 8px; padding: 22px 26px; max-width: min(560px, 92vw); box-shadow: 0 10px 40px #000a }
+.dd-card h2 { font: 700 28px Georgia, serif; margin: 0 0 8px }
+.dd-card table { width: 100%; border-collapse: collapse; margin-top: 10px } .dd-card td { padding: 4px 6px; border-bottom: 1px solid #c8b896 }
+.dd-card td:last-child { text-align: end; font-variant-numeric: tabular-nums }
+.dd-ring.small { width: 26px; height: 26px; font-size: 9px } .dd-ring.small b { width: 18px; height: 18px }
+.dd-focustag { position: absolute; transform: translate(-50%, -100%); font: 600 13px system-ui, sans-serif; color: #ffe9b8; background: rgba(20,14,9,.62); border: 1px solid rgba(255,217,138,.45); padding: 2px 8px; border-radius: 4px; white-space: nowrap; pointer-events: none }
+.dd-marktag { font-size: 11px; color: #ffd98a; background: rgba(20,14,9,.45); border-color: rgba(255,210,74,.5) }
+.dd-focustag::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -5px; border: 5px solid transparent; border-top-color: rgba(255,217,138,.6); border-bottom: 0 }
+.dd-ring b svg { width: 72%; height: 72%; display: block; filter: drop-shadow(0 .5px .5px rgba(0,0,0,.5)) }
+.dd-hrings { opacity: .92 } .dd-bond { color: #e8b46a; font-size: 11px; text-align: center; letter-spacing: 1px; text-shadow: 0 1px 2px #000 }
+.dd-weap { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 6px; background: rgba(20,14,9,.62); font-size: calc(13px * var(--ts)); color: #e8dcc4 } .dd-weap .ammo { font: 700 calc(19px * var(--ts)) Georgia, serif; color: #fff1d0 }
+.dd-wheel { position: absolute; left: 50%; top: 50%; width: min(420px, 80vmin); height: min(420px, 80vmin); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(22,15,10,.35) 30%, rgba(22,15,10,.78) 31%, rgba(22,15,10,.78) 70%, rgba(22,15,10,0) 71%) }
+.dd-wedge { position: absolute; transform: translate(-50%, -50%); text-align: center; padding: 6px 10px; border-radius: 6px; min-width: 84px; color: #f1e6cf }
+.dd-wedge b { display: block; font: 600 calc(14px * var(--ts)) Georgia, serif } .dd-wedge small { opacity: .8 }
+.dd-wedge.on { background: #b5762a; color: #1b120b }
+.dd-prompt i.hold { position: absolute; left: 0; bottom: 0; height: 3px; background: #e8b46a }
+.dd-bars { position: absolute; inset: 0; pointer-events: none }
+.dd-bars i { position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height .6s ease }
+.dd-bars i:first-child { top: 0 } .dd-bars i:last-child { bottom: 0 }
+.dd-bars.on i { height: 10.5vh }
+.dd-hud.cine .dd-bl, .dd-hud.cine .dd-tr, .dd-hud.cine .dd-cross, .dd-hud.cine .dd-prompts { opacity: 0 !important; transition: opacity .4s }
+.dd-hitmark { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; opacity: 0; pointer-events: none }
+.dd-hitmark::before, .dd-hitmark::after { content: ""; position: absolute; left: 12px; top: 0; width: 2px; height: 26px; background: #fff; transform: rotate(45deg); box-shadow: 0 0 2px #000 }
+.dd-hitmark::after { transform: rotate(-45deg) }
+.dd-hitmark.kill::before, .dd-hitmark.kill::after { background: #ff4a2a }
+.dd-hud.cine .dd-hitmark { display: none }
+.dd-rain { position: absolute; inset: 0; pointer-events: none; background: rgba(120,130,145,.16); overflow: hidden }
+.dd-rain i { position: absolute; inset: -60% -20%; background: repeating-linear-gradient(103deg, transparent 0 23px, rgba(214,224,238,.42) 23px 24px, transparent 24px 61px), repeating-linear-gradient(97deg, transparent 0 41px, rgba(214,224,238,.28) 41px 42px, transparent 42px 87px); background-size: 100% 70px, 100% 110px; animation: dd-rain .45s linear infinite }
+.dd-rain i:last-child { opacity: .6; transform: scale(1.4); animation-duration: .7s }
+@keyframes dd-rain { from { background-position: 0 0, 0 0 } to { background-position: -16px 70px, -12px 110px } }
+.dd-say { position: absolute; left: 50%; bottom: calc(68px + 2.6em); transform: translateX(-50%); max-width: min(80%, 640px); padding: 6px 12px; border-radius: 6px; background: rgba(16,11,7,.66); color: #f1e6cf; text-align: center; font-size: calc(15px * var(--ts)); text-shadow: 0 1px 2px #000 }
+.dd-say b { color: #ffd98a; margin-inline-end: .5em; font: 600 1em Georgia, serif }
+.dd-wanted { margin-top: 6px; padding: 3px 9px; border-radius: 5px; background: rgba(110,20,14,.72); color: #ffe0d0; font: 600 calc(13px * var(--ts)) Georgia, serif; display: inline-block }
+.dd-panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 760px); max-height: 82vh; overflow: auto; padding: 14px 18px 12px; border-radius: 10px; background: rgba(24,17,11,.93); border: 1px solid rgba(232,196,138,.45); color: #f1e6cf; font-size: calc(15px * var(--ts)); box-shadow: 0 8px 30px #000a; pointer-events: auto; z-index: 5 }
+.dd-panel-title { font: 600 calc(21px * var(--ts)) Georgia, serif; color: #ffd98a; margin-bottom: 8px }
+.dd-panel-cols { display: flex; gap: 16px; flex-wrap: wrap } .dd-panel-col { flex: 1 1 260px; min-width: 0 }
+.dd-panel-head { font: 600 calc(14px * var(--ts)) Georgia, serif; color: #e8c48a; border-bottom: 1px solid rgba(232,196,138,.3); padding-bottom: 3px; margin-bottom: 4px }
+.dd-panel-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 8px; border-radius: 5px; cursor: pointer }
+.dd-panel-row span { min-width: 0; overflow-wrap: anywhere } .dd-panel-row b { font-weight: 600; color: #fff1d0; text-align: end; max-width: 55%; overflow-wrap: anywhere }   /* (a long note wraps inside the row: a translation runs longer) */ .dd-panel-row.off { opacity: .45 }
+.dd-panel-row.on { background: rgba(232,180,106,.28); outline: 1px solid rgba(255,217,138,.6) }
+.dd-panel-empty { opacity: .6; padding: 4px 8px; font-style: italic }
+.dd-panel-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: calc(13px * var(--ts)); opacity: .9 }
+.dd-panel-foot kbd { font: 600 .92em sans-serif; padding: 1px 6px; margin-inline-end: 5px; border-radius: 4px; background: #e8dcc4; color: #1b120b }
+.dd-panel-msg { min-height: 1.2em; margin-top: 6px; color: #ffb09a }
+@media (max-width: 700px), (max-height: 420px) {
+  .dd-radar { width: 76px; height: 76px } .dd-ring { width: 24px; height: 24px; font-size: 9px } .dd-ring b { width: 17px; height: 17px }
+  .dd-ring.small { width: 19px; height: 19px } .dd-ring.small b { width: 13px; height: 13px } .dd-bl { inset-inline-start: 8px; bottom: 8px; gap: 5px }
+  .dd-tl .obj { font-size: calc(14px * var(--ts)) } .dd-tr .big { font-size: calc(16px * var(--ts)) } .dd-prompt { padding: 3px 7px; font-size: 13px }
+}
+
+/* the autosave's mark */
+.dd-saved { position: absolute; right: 18px; bottom: 16px; font: italic 600 calc(14px * var(--ts)) Georgia, "Times New Roman", serif; color: #f1e6cf; opacity: 0; text-shadow: 0 1px 3px #000 }
+.dd-saved.on { animation: dd-saved 2.2s ease-out }
+@keyframes dd-saved { 0% { opacity: 0 } 12% { opacity: .95 } 70% { opacity: .95 } 100% { opacity: 0 } }
+/* colour-safe markers (Settings): foes square, friends ringed, the horse a triangle, the goal a diamond (already) */
+body.dd-safe .dd-radar i.foe { border-radius: 1px; width: 8px; height: 8px; margin: -4px; box-shadow: 0 0 0 1.5px #160f0a }
+body.dd-safe .dd-radar i.ally { background: transparent; border: 2.5px solid #7fb2ff }
+body.dd-safe .dd-radar i.horse { width: 0; height: 0; margin: -4px -5px; border-radius: 0; background: none; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid #c99a5a }
+body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outline-offset: 3px }
+
+/* the map (S14): the land beside the list of places */
+.dd-map { flex: 0 0 auto; width: min(46vw, 330px); height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: 6px; border: 1px solid rgba(232,196,138,.35) }
+/* the attract mode: the mode's name, a tag and how to play, over the letterbox's lower bar */
+.dd-demo { position: absolute; left: 50%; bottom: calc(10.5vh + 18px); transform: translateX(-50%); text-align: center; text-shadow: 0 2px 8px #000; max-width: 90% }
+.dd-demo .h { font: 700 calc(34px * var(--ts)) Georgia, "Times New Roman", serif; color: #ffd98a; letter-spacing: .02em }
+.dd-demo .tag { display: inline-block; margin: 4px 0 10px; padding: 1px 10px; border: 1px solid rgba(255,217,138,.6); border-radius: 4px; font: 600 calc(12px * var(--ts)) system-ui, sans-serif; letter-spacing: .25em; text-transform: uppercase; color: #f1e6cf }
+.dd-demo .p { font: 600 calc(18px * var(--ts)) Georgia, "Times New Roman", serif; color: #f1e6cf; animation: dd-pulse 2.4s ease-in-out infinite }
+@keyframes dd-pulse { 50% { opacity: .45 } }
+@media (prefers-reduced-motion: reduce) { .dd-demo .p { animation: none } }
+/* a device with touch alone: the notice under the name, the entries that play shown but off; the requirement, small, for everyone */
+.dd-needs { max-width: min(420px, 86vw); margin: -8px 0 18px; padding: 10px 14px; border: 1px solid rgba(255,217,138,.55); border-radius: 6px; background: rgba(22,15,10,.72) }
+.dd-needs .h { font: 700 calc(17px * var(--ts)) Georgia, "Times New Roman", serif; color: #ffd98a }
+.dd-needs .p { font: calc(14px * var(--ts)) system-ui, sans-serif; color: #f1e6cf; opacity: .85; margin-top: 4px }
+.dd-needs.flash { animation: dd-flash .9s ease-out }
+@keyframes dd-flash { 0%, 40% { border-color: #ffd98a; box-shadow: 0 0 0 3px rgba(255,217,138,.55) } }
+.dd-menu button.off { opacity: .42; cursor: not-allowed }
+.dd-req { margin-top: 14px; font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #e8c48a; opacity: .85 }
+.dd-req + .dd-foot { margin-top: 4px }
+.dd-demo .needs { font: 600 calc(15px * var(--ts)) system-ui, sans-serif; color: #e8c48a; margin-bottom: 4px }
+.dd-hud .dd-needbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(22,15,10,.82); border: 1px solid rgba(255,217,138,.55); font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #ffd98a; text-align: center; max-width: min(86%, 460px); pointer-events: none }   /* (low and small: the round stays in view) */
+/* the title on a short screen (a phone on its side): it scrolls if it must, the name smaller, the notice tighter and the
+   menu in two columns, every entry still a thumb's height */
+.dd-screen { overflow-y: auto; align-items: safe center; overscroll-behavior: contain }
+@media (max-height: 560px) {
+  .dd-screen { padding-top: max(14px, env(safe-area-inset-top)); padding-bottom: max(14px, env(safe-area-inset-bottom)) }
+  .dd-screen .col { max-width: min(660px, 88vw) }
+  .dd-title { font-size: clamp(28px, 10vh, 60px) }
+  .dd-tag { font-size: 15px; margin: 4px 0 10px }
+  .dd-needs { margin: 0 0 10px; padding: 6px 10px } .dd-needs .h { font-size: calc(15px * var(--ts)) } .dd-needs .p { font-size: calc(12px * var(--ts)); margin-top: 2px }
+  .dd-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+  .dd-menu button { padding: 8px 12px; min-height: 40px }
+  .dd-req { margin-top: 8px } .dd-foot { margin-top: 6px }
+}
+.dd-menu.viewonly button:not(.off) { order: -1 }   /* (touch alone: what a tap can open first, the entries that play after it, dimmed) */
+.dd-panel-foot .act, .dd-results .act { cursor: pointer; pointer-events: auto } .dd-panel-foot .act:hover span, .dd-results .act:hover { text-decoration: underline }
+/* the title on a laptop's screen (under 860 px tall): the same column, its spacing drawn in to the height, so a longer
+   language's words still end above the bottom edge */
+@media (min-height: 561px) and (max-height: 860px) {
+  .dd-title { font-size: clamp(36px, min(8.5vw, 9vh), 88px) }
+  .dd-tag { margin: 6px 0 14px }
+  .dd-menu { gap: 4px }
+  .dd-menu button { min-height: 40px; padding: 7px 14px }
+  .dd-req { margin-top: 10px } .dd-foot { margin-top: 4px }
+}

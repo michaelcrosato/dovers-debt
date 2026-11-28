@@ -1,0 +1,39 @@
+PASS S1
+   ✓ speeds walk/jog/sprint/crouch 28/60/105/22
+   ✓ turn begins within 1 step (0.1167 rad)
+   ✓ vault a 1.06 m rail: vault, ends past it
+   ✓ mantle a 2.1 m ledge: mantle, up 35
+   ✓ fists 12, knife 35
+   ✓ loot: searched, purse +3.50
+   ✓ tie a surrendered man (hold 1.2 s): tied
+   ✓ carry him (walk 22)
+   ✓ put him on the horse: stowed
+   ✓ mount and get down
+PASS S2
+   ✓ gaits walk/trot/canter/gallop 29/64/112/200
+   ✓ turn 158°/s at a walk, 60°/s at a gallop
+   ✓ bond: rear false→true at level 2; skid false→true at level 3
+   ✓ drift at level 4 turns 1.80× faster
+   ✓ spook at level 1: true, at level 4: false
+   ✓ whistle at 100 m: comes true, arrives true; at 200 m: ignored true
+   ✓ follow: 8.5 m behind after walking off
+   ✓ brush +15, again soon 0, after 2 h +15
+   ✓ gallop drains 4.0 wind a second
+   ✓ auto-ride: 37 m nearer the waypoint in 8 s, hands off, along the road
+PASS S3
+   ✓ zones head/chest/limb 100/48/24
+   ✓ revolver: 6 shots in 2 s (rate 3/s, magazine 6)
+   ✓ reload round by round: 6 in, 18 left
+   ✓ spread from the hip ×6.3 the aimed
+   ✓ condition after 120 shots 0.52, oiled 1
+   ✓ wheel: time ×0.3 while open; took repeater
+   ✓ bow: drawn and loosed, the target hit for 42
+PASS S4
+   ✓ Hush: time ×0.35, 2 painted by sweep, both hit after release (2), nerve −8.4 in 0.40 s real
+   ✓ rank 2: fire paints (0→1)
+   ✓ multiplayer Hush: time ×1, spread ×0.25
+PASS S5
+   ✓ health ring refills toward its core (48.8), slowly from a low core (42.2)
+   ✓ beans: core 50→70; tonic: ring 120 (fortified); sleep: all full
+   ✓ the horse has its own health and wind (100/100)
+   ✓ rings on the HUD: three, and the horse's two

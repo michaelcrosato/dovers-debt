@@ -1,0 +1,15 @@
+my-3D2dge check: game3d/index.html (engine 0.93.0, build dev-build)
+  load          scene play        17 fps  0 characters  0 draws  59% filled  85 colors  427x240
+  after start   scene play        19 fps  0 characters  0 draws  58% filled  79 colors  427x240
+  after play    scene play        19 fps  0 characters  0 draws  59% filled  82 colors  427x240
+  view iso            19 fps  update 0.5 ms  draw 6 ms  0 characters  55% filled
+  view threequarter   21 fps  update 0.4 ms  draw 4.3 ms  0 characters  78% filled
+  view topdown        23 fps  update 0.5 ms  draw 4.7 ms  0 characters  84% filled
+  look notes (aim for PS1 / N64 era 3D):
+    42% of the screen is one flat color in "after start": a sky of two colors and fog, textured ground, things and shapes (or bring the camera in)
+    41% of the screen is one flat color in "after play": a sky of two colors and fog, textured ground, things and shapes (or bring the camera in)
+    45% of the screen is one flat color in "view iso": a sky of two colors and fog, textured ground, things and shapes (or bring the camera in)
+    only 37 distinct colors on screen (PS1-era scenes use 100+) in "view threequarter": light it (sun, ambient, torches), texture the ground and sides (level.ground, side), dress it with things and shapes
+    low contrast in "view threequarter" (luma spread 50): darker shadows, brighter highlights
+  no errors
+  screenshots and report.json in /home/user/check-output

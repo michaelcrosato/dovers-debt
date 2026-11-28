@@ -1,0 +1,8 @@
+node_modules/
+check-output/
+hubkit/ai-hub/
+.cache/
+*.log
+tmp/
+package/
+dist/

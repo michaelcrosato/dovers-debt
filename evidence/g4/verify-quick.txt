@@ -1,0 +1,62 @@
+
+> drovers-debt@0.93.0 verify:quick
+> node build/verify.mjs --quick
+
+  unit: PASS (0 s)
+  systems: SKIP (165 s)
+  story: SKIP 
+  modes: PASS (81 s)
+  perf: PASS (143 s)
+  lines: PASS (53 s)
+  shapes: PASS (45 s)
+  ip: PASS (0 s)
+  catalogue: PASS (2 s)
+  sessions: PASS (313 s)
+  covers: PASS (0 s)
+VERIFY SUMMARY  2026-11-11T20:03:31Z  6ad8bf1+dirty  (quick)
+[PASS] unit       30 of 30 tests (sim rules)
+[SKIP] systems    S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S15 pass; no proof yet for S13, S14
+             PASS S1: 12 checks
+             PASS S2: 15 checks
+             PASS S3: 7 checks
+             PASS S4: 3 checks
+             PASS S5: 4 checks
+             PASS S6: 5 checks
+             PASS S7: 7 checks
+             PASS S8: 10 checks
+             PASS S9: 11 checks
+             PASS S10: 9 checks
+             PASS S11: 9 checks
+             PASS S12: 7 checks
+             PASS S15: 6 checks
+[SKIP] story      stage not built yet
+[PASS] modes      Bounty Board, Mail Run, Posse, Showdown bots finish alone; couch split screen runs with a fake second pad (quick: Mail Run)
+             mail: results after 240 s of game time (36 s real); {"0":null,"1":147399.9999999885,"2":141974.9999999822,"3":141958.3333333155}
+             couch: joined {"riders":2,"viewports":2,"cams":2}; second rider speed 105; after unplug {"riders":1,"viewports":0}
+[PASS] perf       update 1.61 ms/step (≤3), 85 draw calls (≤300), 243411 triangles (≤500k), 0 pipelines after boot, boot 3.5 s (≤10), soak 1 min flat
+             story: riding: update 1.61 ms/step, 78 draw calls, 221861 triangles
+             posse: bots: update 0.2 ms/step, 77 draw calls, 205617 triangles
+             showdown: bots: update 0.26 ms/step, 75 draw calls, 219745 triangles
+             mail: bots: update 0.17 ms/step, 85 draw calls, 243411 triangles
+             boot to title 3.5 s; pipelines at title 23, after every scene 23; soak 1 min heap 57.5→57.5 MB (growth 0 MB after the first minute), errors 0
+[PASS] lines      lines --check on 4 editions; lines-scan en-XA: 0 words outside lines (story); zh-XC and ar-XB shots saved (evidence/lines)
+             story: every word it showed is a line (0 texts drawn, 136 in the menus)
+[PASS] shapes     1600x900, 2100x900, 1200x900, 390x844: picture to every edge, 0 console errors (story edition)
+[PASS] ip         banned-terms scan clean; no file from outside; licences present (three.js, Rapier, my-3D2dge)
+             ip-check: 57 files, 60 banned terms: clean
+[PASS] catalogue  catalogue-check package: All 4 games pass. Look at every !. (online)
+             All 4 games pass. Look at every !.
+[PASS] sessions   hub-check: A, B, C, D every run PASS (10 runs, quick: 2 players standard)
+             PASS  [story]  2 players  standard
+             PASS  [story]  2 players  host-leave
+             PASS  [mail]  2 players  standard
+             PASS  [mail]  2 players  host-leave
+             PASS  [posse]  2 players  standard
+             PASS  [posse]  2 players  host-leave
+             PASS  [posse]  2 players  server
+             PASS  [showdown]  2 players  standard
+             PASS  [showdown]  2 players  host-leave
+             PASS  [showdown]  2 players  server
+[PASS] covers     12 frames, 640x480 q58 baseline, none blank, no two alike
+             least spread 29.3, least pair difference 10.2 (posse/0 vs showdown/0)
+VERIFY: INCOMPLETE (9/11)

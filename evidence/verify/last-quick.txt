@@ -1,0 +1,4 @@
+VERIFY SUMMARY  2026-11-12T04:21:44Z  93c4987+dirty  (quick)
+[PASS] lines      lines --check on 4 editions; lines-scan en-XA: 0 words outside lines (story); zh-XC and ar-XB shots saved (evidence/lines)
+             story: every word it showed is a line (0 texts drawn, 131 in the menus)
+VERIFY: PASS (1/1, quick)

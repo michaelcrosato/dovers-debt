@@ -1,0 +1,6 @@
+[PASS] perf       update 1.38 ms/step (≤3), 157 draw calls (≤300), 484840 triangles (≤500k), 0 pipelines after boot, boot 3.6 s (≤10), soak 1 min flat
+             story: riding: update 1.38 ms/step, 156 draw calls, 484840 triangles
+             posse: bots: update 0.17 ms/step, 156 draw calls, 430738 triangles
+             showdown: bots: update 0.23 ms/step, 152 draw calls, 450566 triangles
+             mail: bots: update 0.27 ms/step, 157 draw calls, 387619 triangles
+             boot to title 3.6 s; pipelines at title 27, after every scene 27; soak 1 min heap 82.4→82.4 MB (growth 0 MB after the first minute), errors 0

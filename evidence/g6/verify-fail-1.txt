@@ -1,0 +1,8 @@
+
+> drovers-debt@0.93.0 verify
+> node build/verify.mjs
+
+  unit: PASS (0 s)
+  systems: PASS (223 s)
+  story: FAIL (4457 s)
+  modes: FAIL (200 s)

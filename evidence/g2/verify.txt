@@ -1,0 +1,58 @@
+  unit: PASS (0 s)
+  systems: SKIP 
+  story: SKIP 
+  modes: PASS (219 s)
+  perf: SKIP 
+  lines: PASS (76 s)
+  shapes: PASS (116 s)
+  ip: PASS (0 s)
+  catalogue: PASS (2 s)
+  sessions: PASS (440 s)
+  covers: PASS (118 s)
+VERIFY SUMMARY  2026-11-11T14:34:06Z  a1324ae+dirty
+[PASS] unit       7 of 7 tests (sim rules)
+[SKIP] systems    stage not built yet
+[SKIP] story      stage not built yet
+[PASS] modes      Bounty Board, Mail Run, Posse, Showdown bots finish alone; couch split screen runs with a fake second pad
+             bounty: results after 360 s of game time (20 s real); {"0":0}
+             mail: results after 240 s of game time (18 s real); {"0":null,"1":146624.9999999876,"2":146583.3333333209,"3":146566.6666666542}
+             posse: results after 180 s of game time (12 s real); {"home":8,"lost":2,"won":true}
+             showdown: results after 300 s of game time (68 s real); {"0":0,"1":7041,"2":2721,"3":2124}
+             couch: joined {"riders":2,"viewports":2,"cams":2}; second rider speed 112; after unplug {"riders":1,"viewports":0}
+[SKIP] perf       stage not built yet
+[PASS] lines      lines --check on 4 editions; lines-scan en-XA: 0 words outside lines; zh-XC and ar-XB shots saved (evidence/lines)
+             story: every word it showed is a line (0 texts drawn, 120 in the menus)
+             mail: every word it showed is a line (0 texts drawn, 120 in the menus)
+             posse: every word it showed is a line (0 texts drawn, 120 in the menus)
+             showdown: every word it showed is a line (0 texts drawn, 120 in the menus)
+[PASS] shapes     1600x900, 2100x900, 1200x900, 390x844: picture to every edge, 0 console errors (4 editions)
+[PASS] ip         banned-terms scan clean; no file from outside; licences present (three.js, Rapier, my-3D2dge)
+             ip-check: 25 files, 60 banned terms: clean
+[PASS] catalogue  catalogue-check package: All 4 games pass. Look at every !. (online)
+             All 4 games pass. Look at every !.
+[PASS] sessions   hub-check: A, B, C, D every run PASS (21 runs: standard at each count, host-leave, server for C and D, on its own)
+             PASS  [story]  1 players  standard
+             PASS  [story]  2 players  standard
+             PASS  [story]  2 players  host-leave
+             PASS  [story]  on its own
+             PASS  [mail]  2 players  standard
+             PASS  [mail]  3 players  standard
+             PASS  [mail]  4 players  standard
+             PASS  [mail]  3 players  host-leave
+             PASS  [mail]  on its own
+             PASS  [posse]  2 players  standard
+             PASS  [posse]  3 players  standard
+             PASS  [posse]  4 players  standard
+             PASS  [posse]  3 players  host-leave
+             PASS  [posse]  2 players  server
+             PASS  [posse]  on its own
+             PASS  [showdown]  2 players  standard
+             PASS  [showdown]  3 players  standard
+             PASS  [showdown]  4 players  standard
+             PASS  [showdown]  3 players  host-leave
+             PASS  [showdown]  2 players  server
+             PASS  [showdown]  on its own
+[PASS] covers     12 frames, 640x480 q58 baseline, none blank, no two alike
+             least spread 29.3, least pair difference 10.2 (posse/0 vs showdown/0)
+VERIFY: INCOMPLETE (8/11)
+exit 3

@@ -1,0 +1,38 @@
+PASS walk on dirt: wanted step_dirt; heard step_dirt
+PASS mount: wanted mount; heard mount
+PASS ride at a gallop: wanted hoof_dirt; heard hoof_dirt, tack
+PASS dismount: wanted dismount; heard dismount
+PASS the whistle and the answer: wanted whinny; heard tone, hoof_dirt, whinny
+PASS a revolver shot into the ground: wanted gun_revolver, impact_dirt; heard hoof_dirt, impact_dirt, gun_revolver
+PASS Hush on and off: wanted hush_in, heart, hush_out; heard hush_in, heart, hoof_dirt, hush_out
+PASS the satchel: open, move, close: wanted paper, select, paper_close; heard paper, hoof_dirt, select, paper_close
+PASS money in, money out: wanted coins_in, coins_out; heard coins_in, hoof_dirt, coins_out
+PASS a greeting in town (dialogue, Standing): wanted voice, standing_up; heard hoof_dirt, voice, standing_up, step_dirt
+PASS an animal bolts at a shot (coyote): wanted yip; heard yip, gun_revolver
+PASS walk on the boardwalk: wanted step_wood; heard step_wood
+PASS walk in the creek: wanted step_water; heard step_water
+PASS ride through Bitter Ford: wanted hoof_water; heard mount, hoof_dirt, tack, hoof_water, dismount
+PASS the repeater and the double-barrel: wanted gun_repeater, gun_shotgun; heard impact_dirt, gun_repeater, gun_shotgun
+PASS an empty gun, then a reload: wanted dry, reload_round; heard dry, reload_round
+PASS a shot into a wall: wanted impact_wood; heard impact_wood, gun_revolver, voice, step_wood
+PASS a shot into the creek: wanted impact_water; heard impact_water, gun_revolver
+PASS a kill: the marker and the fall: wanted kill_mark, body_fall; heard gun_revolver, step_dirt, hit_body, kill_mark, body_fall
+PASS searching a body: wanted rustle; heard rustle, coins_in
+PASS tying a man who has given up: wanted rope; heard rope
+PASS picking a herb: wanted rustle; heard rustle
+PASS skinning a carcass: wanted cut; heard thump, cut
+PASS the camp: stew: wanted crunch; heard crunch, voice
+PASS brushing and feeding Juniper: wanted brush, crunch; heard brush, crunch
+PASS the map and the journal: wanted paper, paper_close; heard paper, paper_close
+PASS a shop: open, buy: wanted paper, coins_out; heard coins_in, step_dirt, paper, voice, select, confirm, coins_out, paper_close
+PASS greeting the outfit: Standing and the objective: wanted voice, objective; heard step_dirt, tick, voice, objective
+PASS a round: the countdown, the start, the bell: wanted beep, go, bell; heard beep, go, bell
+PASS sleeping at the bedroll: wanted paper, sleep; heard coins_out, standing_down, objective, sleep, paper, confirm, paper_close
+PASS the ledger: money into the tin: wanted paper, coins_out; heard coins_in, paper, voice, confirm, coins_out, paper_close
+PASS a shot beside the horse, and calming her: wanted snort; heard impact_dirt, gun_revolver, yip, voice, snort, hoof_dirt
+PASS a crime in town: the witness, then wanted: wanted witness, wanted; heard hoof_dirt, voice, coins_in, standing_down, witness, wanted
+PASS dying, and back at the checkpoint: wanted body_fall, retry; heard body_fall, hoof_dirt, coins_out, standing_up, retry, step_dirt
+PASS wolves at night: wanted howl; heard howl
+PASS a horse killed: wanted horse_down; heard horse_down
+page errors: 0
+SOUNDS: PASS (36/36)

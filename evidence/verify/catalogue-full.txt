@@ -1,0 +1,18 @@
+
+AI Hub Catalogue v1 · package
+  compared with the 2914 games on the wall
+
+✓ games/DroversDebt-MailRun-RedDeadRedemption2-claude-opus-5-5-xhigh-20261111-094956  →  droversdebt-mailrun-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956  "Drover's Debt: Mail Run — Race the ghost riders across the basin"
+    100 checks
+
+✓ games/DroversDebt-Posse-RedDeadRedemption2-claude-opus-5-5-xhigh-20261111-094956  →  droversdebt-posse-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956  "Drover's Debt: Posse — Hold the ford together"
+    100 checks
+
+✓ games/DroversDebt-RedDeadRedemption2-claude-opus-5-5-xhigh-20261111-094956  →  droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956  "Drover's Debt — A frontier tale of horses, honor and what's owed"
+    97 checks
+
+✓ games/DroversDebt-Showdown-RedDeadRedemption2-claude-opus-5-5-xhigh-20261111-094956  →  droversdebt-showdown-reddeadredemption2-claude-opus-5-5-xhigh-20261111-094956  "Drover's Debt: Showdown — Gunfights in the streets of Tallow Springs"
+    100 checks
+
+All 4 games pass. Look at every !.
+

@@ -1,0 +1,18 @@
+{
+  "name": "drovers-debt",
+  "version": "0.93.0",
+  "private": true,
+  "type": "module",
+  "description": "Drover's Debt: an original western on the my-3D2dge handoff edition, packaged for the AI Hub",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "verify": "node build/verify.mjs",
+    "verify:quick": "node build/verify.mjs --quick",
+    "package": "node build/package.mjs",
+    "probe": "node build/probe.mjs",
+    "check:engine": "node tools/check.mjs game3d/index.html"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,3 @@
+build/session-probe.mjs, four copies in the hub's harness on hub-check's network (150 ± 50 ms, 5% loss), 2026-11-11 ~09:58Z:
+Posse:    hello p0..p3 0.9 s; ready 10.2, 10.2, 11.0, 11.0 s; last ready 10.1 s after the last hello (hub limit 20, plan tripwire 15)
+Mail Run: hello p0..p3 0.9 s; ready 10.0, 10.4, 10.7, 10.7 s; last ready  9.9 s after the last hello

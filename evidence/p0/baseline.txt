@@ -1,0 +1,25 @@
+probe game3d/index.html  copies 1  1280x860  gl swiftshader  chromium 153.0.8010.12
+  copy 0: play 2.8 s  fps 18.4  clock 0.937  scene play
+probe game3d/index.html  copies 4  1280x860  gl swiftshader  chromium 153.0.8010.12
+  copy 0: play 9.6 s  fps 4.1  clock 0.21  scene play
+  copy 1: play 7.7 s  fps 4  clock 0.21  scene play
+  copy 2: play 9.6 s  fps 4.1  clock 0.21  scene play
+  copy 3: play 9.6 s  fps 4.1  clock 0.21  scene play
+probe kits/3d-shooter.html#shooter  copies 1  1280x860  gl swiftshader  chromium 153.0.8010.12
+  copy 0: play 5.4 s  fps 3  clock 0.161  scene shooter
+probe game3d/index.html  copies 1  1280x860  gl default  chromium 153.0.8010.12
+  copy 0: play 3.0 s  fps 16.9  clock 0.853  scene play
+probe game3d/index.html  copies 4  1280x860  gl default  chromium 153.0.8010.12
+  copy 0: play 9.1 s  fps 4.4  clock 0.225  scene play
+  copy 1: play 9.1 s  fps 4.4  clock 0.225  scene play
+  copy 2: play 9.1 s  fps 4.5  clock 0.225  scene play
+  copy 3: play 9.8 s  fps 4.5  clock 0.225  scene play
+probe kits/3d-shooter.html#shooter  copies 1  1280x860  gl default  chromium 153.0.8010.12
+  copy 0: play 5.3 s  fps 3  clock 0.158  scene shooter
+probe kits/3d-shooter.html#shooter  copies 1  320x240  gl swiftshader  chromium 153.0.8010.12
+  copy 0: play 4.8 s  fps 6.7  clock 0.342  scene shooter
+probe kits/3d-shooter.html#shooter  copies 4  1280x860  gl swiftshader  chromium 153.0.8010.12
+  copy 0: play 17.1 s  fps 1  clock 0.069  scene shooter
+  copy 1: play 17.1 s  fps 1  clock 0.069  scene shooter
+  copy 2: play 18.0 s  fps 1  clock 0.069  scene shooter
+  copy 3: play 17.1 s  fps 1  clock 0.069  scene shooter

@@ -1,0 +1,20 @@
+   46 s  day 1 07:24  at 681,1253  purse $4.00 tin $12.00  heap 91.7 MB  [rode to 687,1248: 0 s, ended 689,1246; camp 46s story 07:24]
+  155 s  day 1 09:36  at 1184,1038  purse $3.25 tin $12.00  heap 91.7 MB  [rode to 1215,1046: 87 s, ended 1197,1063; store door true at 1178,1032 prompts Shop at Hollis Mercantile panel true; town 109s story 09:36]
+  309 s  day 1 12:40  at 982,1280  purse $3.25 tin $12.00  heap 91.7 MB  [rode to 860,1380: 102 s, ended 846,1354; rode to 968,1264: 11 s, ended 905,1313; hunt pronghorn down, 2★ at 45 m; hunt 154s story 12:40]
+  382 s  day 1 14:08  at 681,1252  purse $2.25 tin $13.00  heap 91.7 MB  [mount failed: horse 0.8 m, ai idle, prompts Put on Juniper, panels false/false, leading false, carry false; camp 73s story 14:08]
+  513 s  day 1 16:44  at 1184,1038  purse $1.50 tin $13.00  heap 91.7 MB  [saveLoad 2s story 14:09; rode to 1215,1046: 66 s, ended 1197,1063; store door true at 1178,1032 prompts Shop at Hollis Mercantile panel true; town 129s story 16:44]
+  742 s  day 1 21:20  at 936,1078  purse $1.50 tin $13.00  heap 97.4 MB  [rode to 860,1380: 102 s, ended 846,1354; rode to 931,998: 61 s, ended 937,1079; hunt pronghorn got away at 122 m; hunt 229s story 21:20]
+  832 s  day 1 23:09  at 1201,1046  purse $1.50 tin $13.00  heap 97.4 MB  [rode to 1215,1046: 42 s, ended 1197,1063; law 90s story 23:09]
+  976 s  day 2 06:00  at 674,1256  purse $0.50 tin $14.00  heap 97.4 MB  [mount failed: horse 4.3 m, ai come, prompts , panels false/false, leading false, carry false; camp 144s story 06:00]
+ 1143 s  day 2 09:21  at 681,1252  purse $0.50 tin $14.00  heap 97.4 MB  [rode to 687,1248: 67 s, ended 699,1248; camp 167s story 09:21]
+ 1255 s  day 2 11:35  at 1184,1038  purse $0.50 tin $14.00  heap 97.4 MB  [rode to 1215,1046: 87 s, ended 1197,1063; store door true at 1178,1032 prompts Shop at Hollis Mercantile panel true; town 112s story 11:35]
+
+✓ game time played: 20.9 min (wall 46.0 min), 18828 frames drawn (mean 49.0 ms in software GL)
+✓ page errors: 0
+✓ errand exceptions: 0
+✓ positions finite throughout: true
+✓ bounded: prints ≤ 900, tracers ≤ 1, world actors ≤ 24, townsfolk out ≤ 16
+✓ script heap after warm-up 91.7 MB → 97.4 MB (+5.7 MB)
+✓ it played: errands {"camp":4,"town":3,"hunt":2,"saveLoad":1,"law":1}; rides 12, buys 2, greets 3, kills 1, skins 1, gifts to the tin 2, sleeps 1, robberies 1, surrenders 0, saves 1, loads 1; nudges when stuck 8
+
+SOAK: PASS

@@ -1,0 +1,177 @@
+run 1: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:26); m3 → m4.sentinel (day 3 06:01); m4 → m4.sentinel (day 3 09:27); m5 → m4.sentinel (day 3 09:44); played 4379 s; retries 4; page errors 0
+   ending A: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash 86f7f45b
+   ending B: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash 86f7f45b
+run 2: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:26); m3 → m4.sentinel (day 3 06:01); m4 → m4.sentinel (day 3 09:27); m5 → m4.sentinel (day 3 09:44); played 4379 s; retries 4; page errors 0
+   ending A: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash 86f7f45b
+   ending B: ended false (null; the largest share null; null); the closing panel false; chapter over false; state hash 86f7f45b
+the state hash repeats: true (A 86f7f45b / 86f7f45b, B 86f7f45b / 86f7f45b)
+
+run 1 log:
+== m1
+   wake: m1.wake → m1.greet (1 s, day 1 06:11)
+   greet: m1.greet → m1.tend (14 s, day 1 06:28)
+   tend: m1.tend → m1.ledger (7 s, day 1 06:37)
+   ledger: m1.ledger → m1.corral (10 s, day 1 06:50)
+   corral: m1.corral → m1.track (7 s, day 1 06:58)
+   track: m1.track → m1.calder (13 s, day 1 07:14)
+   calder: m1.calder → m2.ride (18 s, day 1 07:35)
+== m2
+   ride: m2.ride → m2.stranger (47 s, day 1 08:31)
+   stranger: m2.stranger → m2.draw (18 s, day 1 08:52)
+   draw: m2.draw → m2.town (23 s, day 1 09:20)
+   rode to 1205,1046 in 49 s
+   town: m2.town → m2.marshal (72 s, day 1 10:47)
+   marshal: m2.marshal → m3.sid (33 s, day 1 11:26)
+== m3
+   rode to 687,1249 in 85 s
+   sid: m3.sid → m3.kill (126 s, day 1 13:57)
+   rode to 897,1274 in 22 s
+     stalk: start 215 m, after the ride 148 m graze, riding true
+     stalk: upright to 148 m graze, riding false
+   hunt try 0: pronghorn alive flee at 142 m; Jo hp 98 alive true; horse 109 m idle; retries 0; wolves 0
+     stalk: start 137 m, after the ride 137 m flee, riding false
+     stalk: upright to 309 m flee, riding false
+   hunt try 1: pronghorn alive flee at 267 m; Jo hp 98 alive true; horse 383 m idle; retries 0; wolves 0
+   rode to 1326,1259 in 300 s SHORT at 484,1566 riding true auto false
+     stalk: start 302 m, after the ride 897 m graze, riding true
+     stalk: upright to 896 m graze, riding false
+   hunt try 2: pronghorn alive graze at 621 m; Jo hp 98 alive true; horse 277 m idle; retries 0; wolves 0
+   rode to 738,1309 in 21 s
+     stalk: start 161 m, after the ride 135 m graze, riding true
+     stalk: upright to 136 m graze, riding false
+   hunt try 3: pronghorn down chest at 45 m; Jo hp 98 alive true; horse 88 m idle; retries 0; wolves 0
+   kill: m3.kill → m3.skin (1038 s, day 2 10:43)
+   skin: m3.skin → m3.bring (10 s, day 2 10:54)
+     at Sid: Give Sid the meat
+   bring: m3.bring → m4.sentinel (65 s, day 2 12:13)
+   slept: day 3 06:01
+== m4
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   sentinel: m4.sentinel → m4.take (163 s, day 3 09:17)
+   rode to 1572,494 in 300 s SHORT at 1512,514 riding true auto false
+     take, attempt 0: taken false, defenders able 3, Jo hp 100, retries 1
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 300 s SHORT at 1512,513 riding true auto false
+     take, attempt 1: taken false, defenders able 5, Jo hp 100, retries 2
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 300 s SHORT at 1512,514 riding true auto false
+       falling back at hp 28
+     take, attempt 2: taken false, defenders able 8, Jo hp 100, retries 3
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 300 s SHORT at 1512,514 riding true auto false
+     take, attempt 3: taken false, defenders able 6, Jo hp 100, retries 4
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 283 s
+     take, attempt 4: taken false, defenders able 0, Jo hp 95, retries 4
+     take, attempt 5: taken false, defenders able 0, Jo hp 95, retries 4
+   take: m4.take → m4.gate (2597 s, day 3 18:11)
+     at the gate: 
+   gate: m4.gate → m4.sentinel (91 s, day 3 09:27)
+   tom: not the objective now (m4.sentinel)
+   load: not the objective now (m4.sentinel)
+== m5
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 0: horses home 0, ford held false, retries 5, Tom on Juniper false
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 1: horses home 0, ford held false, retries 5, Tom on Juniper false
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 2: horses home 0, ford held false, retries 5, Tom on Juniper false
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 3: horses home 0, ford held false, retries 5, Tom on Juniper false
+
+run 2 log:
+== m1
+   wake: m1.wake → m1.greet (1 s, day 1 06:11)
+   greet: m1.greet → m1.tend (14 s, day 1 06:28)
+   tend: m1.tend → m1.ledger (7 s, day 1 06:37)
+   ledger: m1.ledger → m1.corral (10 s, day 1 06:50)
+   corral: m1.corral → m1.track (7 s, day 1 06:58)
+   track: m1.track → m1.calder (13 s, day 1 07:14)
+   calder: m1.calder → m2.ride (18 s, day 1 07:35)
+== m2
+   ride: m2.ride → m2.stranger (47 s, day 1 08:31)
+   stranger: m2.stranger → m2.draw (18 s, day 1 08:52)
+   draw: m2.draw → m2.town (23 s, day 1 09:20)
+   rode to 1205,1046 in 49 s
+   town: m2.town → m2.marshal (72 s, day 1 10:47)
+   marshal: m2.marshal → m3.sid (33 s, day 1 11:26)
+== m3
+   rode to 687,1249 in 85 s
+   sid: m3.sid → m3.kill (126 s, day 1 13:57)
+   rode to 897,1274 in 22 s
+     stalk: start 215 m, after the ride 148 m graze, riding true
+     stalk: upright to 148 m graze, riding false
+   hunt try 0: pronghorn alive flee at 142 m; Jo hp 98 alive true; horse 109 m idle; retries 0; wolves 0
+     stalk: start 137 m, after the ride 137 m flee, riding false
+     stalk: upright to 309 m flee, riding false
+   hunt try 1: pronghorn alive flee at 267 m; Jo hp 98 alive true; horse 383 m idle; retries 0; wolves 0
+   rode to 1326,1259 in 300 s SHORT at 484,1566 riding true auto false
+     stalk: start 302 m, after the ride 897 m graze, riding true
+     stalk: upright to 896 m graze, riding false
+   hunt try 2: pronghorn alive graze at 621 m; Jo hp 98 alive true; horse 277 m idle; retries 0; wolves 0
+   rode to 738,1309 in 21 s
+     stalk: start 161 m, after the ride 135 m graze, riding true
+     stalk: upright to 136 m graze, riding false
+   hunt try 3: pronghorn down chest at 45 m; Jo hp 98 alive true; horse 88 m idle; retries 0; wolves 0
+   kill: m3.kill → m3.skin (1038 s, day 2 10:43)
+   skin: m3.skin → m3.bring (10 s, day 2 10:54)
+     at Sid: Give Sid the meat
+   bring: m3.bring → m4.sentinel (65 s, day 2 12:13)
+   slept: day 3 06:01
+== m4
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   sentinel: m4.sentinel → m4.take (163 s, day 3 09:17)
+   rode to 1572,494 in 300 s SHORT at 1512,514 riding true auto false
+     take, attempt 0: taken false, defenders able 3, Jo hp 100, retries 1
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 300 s SHORT at 1512,513 riding true auto false
+     take, attempt 1: taken false, defenders able 5, Jo hp 100, retries 2
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 300 s SHORT at 1512,514 riding true auto false
+       falling back at hp 28
+     take, attempt 2: taken false, defenders able 8, Jo hp 100, retries 3
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 300 s SHORT at 1512,514 riding true auto false
+     take, attempt 3: taken false, defenders able 6, Jo hp 100, retries 4
+     back to the Sentinel (the checkpoint)
+   rode to 766,560 in 126 s SHORT at 780,580 riding true auto false
+   rode to 1572,494 in 283 s
+     take, attempt 4: taken false, defenders able 0, Jo hp 95, retries 4
+     take, attempt 5: taken false, defenders able 0, Jo hp 95, retries 4
+   take: m4.take → m4.gate (2597 s, day 3 18:11)
+     at the gate: 
+   gate: m4.gate → m4.sentinel (91 s, day 3 09:27)
+   tom: not the objective now (m4.sentinel)
+   load: not the objective now (m4.sentinel)
+== m5
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 0: horses home 0, ford held false, retries 5, Tom on Juniper false
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 1: horses home 0, ford held false, retries 5, Tom on Juniper false
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 2: horses home 0, ford held false, retries 5, Tom on Juniper false
+   drive: not the objective now (m4.sentinel)
+   ford: not the objective now (m4.sentinel)
+   home: not the objective now (m4.sentinel)
+     drive, attempt 3: horses home 0, ford held false, retries 5, Tom on Juniper false

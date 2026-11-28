@@ -1,0 +1,179 @@
+run 1: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:19); m3 → m4.sentinel (day 2 12:28); m4 → m5.drive (day 2 21:14); m5 → m5.choose (day 3 07:34); played 2535 s; retries 1; page errors 0
+   ending A: ended true (A; the largest share bought; sold, 4 horses sold); the closing panel true; chapter over true; state hash 3f2521cb
+   ending B: ended true (B; the largest share honest; sold, 8 horses sold); the closing panel true; chapter over true; state hash c929e1a
+run 2: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:19); m3 → m4.sentinel (day 2 12:28); m4 → m5.drive (day 2 21:14); m5 → m5.choose (day 3 07:34); played 2535 s; retries 1; page errors 0
+   ending A: ended true (A; the largest share bought; sold, 4 horses sold); the closing panel true; chapter over true; state hash 3f2521cb
+   ending B: ended true (B; the largest share honest; sold, 8 horses sold); the closing panel true; chapter over true; state hash c929e1a
+the state hash repeats: true (A 3f2521cb / 3f2521cb, B c929e1a / c929e1a)
+
+run 1 log:
+== m1
+   wake: m1.wake → m1.greet (1 s, day 1 06:11)
+   greet: m1.greet → m1.tend (14 s, day 1 06:28)
+   tend: m1.tend → m1.ledger (7 s, day 1 06:37)
+   ledger: m1.ledger → m1.corral (10 s, day 1 06:50)
+   corral: m1.corral → m1.track (7 s, day 1 06:58)
+   track: m1.track → m1.calder (13 s, day 1 07:14)
+   calder: m1.calder → m2.ride (18 s, day 1 07:35)
+== m2
+   ride: m2.ride → m2.stranger (46 s, day 1 08:30)
+   stranger: m2.stranger → m2.draw (18 s, day 1 08:51)
+   draw: m2.draw → m2.town (19 s, day 1 09:14)
+   rode to 1205,1046 in 53 s
+   town: m2.town → m2.marshal (76 s, day 1 10:45)
+   marshal: m2.marshal → m3.sid (28 s, day 1 11:19)
+== m3
+   rode to 687,1249 in 86 s
+     at Sid: focus Sid; Jo 684,1247, Sid 686,1248, Juniper 694,1251; prompts Greet Sid Vargas/Antagonize; asked true
+   sid: m3.sid → m3.kill (123 s, day 1 13:47)
+   rode to 930,1259 in 134 s
+     stalk: start 244 m, after the ride 171 m graze, riding true
+     stalk: upright to 172 m graze, riding false; Jo 801,1277, it 972,1251
+     stalk: crouched to 41 m; Jo 967,1255 z 12.1, it 1007,1250
+     shot: it:limb (spread ×1.00 at the shot, its line 0.02 m off the heart's centre at 40 m); waited 0.5 s for its heart under the reticle (steps held: moving 1); weapon condition 1.00
+   hunt try 0: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 166 m idle; retries 0; wolves 0
+     stalk: start 53 m, after the ride 53 m flee, riding false
+     stalk: upright to 222 m flee, riding false; Jo 967,1255, it 1153,1133
+     stalk: crouched to 276 m; Jo 1189,1092 z 12.3, it 1411,929
+     shot: ; waited 0.0 s for its heart under the reticle (steps held: none); weapon condition 1.00
+   hunt try 1: pronghorn alive flee at 276 m; Jo hp 100 alive true; horse 428 m idle; retries 0; wolves 0
+   rode to 789,900 in 76 s
+     stalk: start 400 m, after the ride 113 m graze, riding true
+     stalk: upright to 110 m graze, riding false; Jo 821,1023, it 772,924
+     stalk: crouched to 41 m; Jo 795,971 z 21.8, it 773,937
+     shot: it:limb (spread ×1.00 at the shot, its line 0.02 m off the heart's centre at 40 m); waited 0.9 s for its heart under the reticle (steps held: off 23, edge 1); weapon condition 0.99
+   hunt try 2: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 58 m idle; retries 0; wolves 0
+     stalk: start 53 m, after the ride 53 m flee, riding false
+     stalk: upright to 224 m flee, riding false; Jo 795,971, it 619,833
+     stalk: crouched to 442 m (held); Jo 782,961 z 15.7, it 427,698
+     shot: ; waited 0.0 s for its heart under the reticle (steps held: none); weapon condition 0.99
+   hunt try 3: pronghorn alive flee at 446 m; Jo hp 100 alive true; horse 73 m idle; retries 0; wolves 0
+   rode to 791,1349 in 278 s
+     stalk: start 379 m, after the ride 78 m graze, riding true
+     stalk: upright to 78 m graze, riding false; Jo 810,1255, it 760,1315
+     stalk: crouched to 41 m; Jo 787,1284 z 11.7, it 769,1321
+     shot: it:chest (spread ×1.00 at the shot, its line 0.20 m off the heart's centre at 41 m); waited 0.5 s for its heart under the reticle (steps held: off 1); weapon condition 0.99
+   hunt try 4: pronghorn down chest at 41 m; Jo hp 100 alive true; horse 37 m idle; retries 0; wolves 0
+   kill: m3.kill → m3.skin (1040 s, day 2 10:34)
+   skin: m3.skin → m3.bring (9 s, day 2 10:45)
+     at Sid: Give Sid the meat
+   bring: m3.bring → m4.sentinel (86 s, day 2 12:28)
+   no sleep: day 2 12:28, the day still young
+== m4
+   rode to 766,560 in 118 s SHORT at 781,579 riding true (horse speed 76, fright 0.0; nudges 13; waypoint 1600,470; Jo hp 100)
+   sentinel: m4.sentinel → m4.take (153 s, day 2 15:32)
+   rode to 1572,494 in 125 s
+     take, attempt 0: taken true, defenders able 0, Jo hp 100, retries 0
+   take: m4.take → m4.gate (182 s, day 2 19:02)
+     at the gate: Open the corral gate
+   gate: m4.gate → m4.tom (44 s, day 2 19:55)
+     at Tom: Tie up -> tied true
+   tom: m4.tom → m4.load (19 s, day 2 20:18)
+     Tom: Pick up then Put on Juniper -> carried false, on Juniper true
+   load: m4.load → m5.drive (47 s, day 2 21:14)
+== m5
+       wolves on her: 28 shots; 3 still hunting; Jo hp 1, riding false
+   rode to 936,832 in 149 s
+   drive: m5.drive → m5.ford (168 s, day 2 23:26)
+   rode to 680,1266 in 233 s
+   ford: m5.ford → m5.choose (399 s, day 3 07:25)
+   home: not the objective now (m5.choose)
+     drive, attempt 0: horses home 0, ford held false, retries 1, Tom on Juniper true
+   drive: not the objective now (m5.choose)
+   ford: not the objective now (m5.choose)
+   home: not the objective now (m5.choose)
+     drive, attempt 1: horses home 0, ford held false, retries 1, Tom on Juniper true
+   drive: not the objective now (m5.choose)
+   ford: not the objective now (m5.choose)
+   home: not the objective now (m5.choose)
+     drive, attempt 2: horses home 0, ford held false, retries 1, Tom on Juniper true
+   drive: not the objective now (m5.choose)
+   ford: not the objective now (m5.choose)
+   home: not the objective now (m5.choose)
+     drive, attempt 3: horses home 0, ford held false, retries 1, Tom on Juniper true
+
+run 2 log:
+== m1
+   wake: m1.wake → m1.greet (1 s, day 1 06:11)
+   greet: m1.greet → m1.tend (14 s, day 1 06:28)
+   tend: m1.tend → m1.ledger (7 s, day 1 06:37)
+   ledger: m1.ledger → m1.corral (10 s, day 1 06:50)
+   corral: m1.corral → m1.track (7 s, day 1 06:58)
+   track: m1.track → m1.calder (13 s, day 1 07:14)
+   calder: m1.calder → m2.ride (18 s, day 1 07:35)
+== m2
+   ride: m2.ride → m2.stranger (46 s, day 1 08:30)
+   stranger: m2.stranger → m2.draw (18 s, day 1 08:51)
+   draw: m2.draw → m2.town (19 s, day 1 09:14)
+   rode to 1205,1046 in 53 s
+   town: m2.town → m2.marshal (76 s, day 1 10:45)
+   marshal: m2.marshal → m3.sid (28 s, day 1 11:19)
+== m3
+   rode to 687,1249 in 86 s
+     at Sid: focus Sid; Jo 684,1247, Sid 686,1248, Juniper 694,1251; prompts Greet Sid Vargas/Antagonize; asked true
+   sid: m3.sid → m3.kill (123 s, day 1 13:47)
+   rode to 930,1259 in 134 s
+     stalk: start 244 m, after the ride 171 m graze, riding true
+     stalk: upright to 172 m graze, riding false; Jo 801,1277, it 972,1251
+     stalk: crouched to 41 m; Jo 967,1255 z 12.1, it 1007,1250
+     shot: it:limb (spread ×1.00 at the shot, its line 0.02 m off the heart's centre at 40 m); waited 0.5 s for its heart under the reticle (steps held: moving 1); weapon condition 1.00
+   hunt try 0: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 166 m idle; retries 0; wolves 0
+     stalk: start 53 m, after the ride 53 m flee, riding false
+     stalk: upright to 222 m flee, riding false; Jo 967,1255, it 1153,1133
+     stalk: crouched to 276 m; Jo 1189,1092 z 12.3, it 1411,929
+     shot: ; waited 0.0 s for its heart under the reticle (steps held: none); weapon condition 1.00
+   hunt try 1: pronghorn alive flee at 276 m; Jo hp 100 alive true; horse 428 m idle; retries 0; wolves 0
+   rode to 789,900 in 76 s
+     stalk: start 400 m, after the ride 113 m graze, riding true
+     stalk: upright to 110 m graze, riding false; Jo 821,1023, it 772,924
+     stalk: crouched to 41 m; Jo 795,971 z 21.8, it 773,937
+     shot: it:limb (spread ×1.00 at the shot, its line 0.02 m off the heart's centre at 40 m); waited 0.9 s for its heart under the reticle (steps held: off 23, edge 1); weapon condition 0.99
+   hunt try 2: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 58 m idle; retries 0; wolves 0
+     stalk: start 53 m, after the ride 53 m flee, riding false
+     stalk: upright to 224 m flee, riding false; Jo 795,971, it 619,833
+     stalk: crouched to 442 m (held); Jo 782,961 z 15.7, it 427,698
+     shot: ; waited 0.0 s for its heart under the reticle (steps held: none); weapon condition 0.99
+   hunt try 3: pronghorn alive flee at 446 m; Jo hp 100 alive true; horse 73 m idle; retries 0; wolves 0
+   rode to 791,1349 in 278 s
+     stalk: start 379 m, after the ride 78 m graze, riding true
+     stalk: upright to 78 m graze, riding false; Jo 810,1255, it 760,1315
+     stalk: crouched to 41 m; Jo 787,1284 z 11.7, it 769,1321
+     shot: it:chest (spread ×1.00 at the shot, its line 0.20 m off the heart's centre at 41 m); waited 0.5 s for its heart under the reticle (steps held: off 1); weapon condition 0.99
+   hunt try 4: pronghorn down chest at 41 m; Jo hp 100 alive true; horse 37 m idle; retries 0; wolves 0
+   kill: m3.kill → m3.skin (1040 s, day 2 10:34)
+   skin: m3.skin → m3.bring (9 s, day 2 10:45)
+     at Sid: Give Sid the meat
+   bring: m3.bring → m4.sentinel (86 s, day 2 12:28)
+   no sleep: day 2 12:28, the day still young
+== m4
+   rode to 766,560 in 118 s SHORT at 781,579 riding true (horse speed 76, fright 0.0; nudges 13; waypoint 1600,470; Jo hp 100)
+   sentinel: m4.sentinel → m4.take (153 s, day 2 15:32)
+   rode to 1572,494 in 125 s
+     take, attempt 0: taken true, defenders able 0, Jo hp 100, retries 0
+   take: m4.take → m4.gate (182 s, day 2 19:02)
+     at the gate: Open the corral gate
+   gate: m4.gate → m4.tom (44 s, day 2 19:55)
+     at Tom: Tie up -> tied true
+   tom: m4.tom → m4.load (19 s, day 2 20:18)
+     Tom: Pick up then Put on Juniper -> carried false, on Juniper true
+   load: m4.load → m5.drive (47 s, day 2 21:14)
+== m5
+       wolves on her: 28 shots; 3 still hunting; Jo hp 1, riding false
+   rode to 936,832 in 149 s
+   drive: m5.drive → m5.ford (168 s, day 2 23:26)
+   rode to 680,1266 in 233 s
+   ford: m5.ford → m5.choose (399 s, day 3 07:25)
+   home: not the objective now (m5.choose)
+     drive, attempt 0: horses home 0, ford held false, retries 1, Tom on Juniper true
+   drive: not the objective now (m5.choose)
+   ford: not the objective now (m5.choose)
+   home: not the objective now (m5.choose)
+     drive, attempt 1: horses home 0, ford held false, retries 1, Tom on Juniper true
+   drive: not the objective now (m5.choose)
+   ford: not the objective now (m5.choose)
+   home: not the objective now (m5.choose)
+     drive, attempt 2: horses home 0, ford held false, retries 1, Tom on Juniper true
+   drive: not the objective now (m5.choose)
+   ford: not the objective now (m5.choose)
+   home: not the objective now (m5.choose)
+     drive, attempt 3: horses home 0, ford held false, retries 1, Tom on Juniper true

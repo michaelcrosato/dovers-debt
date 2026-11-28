@@ -1,0 +1,18 @@
+MET  town interiors or counters (Tallow Springs): 19 (floor 6) — world/town.js BUILDINGS: store, gunsmith, saloon, barber, marshal, butcher, doc, livery, laundry, school, depot, home1, home2, home3, home4, home5, home6, home7, home8
+MET  camp (Three Cottonwoods): 1 (floor 1) — world/basin.js PLACES.camp
+MET  hideout (Gallows Notch): 1 (floor 1) — world/basin.js PLACES.notch
+MET  outpost (the line camp): 1 (floor 1) — world/basin.js PLACES.linecamp
+MET  landmarks: 7 (floor 6) — world/basin.js PLACES: sentinel, anvil, draw, bones, cairn, windmill, ford
+MET  townsfolk: 17 (floor 16) — play/people.js FOLK
+MET  camp members (the outfit): 7 (floor 6) — story/camp.js: 6 at the camp and Jo
+MET  species: 5 (floor 5) — sim/fauna.js FAUNA: pronghorn, rabbit, coyote, wolf; carrion birds (3 drawn over a carcass: play/wildlife.js)
+MET  weapons: 5 (floor 5) — play/combat.js WEAPONS: revolver, repeater, shotgun, bow, knife
+MET  missions: 5 (floor 5) — sim/missions.js MISSIONS: m1, m2, m3, m4, m5
+MET  encounters: 6 (floor 6) — sim/encounters.js KINDS: stranded, ambush, snakebite, prisoner, dog, hunter
+MET  bounty job: 1 (floor 1) — story/jobs.js: the post office's wanted man (takeBounty, deliverAlive, deliverDead)
+MET  robbery (the line camp strongbox): 1 (floor 1) — story/jobs.js BOX at LINE: [1180,1613.4]
+MET  endings: 2 (floor 2) — sim/missions.js ending(): A, B
+MET  music cues: 6 (floor 6) — audio/score.js SONGS: title, ride, night, tension, combat, camp (and the stings endA, endB)
+MET  ambience beds (and rain): 5 (floor 5) — audio/beds.js levels set this frame: wind, insects, creek, town, fire
+page errors: 0
+FLOORS: ALL MET (16/16)
