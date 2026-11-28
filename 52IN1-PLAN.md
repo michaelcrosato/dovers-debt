@@ -83,7 +83,8 @@ commit, the sparse set and why each part is in it. The pinned copies beside it (
 same 1.4.0 today, so `build/page.mjs`'s `SESSION_SHA` stands (were it newer, paste it unmodified and update the pin).
 
 **2. The head (G1 to G4).** The values in section 2, in `build/editions.mjs` and `build/page.mjs`. Then
-`node build/package.mjs --stamp $(cat build/stamp.txt)` and `node hubkit/ai-hub/lib/hub/catalogue-check.mjs package`:
+`node build/package.mjs --keep-covers --stamp $(cat build/stamp.txt)` (without `--keep-covers` the screenshots go,
+and the checker says so) and `node hubkit/ai-hub/lib/hub/catalogue-check.mjs package`:
 all four pass, no `✗` and no `!`.
 
 **3. Each player's own keys (G5).** In couch co-op every view's prompts and objective come from its own player's input:

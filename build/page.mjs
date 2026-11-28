@@ -51,6 +51,7 @@ export function pageHTML(ed, { prefix = './', main = './drover/main.js', lines =
     meta('hub:catalogue', '1'), meta('hub:type', 'Game'), meta('hub:genre', c.genre), meta('hub:tags', ed.tags.join(', ')),
     meta('hub:controls', c.controls), meta('hub:model', c.model), meta('hub:effort', c.effort), meta('hub:harness', c.harness),
     meta('hub:session', c.session), meta('hub:source', c.source), meta('hub:series', c.series), meta('hub:players', ed.players),
+    meta('hub:multiplayer', ed.multiplayer), meta('hub:dualsense', c.dualsense),
     ...(sep ? [meta('hub:name', ed.name), meta('hub:tagline', ed.tagline)] : []),
     meta('hub:session-players', ed.seats.join('-')), meta('hub:session-mode', ed.mode), meta('hub:session-goal', ed.goal),
     meta('hub:session-howto', ed.howto), meta('hub:session-minutes', String(ed.minutes)),
