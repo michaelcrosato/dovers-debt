@@ -2,7 +2,8 @@
 
 **Status: done** on 2026-11-29 (commits `783cfe2` to `e8cc1eb`): `VERIFY: ALL PASS (11/11)` against 52in1 `68fe5d2`, the
 checker silent. Then section 6's first two decisions were taken, the same day: the four editions are one game with every
-online mode, and it plays moments (`PROGRESS.md`, decisions 116 and 117). Deploying (section 5) is still the owner's.
+online mode, and it plays moments (`PROGRESS.md`, decisions 116 and 117). Deploying (section 5) was done the same day at the owner's word: stamp 20261129-021312, all 11 verify stages passing, went into
+52in1 as its commit 44c5c078 and went live at 04:40 UTC.
 
 *Written 2026-11-28 from a review of github.com/michaelcrosato/52in1 at commit `37e2d82` (2026-11-28 03:19 UTC) and
 measurements of this repo at `a765316` (engine v0.108.11). A plan: nothing in the game has changed yet.*
