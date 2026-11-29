@@ -498,8 +498,8 @@
 <meta name="hub:catalogue" content="1">
 <meta name="hub:type" content="Game">
 <meta name="hub:genre" content="Adventure">
-<meta name="hub:tags" content="open world, third-person, story, gamepad, co-op">
-<meta name="hub:controls" content="WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad to play or join">
+<meta name="hub:tags" content="open world, story, gamepad, touch, co-op">
+<meta name="hub:controls" content="WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad or touch to play">
 <meta name="hub:model" content="Claude Opus 5.5">
 <meta name="hub:effort" content="xhigh">
 <meta name="hub:harness" content="Claude Code">
@@ -1129,9 +1129,20 @@
     "demo.tag": "Demo",
     "demo.press": "Press any key or button to play",
     "menu.demo": "Watch a demo",
-    "title.needs": "Requires a gamepad, or a keyboard and mouse",
-    "title.needs_more": "Connect one, then press any button or key to play. Until then, watch a demo.",
     "demo.tap": "Tap to return to the menu",
+    "action.fire": "Fire",
+    "action.aim": "Aim",
+    "action.jump": "Jump",
+    "action.sprint": "Run",
+    "touch.spur": "Spur",
+    "action.use": "Use",
+    "action.reload": "Reload",
+    "action.melee": "Fight",
+    "action.hush": "Hush",
+    "action.wheel": "Weapon",
+    "action.whistle": "Whistle",
+    "action.sign": "Sign",
+    "action.camera": "Camera",
     "engine.key.space": "Space",
     "engine.key.shift_left": "Shift",
     "engine.key.shift_right": "R Shift",
@@ -1433,13 +1444,37 @@
     "demo.press": "Under the attract mode's demo round: any key, button, click or touch goes back to the title menu.",
     "menu.bounty": "The name of a game mode (hunting outlaws' bounties in town); shown over its demo round.",
     "menu.demo": "A title menu entry: the game plays a round of one of its modes by itself, to watch.",
-    "title.needs": "Shown on the title (small, for everyone; large on a phone or tablet) and over a demo or a round on a device with touch alone: the game has no touch controls.",
-    "title.needs_more": "Under 'Requires a gamepad, or a keyboard and mouse' on a phone or tablet.",
-    "demo.tap": "Under a demo round on a phone or tablet (touch alone): a tap goes back to the title menu."
+    "demo.tap": "Under a demo round on a phone or tablet: a tap goes back to the title menu.",
+    "action.fire": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It fires the weapon in hand.",
+    "action.aim": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. Held, it aims the gun, or focuses on a person or the horse to talk to them.",
+    "action.jump": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It jumps on foot, and jumps the horse in the saddle.",
+    "action.sprint": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. On foot it runs; in the saddle the same button reads 'Spur'.",
+    "touch.spur": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. The run button's word in the saddle: each press spurs the horse faster.",
+    "action.use": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It does what the prompt beside it says: mount, talk, buy, pick up.",
+    "action.reload": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It reloads the gun in hand.",
+    "action.melee": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. With no gun out, it throws a punch or swings the knife.",
+    "action.hush": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. While aiming, Hush slows the world (Jo's own word for a gunfighter's calm).",
+    "action.wheel": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It opens the weapon wheel to choose a gun, the bow or the knife.",
+    "action.whistle": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It whistles for Jo's horse.",
+    "action.sign": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. Held, Sign reads tracks (Jo's own word): the prints brighten and the trail is pointed.",
+    "action.camera": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. In the saddle, it switches to the cinematic camera (and rides on to the waypoint by itself)."
   },
   "max": {
     "mode.bounty.progress": 24,
-    "mode.mail.progress": 24
+    "mode.mail.progress": 24,
+    "action.fire": 8,
+    "action.aim": 8,
+    "action.jump": 8,
+    "action.sprint": 8,
+    "touch.spur": 8,
+    "action.use": 8,
+    "action.reload": 8,
+    "action.melee": 8,
+    "action.hush": 8,
+    "action.wheel": 8,
+    "action.whistle": 8,
+    "action.sign": 8,
+    "action.camera": 8
   },
   "names": ["Drover's Debt","Jo Tallis","Wes Tallis","Coldwater Basin","Juniper","Dun","Ida Beck","Lyle Pruitt","Martha Hollis","Tomas Ruiz","Ade Okafor","Wade Coyle","Nell Sorensen","Doc Hale","Fen Whitlow","Otis Crane","Rosa Delgado","Clara Vance","Cal Fenn","Jesse Ortiz","Old Mick","Danny Hollis","Abel Strand","Sid Vargas","Pete Gale","Mose Amble","Ruth Calder","Amos Calder","Hattie Lund","Three Cottonwoods","Tallow Springs","Bitter Ford","Gallows Notch","Pike's Windmill","The Sentinel","Anvil Butte","Painted Draw","Bone Flats","Cairn Hill","Cyrus Pell","Tom Ferris","Silas Rook","Notch boys"],
   "brief": "Drover's Debt is an original western set in the autumn of 1886, the last season of the open range, in an invented valley called the Coldwater Basin. The player is Jo Tallis, a woman in her late twenties, the wrangler of a small cattle outfit: she looks after its saddle horses. Rustlers have stolen the horses, and the outfit owes a land company $200 by the third sundown. The tone is dry, humane and unhurried; people speak plainly and briefly, never in a cartoon accent. Hush is Jo's own word for the moment she slows the world to aim (a gunfighter's calm); Sign is her word for reading tracks. Mail Run, Posse and Showdown are the names of three ways to play with friends.\n\nLines with ids starting engine. are the engine's own words (its pause menu, settings, controls screen, save slots, notices, key names); keep them short."
@@ -1540,7 +1575,7 @@
 .dd-panel-row span { min-width: 0; overflow-wrap: anywhere } .dd-panel-row b { font-weight: 600; color: #fff1d0; text-align: end; max-width: 55%; overflow-wrap: anywhere }   /* (a long note wraps inside the row: a translation runs longer) */ .dd-panel-row.off { opacity: .45 }
 .dd-panel-row.on { background: rgba(232,180,106,.28); outline: 1px solid rgba(255,217,138,.6) }
 .dd-panel-empty { opacity: .6; padding: 4px 8px; font-style: italic }
-.dd-panel-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: calc(13px * var(--ts)); opacity: .9 }
+.dd-panel-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: calc(13px * var(--ts)); opacity: .9; position: sticky; bottom: -12px; padding: 6px 0 12px; margin-bottom: -12px; background: rgba(24,17,11,.97) }   /* (always in view: on a short screen the panel scrolls under it, and a tap on Close is never out of reach) */
 .dd-panel-foot kbd { font: 600 .92em sans-serif; padding: 1px 6px; margin-inline-end: 5px; border-radius: 4px; background: #e8dcc4; color: #1b120b }
 .dd-panel-msg { min-height: 1.2em; margin-top: 6px; color: #ffb09a }
 @media (max-width: 700px), (max-height: 420px) {
@@ -1569,16 +1604,7 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
 @keyframes dd-pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .dd-demo .p { animation: none } }
 /* a device with touch alone: the notice under the name, the entries that play shown but off; the requirement, small, for everyone */
-.dd-needs { max-width: min(420px, 86vw); margin: -8px 0 18px; padding: 10px 14px; border: 1px solid rgba(255,217,138,.55); border-radius: 6px; background: rgba(22,15,10,.72) }
-.dd-needs .h { font: 700 calc(17px * var(--ts)) Georgia, "Times New Roman", serif; color: #ffd98a }
-.dd-needs .p { font: calc(14px * var(--ts)) system-ui, sans-serif; color: #f1e6cf; opacity: .85; margin-top: 4px }
-.dd-needs.flash { animation: dd-flash .9s ease-out }
 @keyframes dd-flash { 0%, 40% { border-color: #ffd98a; box-shadow: 0 0 0 3px rgba(255,217,138,.55) } }
-.dd-menu button.off { opacity: .42; cursor: not-allowed }
-.dd-req { margin-top: 14px; font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #e8c48a; opacity: .85 }
-.dd-req + .dd-foot { margin-top: 4px }
-.dd-demo .needs { font: 600 calc(15px * var(--ts)) system-ui, sans-serif; color: #e8c48a; margin-bottom: 4px }
-.dd-hud .dd-needbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(22,15,10,.82); border: 1px solid rgba(255,217,138,.55); font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #ffd98a; text-align: center; max-width: min(86%, 460px); pointer-events: none }   /* (low and small: the round stays in view) */
 /* the title on a short screen (a phone on its side): it scrolls if it must, the name smaller, the notice tighter and the
    menu in two columns, every entry still a thumb's height */
 .dd-screen { overflow-y: auto; align-items: safe center; overscroll-behavior: contain }
@@ -1587,12 +1613,10 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-screen .col { max-width: min(660px, 88vw) }
   .dd-title { font-size: clamp(28px, 10vh, 60px) }
   .dd-tag { font-size: 15px; margin: 4px 0 10px }
-  .dd-needs { margin: 0 0 10px; padding: 6px 10px } .dd-needs .h { font-size: calc(15px * var(--ts)) } .dd-needs .p { font-size: calc(12px * var(--ts)); margin-top: 2px }
   .dd-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
   .dd-menu button { padding: 8px 12px; min-height: 40px }
-  .dd-req { margin-top: 8px } .dd-foot { margin-top: 6px }
+  .dd-foot { margin-top: 8px }
 }
-.dd-menu.viewonly button:not(.off) { order: -1 }   /* (touch alone: what a tap can open first, the entries that play after it, dimmed) */
 .dd-panel-foot .act, .dd-results .act { cursor: pointer; pointer-events: auto } .dd-panel-foot .act:hover span, .dd-results .act:hover { text-decoration: underline }
 /* the title on a laptop's screen (under 860 px tall): the same column, its spacing drawn in to the height, so a longer
    language's words still end above the bottom edge */
@@ -1601,8 +1625,15 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-tag { margin: 6px 0 14px }
   .dd-menu { gap: 4px }
   .dd-menu button { min-height: 40px; padding: 7px 14px }
-  .dd-req { margin-top: 10px } .dd-foot { margin-top: 4px }
-}</style>
+  .dd-foot { margin-top: 10px }
+}
+/* a touch screen (ui/touch.js, ui/hud.js touchFit): the prompts are buttons a thumb's height, above the touch buttons
+   (on its side) or beside them (upright); a weapon on the wheel is tapped */
+.dd-hud.touch .dd-prompt { pointer-events: auto; min-height: 44px; display: flex; align-items: center; white-space: normal; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-color: rgba(255,217,138,.55) }
+.dd-hud.touch .dd-prompt.on { background: rgba(255,255,255,.28) }
+.dd-hud.touch.tall .dd-prompts { left: auto; transform: none; flex-direction: column; align-items: flex-end }
+.dd-wedge { pointer-events: auto; min-height: 44px; cursor: pointer }
+@media (pointer: coarse) { .dd-menu button { min-height: 44px } }   /* (the title's entries a thumb's height on a phone, held either way) */</style>
 </head>
 <body>
 <div id="e3-boot" role="status" style="position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px;background:#160f0a"><span style="display:block;height:4px;max-width:440px;overflow:hidden;background:#ffffff14"><span style="display:block;width:30%;height:100%;background:#b5762a"></span></span></div>
@@ -55064,8 +55095,8 @@ var World3D = class {
     this.scene.add(p4.mesh);
     return p4;
   }
-  _prop(kind, x4, y4, z4, yaw, shape2, upright = false, fixed = false, mass = 0.5) {
-    const half = yaw / 2, rot = upright ? Z_UP : { x: 0, y: 0, z: Math.sin(half), w: Math.cos(half) };
+  _prop(kind, x4, y4, z4, yaw, shape2, upright2 = false, fixed = false, mass = 0.5) {
+    const half = yaw / 2, rot = upright2 ? Z_UP : { x: 0, y: 0, z: Math.sin(half), w: Math.cos(half) };
     const body2 = this.pw.createRigidBody((fixed ? bg2.RigidBodyDesc.fixed() : bg2.RigidBodyDesc.dynamic()).setTranslation(x4, y4, z4).setRotation(rot).setLinearDamping(0.3).setAngularDamping(0.8));
     const col = this.pw.createCollider(shape2.setDensity(mass).setFriction(0.7).setRestitution(0.05).setCollisionGroups(fixed ? GROUPS.level : GROUPS.prop), body2);
     const p4 = { kind, x: x4, y: y4, z: z4, q: [rot.x, rot.y, rot.z, rot.w], body: body2, col, hit: 0, mesh: null, data: {} };
@@ -56492,7 +56523,7 @@ var TAU2 = Math.PI * 2;
 var PI2 = Math.PI;
 var M4 = 16;
 var T5 = (id3, v4) => E5.t(id3, v4);
-var VERSION = "0.94.0";
+var VERSION = "0.95.0";
 var MOVES = /* @__PURE__ */ new Set(["mvUp", "mvDown", "mvLeft", "mvRight"]);
 var engineControl = E5.lang.control.bind(E5.lang);
 var keysOf = null;
@@ -61025,6 +61056,116 @@ function muzzleOf(p4) {
   return [G4.o[0] + G4.f[0] * len2 * b4.k, G4.o[1] + G4.f[1] * len2 * b4.k, G4.o[2] + G4.f[2] * len2 * b4.k];
 }
 
+// drover/ui/touch.js
+var TOUCH = {
+  story: ["sign", "hush", "whistle", "camera", "reload", "melee", "use", "wheel", "sprint", "aim", "jump", "fire"],
+  stage: ["use", "sprint", "jump", "fire"]
+};
+var upright = (game2) => game2.H > game2.W;
+var caps = (id3) => E5.lang.upper(T5(id3));
+function touchLayout(game2, buttons) {
+  return { buttons, layout: upright(game2) ? "grid" : "row" };
+}
+var TouchPad = class {
+  constructor(game2, buttons) {
+    this.game = game2;
+    this.buttons = buttons;
+    this.up = null;
+  }
+  /** a scene begins: its buttons were laid out by the engine just now */
+  reset() {
+    this.up = upright(this.game);
+  }
+  /** show: { action: true while it does something }; labels: { action: its word now (null: its own); an action with
+   *  no button too, for the lines that name its key ({key:mvUp}: STICK) }; lit: { action: true while it stays on (AIM,
+   *  toggled by a tap) } */
+  step(show, labels = {}, lit = {}) {
+    const g4 = this.game, I4 = g4.input, up2 = upright(g4);
+    if (this.up === null) this.up = up2;
+    else if (up2 !== this.up) {
+      this.up = up2;
+      this.packed = null;
+      I4.touchButtons(this.buttons, { layout: up2 ? "grid" : "row" });
+    }
+    for (const a4 of this.buttons) I4.touchSet(a4, labels[a4] || null, !!show[a4]);
+    for (const a4 in labels) if (!this.buttons.includes(a4)) I4.touchSet(a4, labels[a4], false);
+    for (const a4 in lit) {
+      const b4 = this.el(a4);
+      if (b4 && (lit[a4] || !(b4._inputPointers && b4._inputPointers.size))) b4.classList.toggle("on", !!lit[a4]);
+    }
+    if (up2) this.pack(show);
+  }
+  el(a4) {
+    return document.querySelector("[data-sys=touch] button[data-act=" + a4 + "]");
+  }
+  // upright the engine's two columns keep a place for each button, shown or not, so the ones that come and go left
+  // holes; here the ones showing stand together from the corner up, two to a row (the ones always there first, at the
+  // bottom, where they never move)
+  pack(show) {
+    const box = document.querySelector("[data-sys=touch]"), bs3 = box ? [...box.querySelectorAll("button[data-act]")] : [], vis = this.buttons.filter((a4) => show[a4]), key = vis.join();
+    if (!bs3.length || key === this.packed && box === this.packedBox) return;
+    const by2 = Object.fromEntries(bs3.map((b4) => [b4.dataset.act, b4])), z4 = Math.max(...bs3.map((b4) => b4.offsetWidth)), gap = 8, rows = Math.ceil(this.buttons.length / 2), left = box.style.left !== "" && box.style.right === "";
+    if (!z4) return;
+    this.packed = key;
+    this.packedBox = box;
+    vis.slice().reverse().forEach((a4, k4) => {
+      const b4 = by2[a4];
+      if (!b4) return;
+      const col = k4 % 2 === 0 !== left ? 1 : 0;
+      b4.style.left = col * (z4 + gap) + "px";
+      b4.style.top = (rows - 1 - Math.floor(k4 / 2)) * (z4 + gap) + "px";
+    });
+  }
+};
+function storyTouch(pad2, p4, S4, ui4) {
+  const r4 = p4.rider, A4 = p4.arms, W4 = WEAPONS[A4.cur] || {}, wheel = p4.wheel.isOpen, play = !ui4 && r4.alive && !wheel;
+  const P8 = p4.ctl.prompts || [], has = (a4) => P8.some((q4) => q4.act === a4), riding = r4.riding, gun = !W4.melee;
+  const short = gun && (A4.mag[A4.cur] ?? 0) < (W4.mag || 0) && (A4.ammo[W4.ammo] || 0) > 0;
+  const sign = play && !riding && !r4.ads && !!(S4.chapter && S4.chapter.trailHere && S4.chapter.trailHere(r4) || S4.wild.nearest(r4.x, r4.y, 120 * M4));
+  const stick = caps("engine.touch.stick"), f4 = p4.ctl.focus || p4.ctl.focusP;
+  pad2.step(
+    {
+      fire: play,
+      aim: play,
+      jump: play,
+      sprint: play,
+      use: play && has("use"),
+      wheel: !ui4 && r4.alive && A4.carried().length > 1,
+      // (shown while the wheel is open too: a second tap closes it)
+      reload: play && (has("reload") || short),
+      melee: play && !riding && !r4.drawn && gun && !has("reload"),
+      hush: play && r4.ads && r4.drawn,
+      whistle: play && !riding && !!r4.horse,
+      camera: play && riding,
+      sign
+    },
+    {
+      sprint: riding ? caps("touch.spur") : null,
+      mvUp: stick,
+      mvDown: stick,
+      mvLeft: stick,
+      mvRight: stick,
+      verb: caps(f4 && f4 === r4.horse ? "prompt.brush" : "prompt.antagonize")
+    },
+    // (a line's {key:verb}: by touch it is a tap on that prompt)
+    { aim: play && !!p4.ctl.aimOn }
+  );
+}
+function stageTouch(pad2, st3) {
+  const me3 = st3.me, play = !!me3 && !st3.demo && st3.phase !== "results" && st3.phase !== "reported" && !st3.ended && me3.alive !== false;
+  pad2.step({ sprint: play, jump: play, fire: play && !!st3.mode.fire, use: play && !!st3.mode.use }, { sprint: me3 && me3.riding === false ? null : caps("touch.spur") });
+}
+var TOUCH_LOOK = 5;
+function touchLook(I4, out) {
+  if (I4.lastDevice !== "touch" || !I4.look) return out;
+  const f4 = I4.look();
+  if (f4) {
+    out[0] += f4[0] * TOUCH_LOOK;
+    out[1] += f4[1] * TOUCH_LOOK;
+  }
+  return out;
+}
+
 // drover/sim/codec.js
 var Q4 = 4;
 var KIND = { raider: 1, horse: 2, post: 3, bounty: 4, crate: 5, animal: 6 };
@@ -61144,11 +61285,8 @@ var Hud = class {
     this.demo = el4("div", "dd-demo", r4);
     this.demoName = el4("div", "h", this.demo);
     this.demoTag = el4("div", "tag", this.demo);
-    this.demoNeeds = el4("div", "needs", this.demo);
     this.demoPress = el4("div", "p", this.demo);
     this.demo.hidden = true;
-    this.needBar = el4("div", "dd-needbar", r4);
-    this.needBar.hidden = true;
     this.card = null;
     this.dots = [];
     this.view = null;
@@ -61157,21 +61295,77 @@ var Hud = class {
   text(e3, s4) {
     setText(e3, s4);
   }
-  /** the prompts: [{ key, text }] (the player's own key or button, then the verb) */
+  /** the prompts: [{ key, text, act }] (the player's own key or button, then the verb; by touch the prompt is a button
+   *  for its action, and its key shows only where the action has a touch button of its own) */
   setPrompts(list = []) {
-    const key = list.map((p4) => p4.key + "|" + p4.text + "|" + (p4.hold === void 0 ? "" : Math.round(p4.hold * 20))).join(";");
+    const I4 = this.tapIn, touch = !!I4 && this.el.classList.contains("touch");
+    const key = touch + ";" + list.map((p4) => p4.key + "|" + p4.text + "|" + p4.act + "|" + (p4.hold === void 0 ? "" : Math.round(p4.hold * 20))).join(";");
     if (key === this._pk) return;
     this._pk = key;
     this.prompts.replaceChildren(...list.map((p4) => {
       const d4 = el4("div", "dd-prompt");
-      setText(el4("kbd", "", d4), p4.key);
+      if (p4.act) d4.dataset.act = p4.act;
+      if (!touch || !p4.act || I4.bound(p4.act, "touch")) setText(el4("kbd", "", d4), p4.key);
       setText(el4("span", "", d4), p4.text);
       if (p4.hold !== void 0) {
         const bar = el4("i", "hold", d4);
         bar.style.width = Math.round(p4.hold * 100) + "%";
       }
+      if (this._taps && [...this._taps.values()].includes(p4.act)) d4.classList.add("on");
       return d4;
     }));
+  }
+  /** a touch screen (input: the player whose screen it is, or null in a split screen): the prompts become buttons (a
+   *  finger on one holds its action down until it lifts: a tap, or a hold for what fills a bar), and the pieces at the
+   *  bottom stand clear of the touch buttons: above them on a screen held on its side, beside them upright (where the
+   *  buttons stand in two tall columns), the words someone says above the prompts. Reads input.touchArea() */
+  touchFit(input) {
+    const on4 = !!input && input.lastDevice === "touch";
+    if (!on4 && !this._fitted) return;
+    this._fitted = on4;
+    this.el.classList.toggle("touch", on4);
+    if (on4 && !this._taps) this.tapsFor(input);
+    const g4 = this.game, W4 = this.el.clientWidth, H6 = this.el.clientHeight, k4 = W4 / (g4.W || 1), ta4 = on4 && W4 ? input.touchArea() : null;
+    const tall = !!ta4 && H6 > W4, P8 = this.prompts.style, top = ta4 ? Math.round(H6 - ta4.y0 * k4) : 0;
+    this.el.classList.toggle("tall", tall);
+    const pb2 = !ta4 ? "" : tall ? Math.round(14 + (this.bl.hidden ? 0 : this.bl.offsetHeight) + 10) + "px" : top + 10 + "px";
+    const fit = (st3, k22, v4) => {
+      if (st3[k22] !== v4) st3[k22] = v4;
+    };
+    fit(P8, "bottom", pb2);
+    fit(P8, "right", tall ? Math.round(W4 - ta4.x0 * k4 + 10) + "px" : "");
+    fit(P8, "maxWidth", tall ? Math.max(120, Math.round(ta4.x0 * k4 - 24)) + "px" : "");
+    const ph3 = this.prompts.childElementCount ? this.prompts.offsetHeight + 8 : 0;
+    if (this.sub2) fit(this.sub2.style, "bottom", !ta4 ? "" : Math.round(Math.max(parseInt(pb2) + ph3, tall ? top + 10 : 0)) + "px");
+    if (this.sv) fit(this.sv.style, "bottom", ta4 ? top + 8 + "px" : "");
+  }
+  // the prompts' taps (touchFit): each finger's press is its prompt's action, let go as it lifts (or is cancelled),
+  // whatever the prompts became meanwhile (a hold's bar redraws them)
+  tapsFor(input) {
+    const taps = this._taps = /* @__PURE__ */ new Map(), P8 = this.prompts;
+    this.tapIn = input;
+    const mark = () => {
+      for (const d4 of P8.children) d4.classList.toggle("on", [...taps.values()].includes(d4.dataset.act));
+    };
+    P8.addEventListener("pointerdown", (e3) => {
+      if (!this.el.classList.contains("touch")) return;
+      const d4 = e3.target.closest && e3.target.closest(".dd-prompt"), a4 = d4 && d4.dataset.act;
+      if (!a4) return;
+      e3.preventDefault();
+      e3.stopPropagation();
+      taps.set(e3.pointerId, a4);
+      input.press("Act:" + a4);
+      mark();
+    });
+    const up2 = (e3) => {
+      const a4 = taps.get(e3.pointerId);
+      if (a4 === void 0) return;
+      taps.delete(e3.pointerId);
+      if (![...taps.values()].includes(a4)) input.release("Act:" + a4);
+      mark();
+    };
+    addEventListener("pointerup", up2, true);
+    addEventListener("pointercancel", up2, true);
   }
   /** the horse's own rings beside the rider's (health and wind) and its bond level, or none */
   horse(h4) {
@@ -61375,12 +61569,9 @@ var Hud = class {
     if (demo) {
       setText(this.demoName, T5(MODE_NAME[st3.modeId] || "menu.mail"));
       setText(this.demoTag, T5("demo.tag"));
-      this.demoNeeds.hidden = !st3.viewOnly;
-      if (st3.viewOnly) setText(this.demoNeeds, T5("title.needs"));
-      setText(this.demoPress, T5(st3.viewOnly ? "demo.tap" : "demo.press"));
+      setText(this.demoPress, T5(this.game.input.lastDevice === "touch" ? "demo.tap" : "demo.press"));
     }
-    this.needBar.hidden = !(st3.viewOnly && st3.me);
-    if (st3.viewOnly && st3.me) setText(this.needBar, T5("title.needs"));
+    this.touchFit(this.game.input);
     setText(this.obj, st3.mode.objective(st3));
     const scores = st3.host ? st3.mode.scores(st3) : st3.netScores || st3.mode.scores(st3);
     const mine = me3 ? scores[me3.id] || 0 : 0;
@@ -61770,6 +61961,7 @@ function makeStage(game2, ctx2) {
   st3.clock = () => st3.session ? hub.time() : st3.gameMs;
   st3.local = () => st3.riders.filter((r4) => r4.kind === "local");
   st3.byId = (id3) => st3.riders.find((r4) => r4.id === id3);
+  const pad2 = new TouchPad(game2, TOUCH.stage);
   function enter(data) {
     st3.foley = st3.foley || new Foley(game2);
     st3.sfx = (name, at7) => st3.foley.play(name, at7 && at7.x, at7 && at7.y, name.startsWith("gun") ? 320 : 60);
@@ -61840,6 +62032,8 @@ function makeStage(game2, ctx2) {
     st3.hud.place(null);
     st3.hud.show(true);
     st3.gameMs = st3.demo ? 0 : -3e3;
+    pad2.reset();
+    stageTouch(pad2, st3);
     if (st3.session) wireSession();
   }
   function wireSession() {
@@ -61939,6 +62133,7 @@ function makeStage(game2, ctx2) {
   function update(dt3) {
     const world = st3.world;
     if (!world) return;
+    stageTouch(pad2, st3);
     if (!st3.session && st3.phase !== "results") st3.gameMs += dt3 * 1e3;
     const ms3 = st3.clock();
     if (st3.phase === "countdown" && ms3 >= 0) st3.phase = "play";
@@ -61947,9 +62142,10 @@ function makeStage(game2, ctx2) {
       if (r4.kind === "local") {
         const cam = st3.cams[0], I4 = game2.input, mouse = [0, 0];
         world.camera.takeMouse(mouse);
+        touchLook(I4, mouse);
         cam.look(mouse, I4.padAim, dt3);
         const mv2 = live ? cam.ground(moveOf(I4)) : [0, 0];
-        r4.step(dt3, { move: mv2, sprint: live && I4.down("sprint"), spur: live && I4.pressed("sprint") }, st3.bounds);
+        r4.step(dt3, { move: mv2, sprint: live && I4.down("sprint"), spur: live && I4.pressed("sprint"), jump: live && I4.pressed("jump") }, st3.bounds);
         if (live && I4.pressed("fire")) st3.mode.fire && st3.mode.fire(st3, r4);
         if (live && I4.pressed("use")) st3.mode.use && st3.mode.use(st3, r4);
       } else if (r4.kind === "bot") r4.step(dt3, live ? st3.mode.bot(st3, r4, dt3) : { move: [0, 0] }, st3.bounds);
@@ -62176,7 +62372,7 @@ function act(r4, it3, ctx2) {
 }
 
 // drover/play/control.js
-var prompt = (I4, action, line, vals) => ({ key: I4.label(action), text: T5(line, vals) });
+var prompt = (I4, action, line, vals) => ({ key: I4.label(action), text: T5(line, vals), act: action });
 var Control = class {
   constructor(game2, input, rider, cam) {
     Object.assign(this, { game: game2, input, rider, cam, prompts: [], focus: null, sense: 1 });
@@ -62184,16 +62380,23 @@ var Control = class {
   /** read the input for one step: returns the controls; ctx: { world, live, horses, mp (multiplayer rules), hour } */
   read(dt3, ctx2) {
     const I4 = this.input, r4 = this.rider, w4 = ctx2.world, live = ctx2.live !== false, mouse = [0, 0];
-    if (ctx2.mouse !== false) w4.camera.takeMouse(mouse);
+    if (ctx2.mouse !== false) {
+      w4.camera.takeMouse(mouse);
+      if (I4 === this.game.input) touchLook(I4, mouse);
+    }
     if (ctx2.look !== false) this.cam.look(mouse, I4.padAim, ctx2.realDt ?? dt3, this.sense);
     const mv2 = live ? this.cam.ground(moveOf(I4)) : [0, 0];
-    const aim = live && I4.down("aim");
+    const tapAim = I4 === this.game.input && I4.lastDevice === "touch";
+    if (!tapAim || !live || !r4.alive) this.aimOn = false;
+    else if (I4.pressed("aim")) this.aimOn = !this.aimOn;
+    const aim = live && (tapAim ? !!this.aimOn : I4.down("aim"));
     const st3 = this.game.settings || {}, toggle = st3.sprintMode === "toggle" && !r4.riding;
     if (!toggle || !live || aim || Math.hypot(mv2[0], mv2[1]) < 0.2) this.runOn = false;
     else if (I4.pressed("sprint")) this.runOn = !this.runOn;
+    const rim = I4.assist && !r4.riding && !aim && Math.hypot(mv2[0], mv2[1]) > 0.95;
     const c4 = {
       move: mv2,
-      sprint: live && (toggle ? !!this.runOn : I4.down("sprint")),
+      sprint: live && (rim || (toggle ? !!this.runOn : I4.down("sprint"))),
       spur: live && I4.pressed("sprint"),
       jump: live && I4.pressed("jump"),
       crouch: live && !r4.riding && I4.pressed("crouch"),
@@ -62607,6 +62810,7 @@ var Wheel = class {
     this.el.hidden = false;
     this.entries = entries;
     this.acc = [0, 0];
+    this.tapped = false;
     this.sel = Math.max(0, entries.findIndex((e3) => e3.id === cur));
     this.el.replaceChildren(...entries.map((e3, i4) => {
       const a4 = i4 / entries.length * Math.PI * 2 - Math.PI / 2, d4 = el4("div", "dd-wedge");
@@ -62614,6 +62818,11 @@ var Wheel = class {
       d4.style.top = 50 + Math.sin(a4) * 36 + "%";
       setText(el4("b", "", d4), e3.name);
       setText(el4("small", "", d4), e3.sub || "");
+      d4.addEventListener("click", () => {
+        this.sel = i4;
+        this.mark();
+        this.tapped = true;
+      });
       return d4;
     }));
     this.mark();
@@ -62679,7 +62888,13 @@ var Player = class {
   /** one step: ctx = { world, combat, live, mouse (true: this player owns the mouse), mp, hour } */
   step(dt3, ctx2) {
     const g4 = this.game, r4 = this.rider, I4 = this.input, realDt = dt3 / Math.max(0.05, g4.timeScale || 1), w4 = ctx2.world;
-    const wheelHeld = ctx2.live !== false && r4.alive && I4.down("wheel");
+    const tapWheel = I4 === g4.input && I4.lastDevice === "touch";
+    if (!tapWheel || ctx2.live === false || !r4.alive) this.wheelOn = false;
+    else if (this.wheel.tapped) {
+      this.wheel.tapped = false;
+      this.wheelOn = false;
+    } else if (I4.pressed("wheel")) this.wheelOn = !this.wheel.isOpen;
+    const wheelHeld = ctx2.live !== false && r4.alive && (tapWheel ? !!this.wheelOn : I4.down("wheel"));
     if (wheelHeld && !this.wheel.isOpen) this.wheel.open(this.arms.carried().map((id3) => ({ id: id3, name: T5("weapon." + id3), sub: WEAPONS[id3].ammo ? T5("hud.ammo", { mag: this.arms.mag[id3] ?? 0, more: this.arms.ammo[WEAPONS[id3].ammo] ?? 0 }) : "" })), this.arms.cur);
     if (!wheelHeld && this.wheel.isOpen) {
       const id3 = this.wheel.close();
@@ -62809,10 +63024,14 @@ var Player = class {
     }
     if (kill && !this.mp) g4.freeze(0.06);
   }
-  /** aim assist on a gamepad (the setting): slow over a target; standard nudges toward one within 3° */
+  /** aim assist on a gamepad (the setting): slow over a target; standard nudges toward one within 3°. By touch the
+   *  engine's Touch assists (Settings, Touch) give the standard one */
   assist(dt3, ctx2) {
-    const I4 = this.input, mode = this.game.settings.aimAssist || "standard";
-    if (I4.lastDevice !== "gamepad" || mode === "off" || !this.rider.ads || !ctx2.combat) return;
+    const I4 = this.input, pad2 = I4.lastDevice === "gamepad", mode = pad2 ? this.game.settings.aimAssist || "standard" : I4.assist ? "standard" : "off";
+    if (mode === "off" || !this.rider.ads || !ctx2.combat) {
+      this.ctl.sense = 1;
+      return;
+    }
     const h4 = this.aimHit;
     if (h4 && h4.who && mode === "light") {
       this.ctl.sense = 0.55;
@@ -66740,6 +66959,7 @@ function openJournal(game2, S4, p4, onClose) {
 // drover/story/scene.js
 var ACT_LEN = { use: 0.8, eat: 1.6, pick: 1.2, pat: 1.5, brush: 2.1, feed: 1.9, loot: 1.2, stow: 1.3, greet: 0.9, antagonize: 1, skin: 1.6, chop: 2.4 };
 function makeStory(game2, ctx2) {
+  const pad2 = new TouchPad(game2, TOUCH.story);
   const S4 = { players: [], horses: [], gunmen: [], world: null, couch: false, t: 0, combat: null, rnd: E5.rng(7), ledger: new Ledger(), get purse() {
     return S4.ledger.purse;
   }, get riders() {
@@ -66994,6 +67214,8 @@ function makeStory(game2, ctx2) {
       else if (S4.chapter) S4.chapter.start();
       S4.checkpoint = snapshot(S4);
       game2.saves.canSave = !S4.couch;
+      S4.want = null;
+      pad2.reset();
       if (S4.couch) game2.allowJoin({ max: 2, onJoin: (input) => {
         if (S4.players.length < 2) addPlayer(1, input);
       } });
@@ -67046,11 +67268,13 @@ function makeStory(game2, ctx2) {
         if (c4.interact && ["openGate", "handTom", "freeTom", "giveMeat"].includes(c4.interact.verb) && S4.chapter) S4.chapter.act(p4, c4.interact);
         if (c4.interact && ["payAmbush", "dogReturn", "dogRansom"].includes(c4.interact.verb)) S4.enc.act(p4, c4.interact);
         if (c4.interact && ["takeBounty", "deliverAlive", "deliverDead", "strongbox"].includes(c4.interact.verb)) S4.jobs.act(p4, c4.interact);
-        if (i4 === 0 && !ui4 && p4.input.pressed("satchel") && r4.alive) S4.trade.openSatchel(p4);
-        if (i4 === 0 && !ui4 && p4.input.pressed("map") && r4.alive) S4.mapPanel = openMap(game2, S4, p4, () => {
+        const want = i4 === 0 ? S4.want : null;
+        if (i4 === 0) S4.want = null;
+        if (i4 === 0 && !ui4 && (p4.input.pressed("satchel") || want === "satchel") && r4.alive) S4.trade.openSatchel(p4);
+        if (i4 === 0 && !ui4 && (p4.input.pressed("map") || want === "map") && r4.alive) S4.mapPanel = openMap(game2, S4, p4, () => {
           S4.mapPanel = null;
         });
-        if (i4 === 0 && !ui4 && p4.input.pressed("journal") && r4.alive) S4.journal = openJournal(game2, S4, p4, () => {
+        if (i4 === 0 && !ui4 && (p4.input.pressed("journal") || want === "journal") && r4.alive) S4.journal = openJournal(game2, S4, p4, () => {
           S4.journal = null;
         });
         if (i4 === 0 && (S4.exploreT = (S4.exploreT || 0) - dt3) <= 0) {
@@ -67155,6 +67379,7 @@ function makeStory(game2, ctx2) {
           if (i4 === 0) S4.retry();
           else r4.revive();
         }
+        if (i4 === 0) storyTouch(pad2, p4, S4, ui4 || !!(S4.trade.panel || S4.camp.panel || S4.mapPanel || S4.journal || S4.chapter && S4.chapter.panel));
         if (i4 === 0 && r4.alive) {
           const pl4 = placeOf(r4.x, r4.y);
           if (pl4 !== S4.inPlace) {
@@ -67336,6 +67561,7 @@ function makeStory(game2, ctx2) {
       }).filter(Boolean) : []);
     }
     h4.radarDots(r4, p4.cam.yaw, S4.players.filter((o4) => o4 !== p4).map((o4) => ({ x: o4.rider.x, y: o4.rider.y, kind: "ally" })).concat(r4.horse && !r4.riding ? [{ x: r4.horse.x, y: r4.horse.y, kind: "horse" }] : [], p4.waypoint ? [{ x: p4.waypoint[0], y: p4.waypoint[1], kind: "goal" }] : [], tg2.map((q4) => ({ x: q4.x, y: q4.y, kind: "goal" })), foes));
+    h4.touchFit(S4.players.length === 1 && p4.input === game2.input ? p4.input : null);
     h4.setPrompts(r4.ads && !p4.ctl.focus ? [] : p4.ctl.prompts);
     h4.weapon(T5("weapon." + A4.cur), W4.ammo ? T5("hud.ammo", { mag: A4.mag[A4.cur] ?? 0, more: A4.ammo[W4.ammo] ?? 0 }) : "", r4.drawn || r4.ads);
     h4.aim(r4.ads && r4.alive, !!(p4.aimHit && p4.aimHit.who && p4.aimHit.who.alive !== false && p4.aimHit.who.team !== "player"), A4.spreadK());
@@ -67356,12 +67582,12 @@ function makeStory(game2, ctx2) {
 
 // drover/ui/title.js
 var ENTRIES = [
-  { id: "story", line: "menu.story", play: true },
-  { id: "load", line: "menu.load", play: true },
-  { id: "couch", line: "menu.couch", play: true },
-  { id: "mail", line: "menu.mail", play: true },
-  { id: "posse", line: "menu.posse", play: true },
-  { id: "showdown", line: "menu.showdown", play: true },
+  { id: "story", line: "menu.story" },
+  { id: "load", line: "menu.load" },
+  { id: "couch", line: "menu.couch" },
+  { id: "mail", line: "menu.mail" },
+  { id: "posse", line: "menu.posse" },
+  { id: "showdown", line: "menu.showdown" },
   { id: "demo", line: "menu.demo" },
   { id: "settings", line: "menu.settings" },
   { id: "credits", line: "menu.credits" }
@@ -67376,37 +67602,23 @@ var Title = class {
     const col = el4("div", "col", s4);
     setText(el4("div", "dd-title", col), T5("title.name"));
     setText(el4("div", "dd-tag", col), T5("title.tagline"));
-    this.needs = el4("div", "dd-needs", col);
-    this.needs.setAttribute("role", "status");
-    this.needs.hidden = true;
-    setText(el4("div", "h", this.needs), T5("title.needs"));
-    setText(el4("div", "p", this.needs), T5("title.needs_more"));
     const menu = this.menu = el4("div", "dd-menu", col);
     this.items = ENTRIES.map((e3, i4) => {
       const b4 = el4("button", "", menu);
       b4.type = "button";
       setText(el4("span", "", b4), T5(e3.line));
       b4.addEventListener("click", () => {
-        if (!this.can(i4)) {
-          this.needsFlash();
-          return;
-        }
         this.i = i4;
         this.pick();
       });
       b4.addEventListener("mouseenter", () => {
-        if (this.can(i4)) {
-          this.i = i4;
-          this.mark();
-        }
+        this.i = i4;
+        this.mark();
       });
       return { ...e3, b: b4 };
     });
-    this.req = el4("div", "dd-req", col);
-    setText(this.req, T5("title.needs"));
     this.foot = el4("div", "dd-foot", col);
     this.i = 0;
-    this.viewOnly = false;
   }
   show(on4) {
     this.el.hidden = !on4;
@@ -67418,40 +67630,9 @@ var Title = class {
   mark() {
     this.items.forEach((e3, k4) => e3.b.classList.toggle("on", k4 === this.i));
   }
-  /** a device with touch alone (or no longer): the entries that play shown but off, the notice up, the focus off them */
-  setViewOnly(v4) {
-    if (v4 === this.viewOnly) return;
-    this.viewOnly = v4;
-    this.needs.hidden = !v4;
-    this.req.hidden = v4;
-    this.menu.classList.toggle("viewonly", v4);
-    for (const e3 of this.items) if (e3.play) {
-      e3.b.classList.toggle("off", v4);
-      e3.b.setAttribute("aria-disabled", v4 ? "true" : "false");
-    }
-    if (v4 && this.items[this.i].play) this.i = this.items.findIndex((e3) => e3.id === "demo");
-    this.mark();
-  }
-  /** can entry k be picked here */
-  can(k4) {
-    const e3 = this.items[k4];
-    return !!e3 && !(this.viewOnly && e3.play);
-  }
-  /** the notice, drawn to the eye: a tap on an entry that plays, on a device with touch alone */
-  needsFlash() {
-    const n4 = this.needs;
-    n4.classList.remove("flash");
-    void n4.offsetWidth;
-    n4.classList.add("flash");
-    this.game.audio.sfx("select");
-  }
   pick() {
     const e3 = this.items[this.i];
     if (!e3) return;
-    if (!this.can(this.i)) {
-      this.needsFlash();
-      return;
-    }
     if (e3.id === "credits") this.credits();
     else this.onPick(e3.id);
   }
@@ -67476,11 +67657,7 @@ var Title = class {
     }
     const I4 = this.game.input, n4 = this.items.length;
     const step = (d4) => {
-      let k4 = this.i;
-      do
-        k4 = (k4 + d4 + n4) % n4;
-      while (!this.can(k4) && k4 !== this.i);
-      this.i = k4;
+      this.i = (this.i + d4 + n4) % n4;
       this.mark();
       this.game.audio.sfx("select");
     };
@@ -67558,30 +67735,6 @@ var Attract = class {
   reset() {
     this.idle = 0;
     this.arm();
-  }
-};
-
-// drover/ui/devices.js
-var Devices = class {
-  constructor(game2) {
-    this.game = game2;
-    this.seen = false;
-    const mm3 = (q4) => typeof matchMedia === "function" && matchMedia(q4).matches;
-    this.touchOnly = mm3("(pointer: coarse)") && !mm3("(any-pointer: fine)");
-    if (typeof addEventListener === "function") {
-      const saw = () => {
-        this.seen = true;
-      }, o4 = { capture: true, passive: true };
-      addEventListener("keydown", saw, o4);
-      addEventListener("gamepadconnected", saw, o4);
-      for (const ev2 of ["pointerdown", "pointermove"]) addEventListener(ev2, (e3) => {
-        if (e3.pointerType === "mouse" && (ev2 === "pointerdown" || e3.movementX || e3.movementY)) saw();
-      }, o4);
-    }
-  }
-  /** can this device play: it has more than touch, or a key, a mouse or a gamepad has been used on it */
-  get canPlay() {
-    return !this.touchOnly || this.seen || this.game.input.padIndex !== null;
   }
 };
 
@@ -68719,9 +68872,6 @@ var game = new E5.Game({
   input: KEYS,
   autoPause: !SESSION,
   live: SESSION,
-  touch: "never",
-  needNotice: false,
-  // (no touch controls: it plays with a gamepad, or a keyboard and mouse; a phone is shown it (ui/devices.js), in the game's own words)
   menu: {
     settings: [...W32.SETTINGS.filter((sp2) => sp2.key !== "look3d"), ...OWN],
     // (not the engine's Characters, cards or puppets: these riders and horses are the game's own 3D rigs, the same either way)
@@ -68729,7 +68879,14 @@ var game = new E5.Game({
     quit: SESSION ? false : "title",
     saves: SESSION ? false : { slots: 3, version: 1 },
     // (the Story's: three slots and the autosave; none in a session round)
-    items: () => game.sceneName === "story" && story.S.riders.length > 1 ? [[T5("menu.p2_leave"), () => story.S.leave()]] : []
+    items: () => game.sceneName !== "story" ? [] : [
+      ...story.S.riders.length > 1 ? [[T5("menu.p2_leave"), () => story.S.leave()]] : [],
+      // (a touch screen: the map, the satchel and the journal, which have keys and buttons of their own elsewhere)
+      ...game.input.lastDevice === "touch" && story.S.players[0] && story.S.players[0].rider.alive ? ["map", "satchel", "journal"].map((k4) => [T5("ctl." + k4), () => {
+        game.shell.hide();
+        story.S.want = k4;
+      }]) : []
+    ]
   }
 });
 var basin = null;
@@ -68791,12 +68948,10 @@ var story = makeStory(game, ctx);
 var lab = makeLab(game, ctx);
 var pad = new PadExtras(game);
 var attract = new Attract(game, "bounty");
-var devices = new Devices(game);
-var SAVES = game.o.menu.saves;
 if (!SESSION) {
   game.saves.write = () => story.S.save();
   game.saves.read = (s4) => {
-    if (devices.canPlay) game.go("story", { restore: s4.data });
+    game.go("story", { restore: s4.data });
   };
   game.saves.canSave = false;
 }
@@ -68828,9 +68983,6 @@ var scenes = {
     },
     update(dt3) {
       this.t += dt3;
-      const can2 = devices.canPlay;
-      title.setViewOnly(!can2);
-      game.o.menu.saves = can2 ? SAVES : false;
       title.update();
       const w4 = ctx.basin().world, a4 = this.t * 0.03;
       w4.camera.fixed = titleCam(w4, a4);
@@ -68846,7 +68998,10 @@ var scenes = {
       ctx.basin().world.draw(r4);
     }
   },
-  story: { ...story.scene, get pausable() {
+  // (a touch screen's buttons, from ui/touch.js: laid out as the screen is held when the scene begins, again as it turns)
+  story: { ...story.scene, get touch() {
+    return touchLayout(game, TOUCH.story);
+  }, get pausable() {
     return !(story.S.trade && story.S.trade.panel) && !(story.S.camp && story.S.camp.panel) && !story.S.mapPanel && !story.S.journal && !(story.S.chapter && story.S.chapter.panel);
   }, enter(d4) {
     active = story.scene;
@@ -68855,12 +69010,14 @@ var scenes = {
   // (no pause under an open shop or satchel: its cancel closes it)
   stage: {
     ...stage.scene,
+    get touch() {
+      return touchLayout(game, TOUCH.stage);
+    },
     get pausable() {
       return !SESSION && !stage.st.demo;
     },
     // (in a demo any key goes back to the title, Escape too)
     update(dt3) {
-      stage.st.viewOnly = !devices.canPlay;
       stage.scene.update(dt3);
       const S4 = stage.st;
       if (S4.demo && !S4.leaving && (attract.input() || S4.demoT >= ATTRACT.demo)) {
@@ -68894,7 +69051,6 @@ function pick(id3) {
     game.go("stage", { mode: attract.next(), session: false, demo: true });
     return;
   }
-  if (!devices.canPlay && id3 !== "settings") return;
   if (id3 === "story") game.go("story", {});
   else if (id3 === "couch") game.go("story", { couch: true });
   else if (MODES[id3] || id3 === "mail" || id3 === "posse" || id3 === "showdown") game.go("stage", { mode: id3, session: false });

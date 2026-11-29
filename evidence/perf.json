@@ -8,25 +8,25 @@
   "scenes": [
     {
       "label": "story: riding",
-      "stepMs": 0.89,
+      "stepMs": 1.11,
       "calls": 156,
       "tris": 484986
     },
     {
       "label": "posse: bots",
-      "stepMs": 0.21,
+      "stepMs": 0.25,
       "calls": 156,
       "tris": 430636
     },
     {
       "label": "showdown: bots",
-      "stepMs": 0.27,
+      "stepMs": 0.28,
       "calls": 152,
       "tris": 450566
     },
     {
       "label": "mail: bots",
-      "stepMs": 0.3,
+      "stepMs": 0.28,
       "calls": 157,
       "tris": 387619
     }
@@ -34,38 +34,38 @@
   "soak": {
     "minutes": 10,
     "heapMB": [
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9,
-      124.9
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6,
+      110.6
     ],
     "growth": 0,
     "errors": 0
   },
-  "bootS": 3.5,
+  "bootS": 3.9,
   "pipelinesAtTitle": 27,
   "pipelinesAfter": 27,
   "errors": [],
   "errorsAfterSoak": [],
   "worst": {
-    "stepMs": 0.89,
+    "stepMs": 1.11,
     "calls": 157,
     "tris": 484986
   }
