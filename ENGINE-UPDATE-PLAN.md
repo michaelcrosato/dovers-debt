@@ -1,5 +1,9 @@
 # ENGINE-UPDATE-PLAN: my-3D2dge v0.93.0 → v0.108.11
 
+**Status: done** on 2026-11-28 (commits `167b7ce` to `a765316`, merged to `main`): the engines at v0.108.11 with the ten
+changes carried, `VERIFY: PASS (9/9, partial)` then (the hub's two stages joined later, `52IN1-PLAN.md`). Kept as the
+record of how, and of what to do again for the next engine version.
+
 *Written 2026-11-28 from a review of the engine's repository (github.com/michaelcrosato/my-3d2dge) at v0.108.11, commit
 `d033d37` (2026-11-20). A plan: nothing in the game has changed yet.*
 

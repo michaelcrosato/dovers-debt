@@ -6,3 +6,6 @@ hubkit/ai-hub/
 tmp/
 package/
 dist/
+# the screenshots the verify writes on every run (made again each time; the text evidence stays in git)
+evidence/**/*.png
+evidence/**/*.jpg
