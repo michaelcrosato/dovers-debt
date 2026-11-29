@@ -135,8 +135,8 @@ the package in, as its `CLAUDE.md` and README (*Adding a game*) say:
 ```bash
 pnpm ingest /path/to/dovers-debt/package --dry-run
 pnpm ingest /path/to/dovers-debt/package
-node scripts/translate.mjs --games games/<folder>/index.html      # each edition: the game's own lines
-node scripts/translate.mjs --catalogue <slug> <slug> <slug> <slug>  # their descriptions, controls and session text
+node scripts/translate.mjs --games games/<folder>/index.html   # the game's own lines
+node scripts/translate.mjs --catalogue <slug>                    # its description, controls and session text
 ```
 
 with its line in `PATCH-NOTES.md` (**New games:** …), `pnpm test`, and a push to `main`; Workers Builds publishes in
