@@ -1,4 +1,5 @@
-// covers: twelve frames (3 per edition), 640 × 480 baseline JPEG q58, none blank, no two alike. The full verify makes
+// covers: twelve frames (3 per edition), 1920 × 1440 baseline JPEG q90 (52in1's Catalogue v1, The screenshots: taken
+// big), none blank, no two alike. The full verify makes
 // them again from the finished build (build/covers.mjs) before checking; quick checks the ones there.
 import { readFileSync, readdirSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
@@ -21,7 +22,7 @@ export default async ({ ROOT, run, quick }) => {
     const f = path.join(ROOT, 'package/covers', e.slug, n + '.jpg');
     if (!existsSync(f)) { ok = false; echo.push(`missing ${path.relative(ROOT, f)}`); continue; }
     const b = readFileSync(f), info = jpegInfo(b);
-    if (!info || info.w !== 640 || info.h !== 480 || !info.baseline) { ok = false; echo.push(`${path.relative(ROOT, f)}: ${JSON.stringify(info)}`); }
+    if (!info || info.w !== 1920 || info.h !== 1440 || !info.baseline) { ok = false; echo.push(`${path.relative(ROOT, f)}: ${JSON.stringify(info)}`); }
     frames.push({ name: `${e.edition}/${n}`, data: 'data:image/jpeg;base64,' + b.toString('base64'), file: f });
   }
   const covers = readdirSync(path.join(ROOT, 'package/covers'));
@@ -43,5 +44,5 @@ export default async ({ ROOT, run, quick }) => {
   // a copy kept with the evidence (package/ is a build output)
   const keep = path.join(ROOT, 'evidence/covers'); mkdirSync(keep, { recursive: true });
   for (const f of frames) copyFileSync(f.file, path.join(keep, f.name.replace('/', '-') + '.jpg'));
-  return { status: ok && frames.length === 12 ? 'PASS' : 'FAIL', detail: `${frames.length} frames, 640x480 q58 baseline, none blank, no two alike`, echo };
+  return { status: ok && frames.length === 12 ? 'PASS' : 'FAIL', detail: `${frames.length} frames, 1920x1440 q90 baseline, none blank, no two alike`, echo };
 };

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// covers.mjs: three screenshots per edition (Catalogue v1): a 960 × 720 window at device scale 2/3, JPEG quality 58
-// (640 × 480). Each edition's own page from package/, outside a session, in English. 0.jpg the title (the edition's
+// covers.mjs: three screenshots per edition (Catalogue v1), taken big as 52in1's catalogue asks: a 960 × 720 window at
+// device scale 2, a baseline JPEG at quality 90 (1920 × 1440); the hub makes the wall's 640 × 480 copy itself. Each edition's own page from package/, outside a session, in English. 0.jpg the title (the edition's
 // mode highlighted); 1.jpg and 2.jpg play: each edition's shots are scripted below. Writes build/covers.json (sizes).
 //   node build/covers.mjs [edition ...]
 import { mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
@@ -32,14 +32,14 @@ const report = [];
 try {
   for (const e of EDS) {
     if (only.length && !only.includes(e.edition)) continue;
-    const ctx = await browser.newContext({ viewport: { width: 960, height: 720 }, deviceScaleFactor: 2 / 3 });
+    const ctx = await browser.newContext({ viewport: { width: 960, height: 720 }, deviceScaleFactor: 2 });
     const tab = await ctx.newPage(); const errors = [];
     tab.on('pageerror', x => errors.push(x.message)); tab.on('console', m => m.type() === 'error' && errors.push(m.text()));
     await tab.goto(`${srv.url}/games/${e.folder}/index.html?lang=en`);
     await tab.waitForFunction(() => globalThis.__drover && __drover.game.sceneName === 'title', null, { timeout: 120000 });
     await tab.waitForTimeout(2500);
     const dir = path.join(PKG, 'covers', e.slug); mkdirSync(dir, { recursive: true });
-    const shot = async n => { const f = path.join(dir, n + '.jpg'); await tab.screenshot({ path: f, type: 'jpeg', quality: 58 }); report.push({ edition: e.edition, file: path.relative(ROOT, f), bytes: statSync(f).size }); };
+    const shot = async n => { const f = path.join(dir, n + '.jpg'); await tab.screenshot({ path: f, type: 'jpeg', quality: 90 }); report.push({ edition: e.edition, file: path.relative(ROOT, f), bytes: statSync(f).size }); };
     await shot(0);
     let n = 1;
     for (const s of SHOTS[e.edition]) {
