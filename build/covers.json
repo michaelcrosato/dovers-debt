@@ -1,62 +1,17 @@
 [
   {
     "edition": "story",
-    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/0.jpg",
-    "bytes": 267087
+    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261129-021312/0.jpg",
+    "bytes": 264664
   },
   {
     "edition": "story",
-    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/1.jpg",
-    "bytes": 334646
+    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261129-021312/1.jpg",
+    "bytes": 303882
   },
   {
     "edition": "story",
-    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/2.jpg",
-    "bytes": 303086
-  },
-  {
-    "edition": "mail",
-    "file": "package/covers/droversdebt-mailrun-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/0.jpg",
-    "bytes": 247222
-  },
-  {
-    "edition": "mail",
-    "file": "package/covers/droversdebt-mailrun-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/1.jpg",
-    "bytes": 271848
-  },
-  {
-    "edition": "mail",
-    "file": "package/covers/droversdebt-mailrun-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/2.jpg",
-    "bytes": 439390
-  },
-  {
-    "edition": "posse",
-    "file": "package/covers/droversdebt-posse-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/0.jpg",
-    "bytes": 292871
-  },
-  {
-    "edition": "posse",
-    "file": "package/covers/droversdebt-posse-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/1.jpg",
-    "bytes": 320836
-  },
-  {
-    "edition": "posse",
-    "file": "package/covers/droversdebt-posse-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/2.jpg",
-    "bytes": 294901
-  },
-  {
-    "edition": "showdown",
-    "file": "package/covers/droversdebt-showdown-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/0.jpg",
-    "bytes": 247655
-  },
-  {
-    "edition": "showdown",
-    "file": "package/covers/droversdebt-showdown-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/1.jpg",
-    "bytes": 296695
-  },
-  {
-    "edition": "showdown",
-    "file": "package/covers/droversdebt-showdown-reddeadredemption2-claude-opus-5-5-xhigh-20261129-000927/2.jpg",
-    "bytes": 216781
+    "file": "package/covers/droversdebt-reddeadredemption2-claude-opus-5-5-xhigh-20261129-021312/2.jpg",
+    "bytes": 216732
   }
 ]
