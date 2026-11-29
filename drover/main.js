@@ -3,6 +3,7 @@
 // the stage built light once the welcome names it, ready() once it is drawn. Outside one: the basin built, the title, the story and every mode against bots.
 import { E, W3, T, SESSION } from './core.js';
 import { roundOf } from './sim/modes.js';
+import { PadExtras } from './ui/pad.js';
 import { hub } from './net/hub.js';
 import { KEYS, controlNames } from './input.js';
 import { buildWorld, REGIONS } from './world/build.js';
@@ -63,6 +64,9 @@ function sound(w) {
     tension: inStory && (!!S.law.zone() || S.law.lawNear || !!(S.enc.cur && S.enc.cur.demand && !S.enc.cur.done)),
     camp: inStory && near([680, 1250], 45) };
   score.step(dt, c);
+  // a DualSense's light bar and R2: the local player (the Story's first, a round's own rider); none on the title or in a demo
+  { const st = stage.st, me = inStory ? S.players[0] : null, rr = me ? jo : active === stage && !st.demo ? st.me : null;
+    pad.step(dt, rr ? { hp: Math.max(0, Math.min(1, (rr.hp || 0) / 100)), wanted: !!(me && S.law.zone()), hush: !!(me && me.hush && me.hush.on), aiming: !!rr.ads, weapon: rr.arms && rr.arms.cur } : null); }
   const L = jo || focusOf() || w.camera.fixed; if (L) beds.step(dt, L, c.hour, inStory ? S.clock.rain : 0, active !== null);
 }
 const onDraw = (w, r) => { if (w.town) drawTown(w.pen, w, townHour(), w.camera.fixed); dressFrame(w, w.camera.fixed, focusOf(), w.time, townHour()); if (active && active.onDraw) active.onDraw(w, r); lightPool.flush(w, w.camera.fixed); sound(w); };   // (the frame's lamps and fires get the world's lights, nearest first)
@@ -74,7 +78,7 @@ const ctx = {
   toTitle: () => game.go('title')
 };
 const buildBounds = mode => REGIONS[mode].map(v => v * 16);
-const stage = makeStage(game, ctx), story = makeStory(game, ctx), lab = makeLab(game, ctx);
+const stage = makeStage(game, ctx), story = makeStory(game, ctx), lab = makeLab(game, ctx), pad = new PadExtras(game);
 // the attract mode (outside a session): 15 s untouched at the title, a demo round of a mode the bots play; the Bounty Board first
 const attract = new Attract(game, 'bounty');
 // who can play: a device with touch alone is shown the game until a gamepad, a key or a mouse is used (ui/devices.js)

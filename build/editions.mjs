@@ -11,8 +11,9 @@ export const COMMON = {
   genre: 'Adventure', model: 'Claude Opus 5.5', effort: 'xhigh', harness: 'Claude Code', session: '1',
   source: 'Red Dead Redemption 2', series: 'Red Dead Redemption', themeColor: '#b5762a',
   controls: 'WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad to play or join',
-  // what a DualSense does here beyond any controller (Catalogue v1, *The DualSense*): the rumble on a shot (dual-rumble), the touchpad's press opening the map
-  dualsense: 'haptics, touchpad'
+  // what a DualSense does here beyond any controller (Catalogue v1, *The DualSense*): the light bar saying how Jo is, R2
+  // pushing back as the gun in her hand (drover/sim/pad.js), the rumble on a shot (dual-rumble), the touchpad's press for the map
+  dualsense: 'light bar, adaptive triggers, haptics, touchpad'
 };
 // the session card's controls, a row each: keys first, separated by semicolons (Session Protocol v1, *Tags*)
 const HOWTO = 'WASD or left stick to move; click or R2 to fire; E or Triangle to use';
