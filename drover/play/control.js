@@ -4,22 +4,27 @@
 import { E, M, T } from '../core.js';
 import { moveOf } from '../input.js';
 import { interaction, HOLD } from './interact.js';
+import { touchLook } from '../ui/touch.js';
 
-/** the prompt for an action on this input: its key and its verb line */
-export const prompt = (I, action, line, vals) => ({ key: I.label(action), text: T(line, vals) });
+/** the prompt for an action on this input: its key, its verb line and the action (by touch the prompt is its button) */
+export const prompt = (I, action, line, vals) => ({ key: I.label(action), text: T(line, vals), act: action });
 export class Control {
   constructor(game, input, rider, cam) { Object.assign(this, { game, input, rider: rider, cam, prompts: [], focus: null, sense: 1 }); }
   /** read the input for one step: returns the controls; ctx: { world, live, horses, mp (multiplayer rules), hour } */
   read(dt, ctx) {
     const I = this.input, r = this.rider, w = ctx.world, live = ctx.live !== false, mouse = [0, 0];
-    if (ctx.mouse !== false) w.camera.takeMouse(mouse);
+    if (ctx.mouse !== false) { w.camera.takeMouse(mouse); if (I === this.game.input) touchLook(I, mouse); }   // (a finger on the right half of a touch screen turns it as the mouse does)
     if (ctx.look !== false) this.cam.look(mouse, I.padAim, ctx.realDt ?? dt, this.sense);   // (the view turns in real time: slow motion never slows the hand)
     const mv = live ? this.cam.ground(moveOf(I)) : [0, 0];
-    const aim = live && I.down('aim');
+    // aim: held; by touch a tap on AIM toggles it, so the thumb that pressed it is free to turn the view and fire
+    const tapAim = I === this.game.input && I.lastDevice === 'touch';
+    if (!tapAim || !live || !r.alive) this.aimOn = false; else if (I.pressed('aim')) this.aimOn = !this.aimOn;
+    const aim = live && (tapAim ? !!this.aimOn : I.down('aim'));
     // run on foot: held, or (Settings, an assist) toggled by a press until she stops or aims
     const st = this.game.settings || {}, toggle = st.sprintMode === 'toggle' && !r.riding;
     if (!toggle || !live || aim || Math.hypot(mv[0], mv[1]) < .2) this.runOn = false; else if (I.pressed('sprint')) this.runOn = !this.runOn;
-    const c = { move: mv, sprint: live && (toggle ? !!this.runOn : I.down('sprint')), spur: live && I.pressed('sprint'), jump: live && I.pressed('jump'), crouch: live && !r.riding && I.pressed('crouch'),
+    const rim = I.assist && !r.riding && !aim && Math.hypot(mv[0], mv[1]) > .95;   // (the touch assists: on foot the stick pushed to its rim runs)
+    const c = { move: mv, sprint: live && (rim || (toggle ? !!this.runOn : I.down('sprint'))), spur: live && I.pressed('sprint'), jump: live && I.pressed('jump'), crouch: live && !r.riding && I.pressed('crouch'),
       walk: live && I.pressed('walk'), rear: live && r.riding && I.pressed('crouch'), drift: live && r.riding && I.down('crouch'), aim, aimYaw: this.cam.yaw, fire: live && I.pressed('fire'), fireHeld: live && I.down('fire'),
       reload: false, melee: false, use: false, whistle: false, mouseD: mouse };
     this.prompts = [];

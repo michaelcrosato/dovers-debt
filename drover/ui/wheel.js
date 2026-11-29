@@ -1,4 +1,5 @@
-// The weapon wheel (S3, S14): hold Tab / L1 and point (the mouse or the right stick) at a weapon; let go to take it.
+// The weapon wheel (S3, S14): hold Tab / L1 and point (the mouse or the right stick) at a weapon; let go to take it. By
+// touch WEAPON opens it and a tap on a weapon takes it.
 // In single player the world slows to 0.3 while it is open; in multiplayer it runs on. HTML over the canvas, words
 // from the lines, each entry with what it has loaded and carried.
 import { E, T } from '../core.js';
@@ -7,9 +8,9 @@ export class Wheel {
   constructor(parent) { this.el = el('div', 'dd-wheel', parent); this.el.hidden = true; this.items = []; this.sel = -1; this.acc = [0, 0]; }
   /** open with entries [{ id, name, sub }] */
   open(entries, cur) {
-    this.el.hidden = false; this.entries = entries; this.acc = [0, 0];
+    this.el.hidden = false; this.entries = entries; this.acc = [0, 0]; this.tapped = false;
     this.sel = Math.max(0, entries.findIndex(e => e.id === cur));
-    this.el.replaceChildren(...entries.map((e, i) => { const a = (i / entries.length) * Math.PI * 2 - Math.PI / 2, d = el('div', 'dd-wedge'); d.style.left = (50 + Math.cos(a) * 36) + '%'; d.style.top = (50 + Math.sin(a) * 36) + '%'; setText(el('b', '', d), e.name); setText(el('small', '', d), e.sub || ''); return d; }));
+    this.el.replaceChildren(...entries.map((e, i) => { const a = (i / entries.length) * Math.PI * 2 - Math.PI / 2, d = el('div', 'dd-wedge'); d.style.left = (50 + Math.cos(a) * 36) + '%'; d.style.top = (50 + Math.sin(a) * 36) + '%'; setText(el('b', '', d), e.name); setText(el('small', '', d), e.sub || ''); d.addEventListener('click', () => { this.sel = i; this.mark(); this.tapped = true; }); return d; }));   // (a tap or a click on a weapon takes it: play/player.js)
     this.mark();
   }
   /** point: a mouse move [dx, dy] or a stick [x, y] (pushed past a third) */

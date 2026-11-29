@@ -10,6 +10,7 @@ import { Rider } from '../play/rider.js';
 import { ChaseCam, CineCam } from '../play/camera.js';
 import { drawRider, drawHorse } from '../actors/draw.js';
 import { moveOf } from '../input.js';
+import { TOUCH, TouchPad, stageTouch, touchLook } from '../ui/touch.js';
 import { packMe, unpackMe, packSnapshot, unpackSnapshot, packGhost, unpackGhost } from '../sim/codec.js';
 import { Hud } from '../ui/hud.js';
 import { Foley } from '../audio/foley.js';
@@ -24,6 +25,7 @@ export function makeStage(game, ctx) {
   st.clock = () => st.session ? hub.time() : st.gameMs;
   st.local = () => st.riders.filter(r => r.kind === 'local');
   st.byId = id => st.riders.find(r => r.id === id);
+  const pad = new TouchPad(game, TOUCH.stage);   // (a touch screen's buttons: ui/touch.js)
 
   function enter(data) {
     st.foley = st.foley || new Foley(game); st.sfx = (name, at) => st.foley.play(name, at && at.x, at && at.y, name.startsWith('gun') ? 320 : 60);   // (the modes' shots and takes heard by distance)
@@ -65,6 +67,7 @@ export function makeStage(game, ctx) {
     st.hud = st.hud || new Hud(game);
     st.hud.place(null); st.hud.show(true);   // (the whole screen: unplaced, the HUD's box was 0 × 0 and every word in it clipped away)
     st.gameMs = st.demo ? 0 : -3000;   // (a demo starts riding at once)
+    pad.reset(); stageTouch(pad, st);
     if (st.session) wireSession();
   }
 
@@ -117,6 +120,7 @@ export function makeStage(game, ctx) {
 
   function update(dt) {
     const world = st.world; if (!world) return;
+    stageTouch(pad, st);
     if (!st.session && st.phase !== 'results') st.gameMs += dt * 1000;
     const ms = st.clock();
     if (st.phase === 'countdown' && ms >= 0) st.phase = 'play';
@@ -124,10 +128,10 @@ export function makeStage(game, ctx) {
     // local players: the stick turned by their camera; bots: their mode's AI
     for (const r of st.riders) {
       if (r.kind === 'local') {
-        const cam = st.cams[0], I = game.input, mouse = [0, 0]; world.camera.takeMouse(mouse);
+        const cam = st.cams[0], I = game.input, mouse = [0, 0]; world.camera.takeMouse(mouse); touchLook(I, mouse);   // (a finger on the right half of a touch screen turns the camera)
         cam.look(mouse, I.padAim, dt);
         const mv = live ? cam.ground(moveOf(I)) : [0, 0];
-        r.step(dt, { move: mv, sprint: live && I.down('sprint'), spur: live && I.pressed('sprint') }, st.bounds);
+        r.step(dt, { move: mv, sprint: live && I.down('sprint'), spur: live && I.pressed('sprint'), jump: live && I.pressed('jump') }, st.bounds);
         if (live && I.pressed('fire')) st.mode.fire && st.mode.fire(st, r);
         if (live && I.pressed('use')) st.mode.use && st.mode.use(st, r);
       } else if (r.kind === 'bot') r.step(dt, live ? st.mode.bot(st, r, dt) : { move: [0, 0] }, st.bounds);

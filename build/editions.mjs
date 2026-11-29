@@ -11,7 +11,7 @@
 export const COMMON = {
   genre: 'Adventure', model: 'Claude Opus 5.5', effort: 'xhigh', harness: 'Claude Code', session: '1',
   source: 'Red Dead Redemption 2', series: 'Red Dead Redemption', themeColor: '#b5762a',
-  controls: 'WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad to play or join',
+  controls: 'WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad or touch to play',
   // what a DualSense does here beyond any controller (Catalogue v1, *The DualSense*): the light bar saying how Jo is, R2
   // pushing back as the gun in her hand (drover/sim/pad.js), the rumble on a shot (dual-rumble), the touchpad's press for the map
   dualsense: 'light bar, adaptive triggers, haptics, touchpad'
@@ -22,7 +22,7 @@ export const EDITIONS = [
   { id: 'story', suffix: '', name: "Drover's Debt", tagline: "A frontier tale of horses, honor and what's owed",
     mode: 'parallel', modes: ['parallel', 'ghost', 'shared-world', 'moments'], seats: [1, 4], players: '1-4',
     multiplayer: 'parallel 1-4, ghost 1-4, moments 1-4, shared-world co-op 1-4, shared-world versus 2-4, split-screen co-op 2',
-    tags: ['open world', 'third-person', 'story', 'gamepad', 'co-op'], minutes: 6,
+    tags: ['open world', 'story', 'gamepad', 'touch', 'co-op'], minutes: 6,
     goal: 'Earn the most dollars for the outfit in six minutes', howto: HOWTO,
     per: {
       ghost: { goal: 'Fastest rider through every mail post wins', howto: 'WASD or left stick to steer; Shift or Cross to spur; Space or Square to jump', minutes: 4 },

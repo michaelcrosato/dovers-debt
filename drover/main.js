@@ -11,7 +11,7 @@ import { makeStage } from './modes/stage.js';
 import { makeStory } from './story/scene.js';
 import { Title } from './ui/title.js';
 import { Attract, ATTRACT } from './ui/attract.js';
-import { Devices } from './ui/devices.js';
+import { TOUCH, touchLayout } from './ui/touch.js';
 import { applySky } from './world/sky.js';
 import { drawTown, blockTown } from './world/town.js';
 import { dressFrame, lightPool } from './world/dress.js';
@@ -38,11 +38,13 @@ const OWN = [
   { key: 'safeMarks', label: T('set.safe_marks'), group: 'Game', value: false, help: T('set.safe_marks.help'), apply: (g, v) => document.body.classList.toggle('dd-safe', !!v) }
 ];
 const game = new E.Game({ canvas: 'screen', res: 'ps1', expand: true, bg: null, input: KEYS, autoPause: !SESSION, live: SESSION,
-  touch: 'never', needNotice: false,   // (no touch controls: it plays with a gamepad, or a keyboard and mouse; a phone is shown it (ui/devices.js), in the game's own words)
   menu: { settings: [...W3.SETTINGS.filter(sp => sp.key !== 'look3d'), ...OWN],   // (not the engine's Characters, cards or puppets: these riders and horses are the game's own 3D rigs, the same either way)
     controls: controlNames(), quit: SESSION ? false : 'title',
     saves: SESSION ? false : { slots: 3, version: 1 },   // (the Story's: three slots and the autosave; none in a session round)
-    items: () => game.sceneName === 'story' && story.S.riders.length > 1 ? [[T('menu.p2_leave'), () => story.S.leave()]] : [] } });
+    items: () => game.sceneName !== 'story' ? [] : [
+      ...(story.S.riders.length > 1 ? [[T('menu.p2_leave'), () => story.S.leave()]] : []),
+      // (a touch screen: the map, the satchel and the journal, which have keys and buttons of their own elsewhere)
+      ...(game.input.lastDevice === 'touch' && story.S.players[0] && story.S.players[0].rider.alive ? ['map', 'satchel', 'journal'].map(k => [T('ctl.' + k), () => { game.shell.hide(); story.S.want = k; }]) : [])] } });
 
 let basin = null, stageWorld = null, active = null;
 const worlds = {};
@@ -83,10 +85,8 @@ const buildBounds = mode => REGIONS[mode].map(v => v * 16);
 const stage = makeStage(game, ctx), story = makeStory(game, ctx), lab = makeLab(game, ctx), pad = new PadExtras(game);
 // the attract mode (outside a session): 15 s untouched at the title, a demo round of a mode the bots play; the Bounty Board first
 const attract = new Attract(game, 'bounty');
-// who can play: a device with touch alone is shown the game until a gamepad, a key or a mouse is used (ui/devices.js)
-const devices = new Devices(game), SAVES = game.o.menu.saves;
 // saves: what the Story holds, and a load goes back into it with that (game.saves.show('load') from the title)
-if (!SESSION) { game.saves.write = () => story.S.save(); game.saves.read = s => { if (devices.canPlay) game.go('story', { restore: s.data }); }; game.saves.canSave = false; }
+if (!SESSION) { game.saves.write = () => story.S.save(); game.saves.read = s => { game.go('story', { restore: s.data }); }; game.saves.canSave = false; }
 let title = null, readySent = false;
 const scenes = {
   start: { enter() {
@@ -98,21 +98,21 @@ const scenes = {
   title: {
     enter() { active = null; const b = ctx.basin(); b.world.camera.set('fixed'); applySky(b.world, { hour: 8, rain: 0 }, { fogNear: b.tier.fogNear, fogFar: b.tier.fogFar }); title = title || new Title(game, pick); title.show(true); this.t = 0; attract.reset(); },
     exit() { title.show(false); },
-    update(dt) { this.t += dt; const can = devices.canPlay; title.setViewOnly(!can); game.o.menu.saves = can ? SAVES : false;   // (touch alone: nothing to load into; the corner menu's Load goes with it)
+    update(dt) { this.t += dt;
       title.update(); const w = ctx.basin().world, a = this.t * .03; w.camera.fixed = titleCam(w, a); w.step(dt, { physics: false });
       const demo = attract.title(dt); if (demo) { if (title.panel) title.panel.close(); game.go('stage', { mode: demo, session: false, demo: true }); } },   // (untouched long enough: the attract mode's demo)   // (no physics under the title: however long it shows, a New Game starts from the same physics state, D3)
     draw(r) { ctx.basin().world.draw(r); }
   },
-  story: { ...story.scene, get pausable() { return !(story.S.trade && story.S.trade.panel) && !(story.S.camp && story.S.camp.panel) && !story.S.mapPanel && !story.S.journal && !(story.S.chapter && story.S.chapter.panel); }, enter(d) { active = story.scene; story.scene.enter(d); } },   // (no pause under an open shop or satchel: its cancel closes it)
-  stage: { ...stage.scene, get pausable() { return !SESSION && !stage.st.demo; },   // (in a demo any key goes back to the title, Escape too)
-    update(dt) { stage.st.viewOnly = !devices.canPlay; stage.scene.update(dt); const S = stage.st; if (S.demo && !S.leaving && (attract.input() || S.demoT >= ATTRACT.demo)) { S.leaving = true; game.go('title'); } },   // (the demo ends at any input, or after its time: once)
+  // (a touch screen's buttons, from ui/touch.js: laid out as the screen is held when the scene begins, again as it turns)
+  story: { ...story.scene, get touch() { return touchLayout(game, TOUCH.story); }, get pausable() { return !(story.S.trade && story.S.trade.panel) && !(story.S.camp && story.S.camp.panel) && !story.S.mapPanel && !story.S.journal && !(story.S.chapter && story.S.chapter.panel); }, enter(d) { active = story.scene; story.scene.enter(d); } },   // (no pause under an open shop or satchel: its cancel closes it)
+  stage: { ...stage.scene, get touch() { return touchLayout(game, TOUCH.stage); }, get pausable() { return !SESSION && !stage.st.demo; },   // (in a demo any key goes back to the title, Escape too)
+    update(dt) { stage.scene.update(dt); const S = stage.st; if (S.demo && !S.leaving && (attract.input() || S.demoT >= ATTRACT.demo)) { S.leaving = true; game.go('title'); } },   // (the demo ends at any input, or after its time: once)
     enter(d) { active = stage; readySent = false; if (!SESSION) { const b = ctx.basin(); applySky(b.world, { hour: 8, rain: 0 }, { fogNear: b.tier.fogNear, fogFar: b.tier.fogFar }); } stage.scene.enter(d); if (stage.st.demo) attract.arm(); },
     // ready() once the round can start: the stage is built and its first frame drawn (no key press)
     draw(r) { stage.scene.draw(r); if (SESSION && hub.active && !readySent) { readySent = true; setTimeout(() => hub.ready(), 0); } } }
 };
 function pick(id) {
   if (id === 'demo') { game.go('stage', { mode: attract.next(), session: false, demo: true }); return; }   // (a demo now, as the attract mode plays one)
-  if (!devices.canPlay && id !== 'settings') return;   // (touch alone: nothing that plays; the title says why)
   if (id === 'story') game.go('story', {});
   else if (id === 'couch') game.go('story', { couch: true });
   else if (MODES[id] || id === 'mail' || id === 'posse' || id === 'showdown') game.go('stage', { mode: id, session: false });

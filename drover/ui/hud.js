@@ -29,16 +29,46 @@ export class Hud {
     this.prompts = el('div', 'dd-prompts', r);
     this.cross = el('div', 'dd-cross dot', r);
     this.bars = el('div', 'dd-bars', r); el('i', '', this.bars); el('i', '', this.bars);   // (the cinematic camera's letterbox)
-    this.demo = el('div', 'dd-demo', r); this.demoName = el('div', 'h', this.demo); this.demoTag = el('div', 'tag', this.demo); this.demoNeeds = el('div', 'needs', this.demo); this.demoPress = el('div', 'p', this.demo); this.demo.hidden = true;   // (the attract mode's)
-    this.needBar = el('div', 'dd-needbar', r); this.needBar.hidden = true;   // (a round on a device with touch alone: what it needs)
+    this.demo = el('div', 'dd-demo', r); this.demoName = el('div', 'h', this.demo); this.demoTag = el('div', 'tag', this.demo); this.demoPress = el('div', 'p', this.demo); this.demo.hidden = true;   // (the attract mode's)
     this.card = null; this.dots = []; this.view = null;
     this.show(false);
   }
   text(e, s) { setText(e, s); }
-  /** the prompts: [{ key, text }] (the player's own key or button, then the verb) */
+  /** the prompts: [{ key, text, act }] (the player's own key or button, then the verb; by touch the prompt is a button
+   *  for its action, and its key shows only where the action has a touch button of its own) */
   setPrompts(list = []) {
-    const key = list.map(p => p.key + '|' + p.text + '|' + (p.hold === undefined ? '' : Math.round(p.hold * 20))).join(';'); if (key === this._pk) return; this._pk = key;
-    this.prompts.replaceChildren(...list.map(p => { const d = el('div', 'dd-prompt'); setText(el('kbd', '', d), p.key); setText(el('span', '', d), p.text); if (p.hold !== undefined) { const bar = el('i', 'hold', d); bar.style.width = Math.round(p.hold * 100) + '%'; } return d; }));
+    const I = this.tapIn, touch = !!I && this.el.classList.contains('touch');
+    const key = touch + ';' + list.map(p => p.key + '|' + p.text + '|' + p.act + '|' + (p.hold === undefined ? '' : Math.round(p.hold * 20))).join(';'); if (key === this._pk) return; this._pk = key;
+    this.prompts.replaceChildren(...list.map(p => { const d = el('div', 'dd-prompt'); if (p.act) d.dataset.act = p.act; if (!touch || !p.act || I.bound(p.act, 'touch')) setText(el('kbd', '', d), p.key); setText(el('span', '', d), p.text); if (p.hold !== undefined) { const bar = el('i', 'hold', d); bar.style.width = Math.round(p.hold * 100) + '%'; } if (this._taps && [...this._taps.values()].includes(p.act)) d.classList.add('on'); return d; }));
+  }
+  /** a touch screen (input: the player whose screen it is, or null in a split screen): the prompts become buttons (a
+   *  finger on one holds its action down until it lifts: a tap, or a hold for what fills a bar), and the pieces at the
+   *  bottom stand clear of the touch buttons: above them on a screen held on its side, beside them upright (where the
+   *  buttons stand in two tall columns), the words someone says above the prompts. Reads input.touchArea() */
+  touchFit(input) {
+    const on = !!input && input.lastDevice === 'touch'; if (!on && !this._fitted) return; this._fitted = on; this.el.classList.toggle('touch', on);
+    if (on && !this._taps) this.tapsFor(input);
+    const g = this.game, W = this.el.clientWidth, H = this.el.clientHeight, k = W / (g.W || 1), ta = on && W ? input.touchArea() : null;
+    const tall = !!ta && H > W, P = this.prompts.style, top = ta ? Math.round(H - ta.y0 * k) : 0;   // (top: how high the buttons reach, from the bottom)
+    this.el.classList.toggle('tall', tall);
+    const pb = !ta ? '' : tall ? Math.round(14 + (this.bl.hidden ? 0 : this.bl.offsetHeight) + 10) + 'px' : top + 10 + 'px';
+    const fit = (st, k2, v) => { if (st[k2] !== v) st[k2] = v; };
+    fit(P, 'bottom', pb); fit(P, 'right', tall ? Math.round(W - ta.x0 * k + 10) + 'px' : ''); fit(P, 'maxWidth', tall ? Math.max(120, Math.round(ta.x0 * k - 24)) + 'px' : '');
+    const ph = this.prompts.childElementCount ? this.prompts.offsetHeight + 8 : 0;
+    if (this.sub2) fit(this.sub2.style, 'bottom', !ta ? '' : Math.round(Math.max(parseInt(pb) + ph, tall ? top + 10 : 0)) + 'px');
+    if (this.sv) fit(this.sv.style, 'bottom', ta ? top + 8 + 'px' : '');
+  }
+  // the prompts' taps (touchFit): each finger's press is its prompt's action, let go as it lifts (or is cancelled),
+  // whatever the prompts became meanwhile (a hold's bar redraws them)
+  tapsFor(input) {
+    const taps = this._taps = new Map(), P = this.prompts; this.tapIn = input;
+    const mark = () => { for (const d of P.children) d.classList.toggle('on', [...taps.values()].includes(d.dataset.act)); };
+    P.addEventListener('pointerdown', e => {
+      if (!this.el.classList.contains('touch')) return; const d = e.target.closest && e.target.closest('.dd-prompt'), a = d && d.dataset.act; if (!a) return;
+      e.preventDefault(); e.stopPropagation(); taps.set(e.pointerId, a); input.press('Act:' + a); mark();
+    });
+    const up = e => { const a = taps.get(e.pointerId); if (a === undefined) return; taps.delete(e.pointerId); if (![...taps.values()].includes(a)) input.release('Act:' + a); mark(); };
+    addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
   }
   /** the horse's own rings beside the rider's (health and wind) and its bond level, or none */
   horse(h) {
@@ -100,8 +130,8 @@ export class Hud {
     const me = st.me, ms = st.clock();
     // the attract mode's round: letterboxed under the cinematic camera, the mode's name and how to play instead of the HUD
     const demo = !!st.demo; this.el.classList.toggle('cine', demo); this.bars.classList.toggle('on', demo); this.demo.hidden = !demo;
-    if (demo) { setText(this.demoName, T(MODE_NAME[st.modeId] || 'menu.mail')); setText(this.demoTag, T('demo.tag')); this.demoNeeds.hidden = !st.viewOnly; if (st.viewOnly) setText(this.demoNeeds, T('title.needs')); setText(this.demoPress, T(st.viewOnly ? 'demo.tap' : 'demo.press')); }
-    this.needBar.hidden = !(st.viewOnly && st.me); if (st.viewOnly && st.me) setText(this.needBar, T('title.needs'));
+    if (demo) { setText(this.demoName, T(MODE_NAME[st.modeId] || 'menu.mail')); setText(this.demoTag, T('demo.tag')); setText(this.demoPress, T(this.game.input.lastDevice === 'touch' ? 'demo.tap' : 'demo.press')); }
+    this.touchFit(this.game.input);   // (a touch screen: the HUD clear of the buttons)
     setText(this.obj, st.mode.objective(st));
     const scores = st.host ? st.mode.scores(st) : st.netScores || st.mode.scores(st);
     const mine = me ? scores[me.id] || 0 : 0;

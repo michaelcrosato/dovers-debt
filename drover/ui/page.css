@@ -92,7 +92,7 @@ html, body { margin: 0; height: 100%; background: #160f0a; overflow: hidden; -we
 .dd-panel-row span { min-width: 0; overflow-wrap: anywhere } .dd-panel-row b { font-weight: 600; color: #fff1d0; text-align: end; max-width: 55%; overflow-wrap: anywhere }   /* (a long note wraps inside the row: a translation runs longer) */ .dd-panel-row.off { opacity: .45 }
 .dd-panel-row.on { background: rgba(232,180,106,.28); outline: 1px solid rgba(255,217,138,.6) }
 .dd-panel-empty { opacity: .6; padding: 4px 8px; font-style: italic }
-.dd-panel-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: calc(13px * var(--ts)); opacity: .9 }
+.dd-panel-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: calc(13px * var(--ts)); opacity: .9; position: sticky; bottom: -12px; padding: 6px 0 12px; margin-bottom: -12px; background: rgba(24,17,11,.97) }   /* (always in view: on a short screen the panel scrolls under it, and a tap on Close is never out of reach) */
 .dd-panel-foot kbd { font: 600 .92em sans-serif; padding: 1px 6px; margin-inline-end: 5px; border-radius: 4px; background: #e8dcc4; color: #1b120b }
 .dd-panel-msg { min-height: 1.2em; margin-top: 6px; color: #ffb09a }
 @media (max-width: 700px), (max-height: 420px) {
@@ -121,16 +121,7 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
 @keyframes dd-pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .dd-demo .p { animation: none } }
 /* a device with touch alone: the notice under the name, the entries that play shown but off; the requirement, small, for everyone */
-.dd-needs { max-width: min(420px, 86vw); margin: -8px 0 18px; padding: 10px 14px; border: 1px solid rgba(255,217,138,.55); border-radius: 6px; background: rgba(22,15,10,.72) }
-.dd-needs .h { font: 700 calc(17px * var(--ts)) Georgia, "Times New Roman", serif; color: #ffd98a }
-.dd-needs .p { font: calc(14px * var(--ts)) system-ui, sans-serif; color: #f1e6cf; opacity: .85; margin-top: 4px }
-.dd-needs.flash { animation: dd-flash .9s ease-out }
 @keyframes dd-flash { 0%, 40% { border-color: #ffd98a; box-shadow: 0 0 0 3px rgba(255,217,138,.55) } }
-.dd-menu button.off { opacity: .42; cursor: not-allowed }
-.dd-req { margin-top: 14px; font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #e8c48a; opacity: .85 }
-.dd-req + .dd-foot { margin-top: 4px }
-.dd-demo .needs { font: 600 calc(15px * var(--ts)) system-ui, sans-serif; color: #e8c48a; margin-bottom: 4px }
-.dd-hud .dd-needbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(22,15,10,.82); border: 1px solid rgba(255,217,138,.55); font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #ffd98a; text-align: center; max-width: min(86%, 460px); pointer-events: none }   /* (low and small: the round stays in view) */
 /* the title on a short screen (a phone on its side): it scrolls if it must, the name smaller, the notice tighter and the
    menu in two columns, every entry still a thumb's height */
 .dd-screen { overflow-y: auto; align-items: safe center; overscroll-behavior: contain }
@@ -139,12 +130,10 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-screen .col { max-width: min(660px, 88vw) }
   .dd-title { font-size: clamp(28px, 10vh, 60px) }
   .dd-tag { font-size: 15px; margin: 4px 0 10px }
-  .dd-needs { margin: 0 0 10px; padding: 6px 10px } .dd-needs .h { font-size: calc(15px * var(--ts)) } .dd-needs .p { font-size: calc(12px * var(--ts)); margin-top: 2px }
   .dd-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
   .dd-menu button { padding: 8px 12px; min-height: 40px }
-  .dd-req { margin-top: 8px } .dd-foot { margin-top: 6px }
+  .dd-foot { margin-top: 8px }
 }
-.dd-menu.viewonly button:not(.off) { order: -1 }   /* (touch alone: what a tap can open first, the entries that play after it, dimmed) */
 .dd-panel-foot .act, .dd-results .act { cursor: pointer; pointer-events: auto } .dd-panel-foot .act:hover span, .dd-results .act:hover { text-decoration: underline }
 /* the title on a laptop's screen (under 860 px tall): the same column, its spacing drawn in to the height, so a longer
    language's words still end above the bottom edge */
@@ -153,5 +142,12 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-tag { margin: 6px 0 14px }
   .dd-menu { gap: 4px }
   .dd-menu button { min-height: 40px; padding: 7px 14px }
-  .dd-req { margin-top: 10px } .dd-foot { margin-top: 4px }
+  .dd-foot { margin-top: 10px }
 }
+/* a touch screen (ui/touch.js, ui/hud.js touchFit): the prompts are buttons a thumb's height, above the touch buttons
+   (on its side) or beside them (upright); a weapon on the wheel is tapped */
+.dd-hud.touch .dd-prompt { pointer-events: auto; min-height: 44px; display: flex; align-items: center; white-space: normal; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-color: rgba(255,217,138,.55) }
+.dd-hud.touch .dd-prompt.on { background: rgba(255,255,255,.28) }
+.dd-hud.touch.tall .dd-prompts { left: auto; transform: none; flex-direction: column; align-items: flex-end }
+.dd-wedge { pointer-events: auto; min-height: 44px; cursor: pointer }
+@media (pointer: coarse) { .dd-menu button { min-height: 44px } }   /* (the title's entries a thumb's height on a phone, held either way) */

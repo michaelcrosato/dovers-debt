@@ -498,8 +498,8 @@
 <meta name="hub:catalogue" content="1">
 <meta name="hub:type" content="Game">
 <meta name="hub:genre" content="Adventure">
-<meta name="hub:tags" content="open world, third-person, story, gamepad, co-op">
-<meta name="hub:controls" content="WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad to play or join">
+<meta name="hub:tags" content="open world, story, gamepad, touch, co-op">
+<meta name="hub:controls" content="WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad or touch to play">
 <meta name="hub:model" content="Claude Opus 5.5">
 <meta name="hub:effort" content="xhigh">
 <meta name="hub:harness" content="Claude Code">
@@ -1129,9 +1129,20 @@
     "demo.tag": "Demo",
     "demo.press": "Press any key or button to play",
     "menu.demo": "Watch a demo",
-    "title.needs": "Requires a gamepad, or a keyboard and mouse",
-    "title.needs_more": "Connect one, then press any button or key to play. Until then, watch a demo.",
     "demo.tap": "Tap to return to the menu",
+    "action.fire": "Fire",
+    "action.aim": "Aim",
+    "action.jump": "Jump",
+    "action.sprint": "Run",
+    "touch.spur": "Spur",
+    "action.use": "Use",
+    "action.reload": "Reload",
+    "action.melee": "Fight",
+    "action.hush": "Hush",
+    "action.wheel": "Weapon",
+    "action.whistle": "Whistle",
+    "action.sign": "Sign",
+    "action.camera": "Camera",
     "engine.key.space": "Space",
     "engine.key.shift_left": "Shift",
     "engine.key.shift_right": "R Shift",
@@ -1433,13 +1444,37 @@
     "demo.press": "Under the attract mode's demo round: any key, button, click or touch goes back to the title menu.",
     "menu.bounty": "The name of a game mode (hunting outlaws' bounties in town); shown over its demo round.",
     "menu.demo": "A title menu entry: the game plays a round of one of its modes by itself, to watch.",
-    "title.needs": "Shown on the title (small, for everyone; large on a phone or tablet) and over a demo or a round on a device with touch alone: the game has no touch controls.",
-    "title.needs_more": "Under 'Requires a gamepad, or a keyboard and mouse' on a phone or tablet.",
-    "demo.tap": "Under a demo round on a phone or tablet (touch alone): a tap goes back to the title menu."
+    "demo.tap": "Under a demo round on a phone or tablet: a tap goes back to the title menu.",
+    "action.fire": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It fires the weapon in hand.",
+    "action.aim": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. Held, it aims the gun, or focuses on a person or the horse to talk to them.",
+    "action.jump": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It jumps on foot, and jumps the horse in the saddle.",
+    "action.sprint": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. On foot it runs; in the saddle the same button reads 'Spur'.",
+    "touch.spur": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. The run button's word in the saddle: each press spurs the horse faster.",
+    "action.use": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It does what the prompt beside it says: mount, talk, buy, pick up.",
+    "action.reload": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It reloads the gun in hand.",
+    "action.melee": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. With no gun out, it throws a punch or swings the knife.",
+    "action.hush": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. While aiming, Hush slows the world (Jo's own word for a gunfighter's calm).",
+    "action.wheel": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It opens the weapon wheel to choose a gun, the bow or the knife.",
+    "action.whistle": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It whistles for Jo's horse.",
+    "action.sign": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. Held, Sign reads tracks (Jo's own word): the prints brighten and the trail is pointed.",
+    "action.camera": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. In the saddle, it switches to the cinematic camera (and rides on to the waypoint by itself)."
   },
   "max": {
     "mode.bounty.progress": 24,
-    "mode.mail.progress": 24
+    "mode.mail.progress": 24,
+    "action.fire": 8,
+    "action.aim": 8,
+    "action.jump": 8,
+    "action.sprint": 8,
+    "touch.spur": 8,
+    "action.use": 8,
+    "action.reload": 8,
+    "action.melee": 8,
+    "action.hush": 8,
+    "action.wheel": 8,
+    "action.whistle": 8,
+    "action.sign": 8,
+    "action.camera": 8
   },
   "names": ["Drover's Debt","Jo Tallis","Wes Tallis","Coldwater Basin","Juniper","Dun","Ida Beck","Lyle Pruitt","Martha Hollis","Tomas Ruiz","Ade Okafor","Wade Coyle","Nell Sorensen","Doc Hale","Fen Whitlow","Otis Crane","Rosa Delgado","Clara Vance","Cal Fenn","Jesse Ortiz","Old Mick","Danny Hollis","Abel Strand","Sid Vargas","Pete Gale","Mose Amble","Ruth Calder","Amos Calder","Hattie Lund","Three Cottonwoods","Tallow Springs","Bitter Ford","Gallows Notch","Pike's Windmill","The Sentinel","Anvil Butte","Painted Draw","Bone Flats","Cairn Hill","Cyrus Pell","Tom Ferris","Silas Rook","Notch boys"],
   "brief": "Drover's Debt is an original western set in the autumn of 1886, the last season of the open range, in an invented valley called the Coldwater Basin. The player is Jo Tallis, a woman in her late twenties, the wrangler of a small cattle outfit: she looks after its saddle horses. Rustlers have stolen the horses, and the outfit owes a land company $200 by the third sundown. The tone is dry, humane and unhurried; people speak plainly and briefly, never in a cartoon accent. Hush is Jo's own word for the moment she slows the world to aim (a gunfighter's calm); Sign is her word for reading tracks. Mail Run, Posse and Showdown are the names of three ways to play with friends.\n\nLines with ids starting engine. are the engine's own words (its pause menu, settings, controls screen, save slots, notices, key names); keep them short."
@@ -1540,7 +1575,7 @@
 .dd-panel-row span { min-width: 0; overflow-wrap: anywhere } .dd-panel-row b { font-weight: 600; color: #fff1d0; text-align: end; max-width: 55%; overflow-wrap: anywhere }   /* (a long note wraps inside the row: a translation runs longer) */ .dd-panel-row.off { opacity: .45 }
 .dd-panel-row.on { background: rgba(232,180,106,.28); outline: 1px solid rgba(255,217,138,.6) }
 .dd-panel-empty { opacity: .6; padding: 4px 8px; font-style: italic }
-.dd-panel-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: calc(13px * var(--ts)); opacity: .9 }
+.dd-panel-foot { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: calc(13px * var(--ts)); opacity: .9; position: sticky; bottom: -12px; padding: 6px 0 12px; margin-bottom: -12px; background: rgba(24,17,11,.97) }   /* (always in view: on a short screen the panel scrolls under it, and a tap on Close is never out of reach) */
 .dd-panel-foot kbd { font: 600 .92em sans-serif; padding: 1px 6px; margin-inline-end: 5px; border-radius: 4px; background: #e8dcc4; color: #1b120b }
 .dd-panel-msg { min-height: 1.2em; margin-top: 6px; color: #ffb09a }
 @media (max-width: 700px), (max-height: 420px) {
@@ -1569,16 +1604,7 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
 @keyframes dd-pulse { 50% { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .dd-demo .p { animation: none } }
 /* a device with touch alone: the notice under the name, the entries that play shown but off; the requirement, small, for everyone */
-.dd-needs { max-width: min(420px, 86vw); margin: -8px 0 18px; padding: 10px 14px; border: 1px solid rgba(255,217,138,.55); border-radius: 6px; background: rgba(22,15,10,.72) }
-.dd-needs .h { font: 700 calc(17px * var(--ts)) Georgia, "Times New Roman", serif; color: #ffd98a }
-.dd-needs .p { font: calc(14px * var(--ts)) system-ui, sans-serif; color: #f1e6cf; opacity: .85; margin-top: 4px }
-.dd-needs.flash { animation: dd-flash .9s ease-out }
 @keyframes dd-flash { 0%, 40% { border-color: #ffd98a; box-shadow: 0 0 0 3px rgba(255,217,138,.55) } }
-.dd-menu button.off { opacity: .42; cursor: not-allowed }
-.dd-req { margin-top: 14px; font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #e8c48a; opacity: .85 }
-.dd-req + .dd-foot { margin-top: 4px }
-.dd-demo .needs { font: 600 calc(15px * var(--ts)) system-ui, sans-serif; color: #e8c48a; margin-bottom: 4px }
-.dd-hud .dd-needbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(22,15,10,.82); border: 1px solid rgba(255,217,138,.55); font: 600 calc(13px * var(--ts)) system-ui, sans-serif; color: #ffd98a; text-align: center; max-width: min(86%, 460px); pointer-events: none }   /* (low and small: the round stays in view) */
 /* the title on a short screen (a phone on its side): it scrolls if it must, the name smaller, the notice tighter and the
    menu in two columns, every entry still a thumb's height */
 .dd-screen { overflow-y: auto; align-items: safe center; overscroll-behavior: contain }
@@ -1587,12 +1613,10 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-screen .col { max-width: min(660px, 88vw) }
   .dd-title { font-size: clamp(28px, 10vh, 60px) }
   .dd-tag { font-size: 15px; margin: 4px 0 10px }
-  .dd-needs { margin: 0 0 10px; padding: 6px 10px } .dd-needs .h { font-size: calc(15px * var(--ts)) } .dd-needs .p { font-size: calc(12px * var(--ts)); margin-top: 2px }
   .dd-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
   .dd-menu button { padding: 8px 12px; min-height: 40px }
-  .dd-req { margin-top: 8px } .dd-foot { margin-top: 6px }
+  .dd-foot { margin-top: 8px }
 }
-.dd-menu.viewonly button:not(.off) { order: -1 }   /* (touch alone: what a tap can open first, the entries that play after it, dimmed) */
 .dd-panel-foot .act, .dd-results .act { cursor: pointer; pointer-events: auto } .dd-panel-foot .act:hover span, .dd-results .act:hover { text-decoration: underline }
 /* the title on a laptop's screen (under 860 px tall): the same column, its spacing drawn in to the height, so a longer
    language's words still end above the bottom edge */
@@ -1601,8 +1625,15 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-tag { margin: 6px 0 14px }
   .dd-menu { gap: 4px }
   .dd-menu button { min-height: 40px; padding: 7px 14px }
-  .dd-req { margin-top: 10px } .dd-foot { margin-top: 4px }
-}</style>
+  .dd-foot { margin-top: 10px }
+}
+/* a touch screen (ui/touch.js, ui/hud.js touchFit): the prompts are buttons a thumb's height, above the touch buttons
+   (on its side) or beside them (upright); a weapon on the wheel is tapped */
+.dd-hud.touch .dd-prompt { pointer-events: auto; min-height: 44px; display: flex; align-items: center; white-space: normal; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-color: rgba(255,217,138,.55) }
+.dd-hud.touch .dd-prompt.on { background: rgba(255,255,255,.28) }
+.dd-hud.touch.tall .dd-prompts { left: auto; transform: none; flex-direction: column; align-items: flex-end }
+.dd-wedge { pointer-events: auto; min-height: 44px; cursor: pointer }
+@media (pointer: coarse) { .dd-menu button { min-height: 44px } }   /* (the title's entries a thumb's height on a phone, held either way) */</style>
 </head>
 <body>
 <div id="e3-boot" role="status" style="position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px;background:#160f0a"><span style="display:block;height:4px;max-width:440px;overflow:hidden;background:#ffffff14"><span style="display:block;width:30%;height:100%;background:#b5762a"></span></span></div>

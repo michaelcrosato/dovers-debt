@@ -5,8 +5,9 @@ the autumn of 1886: rustlers have taken the outfit's saddle horses, and a $200 n
 your mare Juniper across the Coldwater Basin, hunt, trade, fight, keep the camp's ledger, and choose how it ends.
 
 **Play:** open [`drovers-debt.html`](../drovers-debt.html), the whole game in one file, from disk; no server, no
-install. Keyboard and mouse or a controller (PlayStation buttons by default; Xbox's in Settings); on a DualSense the light
-bar shows how Jo is and R2 pushes back like the gun in her hand.
+install. Keyboard and mouse, a controller (PlayStation buttons by default; Xbox's in Settings), or a phone or tablet by
+touch: a thumb on the left walks or rides, one on the right turns the view, buttons in the corner for the rest and a tap
+on a prompt for what it says. On a DualSense the light bar shows how Jo is and R2 pushes back like the gun in her hand.
 
 | | |
 |---|---|

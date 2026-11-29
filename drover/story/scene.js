@@ -33,10 +33,12 @@ import { Foley } from '../audio/foley.js';
 import { snapshot, restore, placeOf, label } from './save.js';
 import { StoryChapter } from './chapter.js';
 import { openJournal } from '../ui/journal.js';
+import { TOUCH, TouchPad, storyTouch } from '../ui/touch.js';
 /** how long each everyday action plays on the body (seconds) */
 const ACT_LEN = { use: .8, eat: 1.6, pick: 1.2, pat: 1.5, brush: 2.1, feed: 1.9, loot: 1.2, stow: 1.3, greet: .9, antagonize: 1, skin: 1.6, chop: 2.4 };
 
 export function makeStory(game, ctx) {
+  const pad = new TouchPad(game, TOUCH.story);   // (a touch screen's buttons: ui/touch.js)
   const S = { players: [], horses: [], gunmen: [], world: null, couch: false, t: 0, combat: null, rnd: E.rng(7), ledger: new Ledger(), get purse() { return S.ledger.purse; }, get riders() { return S.players.map(p => p.rider); } };
   /** no gunman after her within 120 m (an autosave is not written in a fight) */
   S.safe = r => !S.gunmen.some(g => g.r.alive && (g.state === 'combat' || g.state === 'alert') && Math.hypot(g.r.x - r.x, g.r.y - r.y) < 120 * M);
@@ -164,7 +166,7 @@ export function makeStory(game, ctx) {
       if (S.chapter) S.chapter.remove(S.world); S.chapter = data.chapter === false ? null : new StoryChapter(S, game); S.met = new Set(['calder', 'sid', 'hattie', 'ruth', 'pete', 'mose']);   /* (Jo knows her own outfit: the journal names them from the start) */ S.dawn3 = false; S.chapterEnd = null;
       if (data.restore) restore(S, data.restore, S.world);
       else if (S.chapter) S.chapter.start();
-      S.checkpoint = snapshot(S); game.saves.canSave = !S.couch;
+      S.checkpoint = snapshot(S); game.saves.canSave = !S.couch; S.want = null; pad.reset();
       if (S.couch) game.allowJoin({ max: 2, onJoin: (input) => { if (S.players.length < 2) addPlayer(1, input); } });
     },
     exit() { game.saves.canSave = false; if (S.chapter) S.chapter.remove(S.world); if (S.journal) { S.journal.close(); S.journal = null; } if (S.enc) S.enc.remove(S.world); if (S.jobs) S.jobs.remove(S.world); if (S.camp) S.camp.remove(S.world); if (S.trade && S.trade.panel) S.trade.panel.close(); if (S.camp && S.camp.panel) S.camp.panel.close(); for (const p of S.players) { p.rider.remove(S.world); p.hud.show(false); } for (const g of S.gunmen) g.r.remove(S.world); if (S.town) S.town.remove(S.world); S.players = []; S.horses = []; S.gunmen = []; game.timeScale = 1; game.splitScreen(0); game.allowJoin(false); },
@@ -181,9 +183,10 @@ export function makeStory(game, ctx) {
         if (c.interact && ['openGate', 'handTom', 'freeTom', 'giveMeat'].includes(c.interact.verb) && S.chapter) S.chapter.act(p, c.interact);
         if (c.interact && ['payAmbush', 'dogReturn', 'dogRansom'].includes(c.interact.verb)) S.enc.act(p, c.interact);
         if (c.interact && ['takeBounty', 'deliverAlive', 'deliverDead', 'strongbox'].includes(c.interact.verb)) S.jobs.act(p, c.interact);
-        if (i === 0 && !ui && p.input.pressed('satchel') && r.alive) S.trade.openSatchel(p);
-        if (i === 0 && !ui && p.input.pressed('map') && r.alive) S.mapPanel = openMap(game, S, p, () => { S.mapPanel = null; });
-        if (i === 0 && !ui && p.input.pressed('journal') && r.alive) S.journal = openJournal(game, S, p, () => { S.journal = null; });
+        const want = i === 0 ? S.want : null; if (i === 0) S.want = null;   // (one the pause menu opens, on a touch screen: main.js)
+        if (i === 0 && !ui && (p.input.pressed('satchel') || want === 'satchel') && r.alive) S.trade.openSatchel(p);
+        if (i === 0 && !ui && (p.input.pressed('map') || want === 'map') && r.alive) S.mapPanel = openMap(game, S, p, () => { S.mapPanel = null; });
+        if (i === 0 && !ui && (p.input.pressed('journal') || want === 'journal') && r.alive) S.journal = openJournal(game, S, p, () => { S.journal = null; });
         if (i === 0 && ((S.exploreT = (S.exploreT || 0) - dt) <= 0)) { S.exploreT = .5; explore(S, r.x / M, r.y / M); }   // (the land she sees and the places she finds: the map's fog)
         if (c.interact && c.interact.verb === 'payBounty') { const paid = S.law.L.pay(c.interact.region, S.purse); if (paid) { S.ledger.spend(paid, 'bounty'); S.standing.deed('payBounty', S.clock.day); p.note = 'note.bounty_paid'; p.noteVals = { dollars: paid }; } else { p.note = 'note.bounty_short'; p.noteVals = { dollars: S.law.L.bounty.town }; } p.noteT = 3; }
         if (c.talk && i === 0 && c.talk.who.enc) S.enc.talk(p, c.talk.verb, c.talk.who);
@@ -208,6 +211,7 @@ export function makeStory(game, ctx) {
         p.noteT = Math.max(0, (p.noteT || 0) - dt);
         r.reserves.tick(dt, dt / 50);
         if (!r.alive && !p.deadT) p.deadT = 3.2; if (p.deadT && (p.deadT -= dt) <= 0) { p.deadT = 0; if (i === 0) S.retry(); else r.revive(); }   // (Jo: back to the checkpoint; Wes gets up)
+        if (i === 0) storyTouch(pad, p, S, ui || !!(S.trade.panel || S.camp.panel || S.mapPanel || S.journal || (S.chapter && S.chapter.panel)));   // (the buttons that do something now; none over a panel)
         if (i === 0 && r.alive) { const pl = placeOf(r.x, r.y); if (pl !== S.inPlace) { S.inPlace = pl; if (pl) { S.lastPlace = pl; if (S.safe(r)) S.autosave('arrive'); } } }   // (arriving at a named place: an autosave, when no one is shooting)
       });
       for (const g of S.gunmen) g.step(dt, { world: w, combat: S.combat, foes: () => S.players.map(p => p.rider), onShot, melee });
@@ -269,6 +273,7 @@ export function makeStory(game, ctx) {
     const tg = S.chapter && S.chapter.targets ? S.chapter.targets() : [];   // (the objective's people: named over their heads when near, and marked on the radar)
     { const w = S.world, k = h.el.clientWidth / (game.W || 1), foc = p.ctl.focusP; h.markTags(S.players.length === 1 && w.project ? tg.filter(q => q !== foc && Math.hypot(q.x - r.x, q.y - r.y) < 30 * M).map(q => { const a = w.project(q.x, q.y, (q.z || 0) + (q.sitting ? 22 : 32)); return a ? { text: T(q.name), at: [a[0] * k, a[1] * k] } : null; }).filter(Boolean) : []); }
     h.radarDots(r, p.cam.yaw, S.players.filter(o => o !== p).map(o => ({ x: o.rider.x, y: o.rider.y, kind: 'ally' })).concat(r.horse && !r.riding ? [{ x: r.horse.x, y: r.horse.y, kind: 'horse' }] : [], p.waypoint ? [{ x: p.waypoint[0], y: p.waypoint[1], kind: 'goal' }] : [], tg.map(q => ({ x: q.x, y: q.y, kind: 'goal' })), foes));
+    h.touchFit(S.players.length === 1 && p.input === game.input ? p.input : null);   // (a touch screen: the prompts are buttons, clear of the touch buttons)
     h.setPrompts(r.ads && !p.ctl.focus ? [] : p.ctl.prompts);   // (down the sights the prompts give way to the target)
     h.weapon(T('weapon.' + A.cur), W.ammo ? T('hud.ammo', { mag: A.mag[A.cur] ?? 0, more: A.ammo[W.ammo] ?? 0 }) : '', r.drawn || r.ads);
     h.aim(r.ads && r.alive, !!(p.aimHit && p.aimHit.who && p.aimHit.who.alive !== false && p.aimHit.who.team !== 'player'), A.spreadK());

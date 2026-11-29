@@ -24,8 +24,12 @@ export class Player {
   /** one step: ctx = { world, combat, live, mouse (true: this player owns the mouse), mp, hour } */
   step(dt, ctx) {
     const g = this.game, r = this.rider, I = this.input, realDt = dt / Math.max(.05, g.timeScale || 1), w = ctx.world;
-    // the wheel: held open, pointed, let go to take
-    const wheelHeld = ctx.live !== false && r.alive && I.down('wheel');
+    // the wheel: held open, pointed, let go to take; by touch a tap opens it, and a tap on a weapon (or WEAPON again) takes it
+    const tapWheel = I === g.input && I.lastDevice === 'touch';
+    if (!tapWheel || ctx.live === false || !r.alive) this.wheelOn = false;
+    else if (this.wheel.tapped) { this.wheel.tapped = false; this.wheelOn = false; }
+    else if (I.pressed('wheel')) this.wheelOn = !this.wheel.isOpen;
+    const wheelHeld = ctx.live !== false && r.alive && (tapWheel ? !!this.wheelOn : I.down('wheel'));
     if (wheelHeld && !this.wheel.isOpen) this.wheel.open(this.arms.carried().map(id => ({ id, name: T('weapon.' + id), sub: WEAPONS[id].ammo ? T('hud.ammo', { mag: this.arms.mag[id] ?? 0, more: this.arms.ammo[WEAPONS[id].ammo] ?? 0 }) : '' })), this.arms.cur);
     if (!wheelHeld && this.wheel.isOpen) { const id = this.wheel.close(); if (id) this.arms.equip(id); }
     this.slow.wheel = this.wheel.isOpen && !this.mp ? .3 : 1;
@@ -85,9 +89,10 @@ export class Player {
     const hit = hits && hits.find(h => h.who && h.who !== this.rider), kill = hits && hits.some(h => h.who && h.who !== this.rider && h.who.alive === false);
     if (hit) { this.hud.hitMark(kill); g.audio.sfx(kill ? 'kill_mark' : 'tick'); } if (kill && !this.mp) g.freeze(.06);   // (the marker heard as well as seen)
   }
-  /** aim assist on a gamepad (the setting): slow over a target; standard nudges toward one within 3° */
+  /** aim assist on a gamepad (the setting): slow over a target; standard nudges toward one within 3°. By touch the
+   *  engine's Touch assists (Settings, Touch) give the standard one */
   assist(dt, ctx) {
-    const I = this.input, mode = this.game.settings.aimAssist || 'standard'; if (I.lastDevice !== 'gamepad' || mode === 'off' || !this.rider.ads || !ctx.combat) return;
+    const I = this.input, pad = I.lastDevice === 'gamepad', mode = pad ? this.game.settings.aimAssist || 'standard' : I.assist ? 'standard' : 'off'; if (mode === 'off' || !this.rider.ads || !ctx.combat) { this.ctl.sense = 1; return; }
     const h = this.aimHit; if (h && h.who && mode === 'light') { this.ctl.sense = .55; return; } this.ctl.sense = 1;
     if (mode !== 'standard') return;
     let best = null, bd = .052;
