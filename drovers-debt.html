@@ -499,7 +499,7 @@
 <meta name="hub:type" content="Game">
 <meta name="hub:genre" content="Adventure">
 <meta name="hub:tags" content="open world, third-person, story, gamepad, co-op">
-<meta name="hub:controls" content="WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q to use Hush; Tab to open the wheel; gamepad to play">
+<meta name="hub:controls" content="WASD to move; mouse to aim; click to fire; right click to focus; E to use or mount; Shift to sprint; Q for Hush; Tab for the wheel; gamepad to play or join">
 <meta name="hub:model" content="Claude Opus 5.5">
 <meta name="hub:effort" content="xhigh">
 <meta name="hub:harness" content="Claude Code">
@@ -507,10 +507,12 @@
 <meta name="hub:source" content="Red Dead Redemption 2">
 <meta name="hub:series" content="Red Dead Redemption">
 <meta name="hub:players" content="1-2">
+<meta name="hub:multiplayer" content="parallel 1-4, split-screen co-op 2">
+<meta name="hub:dualsense" content="haptics, touchpad">
 <meta name="hub:session-players" content="1-4">
 <meta name="hub:session-mode" content="parallel">
 <meta name="hub:session-goal" content="Earn the most dollars for the outfit in six minutes">
-<meta name="hub:session-howto" content="WASD/stick move · mouse/stick aim · click/R2 fire · E/△ use · Q/R3 Hush">
+<meta name="hub:session-howto" content="WASD or left stick to move; click or R2 to fire; E or Triangle to use">
 <meta name="hub:session-minutes" content="6">
 <script type="application/json" id="game-lines">
 {
@@ -56472,6 +56474,25 @@ var TAU2 = Math.PI * 2;
 var PI2 = Math.PI;
 var M4 = 16;
 var T5 = (id3, v4) => E5.t(id3, v4);
+var MOVES = /* @__PURE__ */ new Set(["mvUp", "mvDown", "mvLeft", "mvRight"]);
+var engineControl = E5.lang.control.bind(E5.lang);
+var keysOf = null;
+E5.lang.control = (a4) => {
+  const I4 = keysOf || E5.current && E5.current.input;
+  if (I4 && MOVES.has(a4) && I4.lastDevice === "gamepad" && I4.moveLabel) return I4.moveLabel();
+  if (!keysOf) return engineControl(a4);
+  if (a4 === "move" && I4.map && !I4.map.move && I4.moveLabel) return I4.moveLabel();
+  return I4.map && I4.map[a4] && I4.label(a4) || engineControl(a4);
+};
+var withKeys = (input, fn4) => {
+  const was = keysOf;
+  keysOf = input || null;
+  try {
+    return fn4();
+  } finally {
+    keysOf = was;
+  }
+};
 var angDiff = (a4, b4) => {
   let d4 = (b4 - a4) % TAU2;
   if (d4 > PI2) d4 -= TAU2;
@@ -67179,6 +67200,9 @@ function makeStory(game2, ctx2) {
     }
   };
   function setHud(p4) {
+    withKeys(p4.input, () => hudOf(p4));
+  }
+  function hudOf(p4) {
     const h4 = p4.hud, r4 = p4.rider, A4 = p4.arms, W4 = WEAPONS[A4.cur];
     {
       const f4 = p4.ctl.focusP || p4.ctl.focus, w4 = S4.world, g4 = game2, k4 = h4.el.clientWidth / (g4.W || 1);
