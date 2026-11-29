@@ -3,7 +3,7 @@
 // and pick; every word is a line. On a device with touch alone (ui/devices.js) the entries that play are shown but
 // can't be picked, the notice that the game needs a gamepad, or a keyboard and mouse, stands under the name, and
 // "Watch a demo", Settings and Credits are what a tap opens.
-import { E, T } from '../core.js';
+import { E, T, VERSION } from '../core.js';
 import { el, setText } from './hud.js';
 import { Panel } from './panel.js';
 
@@ -33,7 +33,7 @@ export class Title {
     this.foot = el('div', 'dd-foot', col);
     this.i = 0; this.viewOnly = false;
   }
-  show(on) { this.el.hidden = !on; if (on) { this.mark(); setText(this.foot, T('title.foot', { version: E.version })); } }
+  show(on) { this.el.hidden = !on; if (on) { this.mark(); setText(this.foot, T('title.foot', { version: VERSION })); } }
   mark() { this.items.forEach((e, k) => e.b.classList.toggle('on', k === this.i)); }
   /** a device with touch alone (or no longer): the entries that play shown but off, the notice up, the focus off them */
   setViewOnly(v) {

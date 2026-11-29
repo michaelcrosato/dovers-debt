@@ -3,6 +3,9 @@ export const E = globalThis.My3D2dge, W3 = E.World3D;
 export const { clamp, lerp, approach } = E;
 export const TAU = Math.PI * 2, PI = Math.PI, M = 16;   // 16 engine units a metre
 export const T = (id, v) => E.t(id, v);
+/** the game's own version, the one package.json holds (tests/unit/version.test.mjs keeps them the same); the engine's is
+ *  E.version */
+export const VERSION = '0.94.0';
 /** whose keys a line's {key:action} names: the player whose view is being drawn (couch co-op: player 2's own controller),
  *  else the game's input, through the engine's hook for it (E.lang.control: "set it to a function of your own"). The moves
  *  the stick makes on a controller (mvUp, mvDown, mvLeft, mvRight have no button) are the stick there (52in1's settings
