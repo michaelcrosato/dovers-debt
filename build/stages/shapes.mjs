@@ -1,5 +1,7 @@
 // shapes: the picture reaches every edge at four window shapes (16:9, 21:9, 4:3, a phone upright), at the title and in
-// play, with no console error (Catalogue v1, "The whole window")
+// play, with no console error (Catalogue v1, "The whole window"); and couch co-op at each shape, two views, one each
+// (52in1's Catalogue v1, Playing together, On one device: "a split screen gives each player a view of their own at
+// every window shape"), player 2 joining on a (fake) controller with Start
 import { readFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { session, open, scene } from '../../tests/browser/lib.mjs';
@@ -25,6 +27,24 @@ export default async ({ ROOT, quick }) => {
       if (!good) { ok = false; echo.push(`${e.edition} ${w}x${h}: title ${t} play ${s} ${p.errors.slice(0, 2).join(' | ')}`); }
       await p.close();
     }
+    const FAKEPAD = readFileSync(path.join(ROOT, 'tests/browser/fakepad.js'), 'utf8'), story0 = eds.find(x => x.edition === 'story');
+    for (const [w, h] of SHAPES) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } }); await ctx.addInitScript(FAKEPAD);
+      const tab = await ctx.newPage(), errors = []; tab.on('pageerror', x => errors.push(x.message)); tab.on('console', m => m.type() === 'error' && errors.push(m.text()));
+      await tab.goto(`${url}/games/${story0.folder}/index.html`); await scene(tab, 'title');
+      await tab.evaluate(() => __drover.game.go('story', { couch: true })); await scene(tab, 'story'); await tab.waitForTimeout(1500);
+      await tab.evaluate(() => window.__pad(1, { buttons: { 9: 1 } })); await tab.waitForTimeout(600);   // (Start held until a frame has read it)
+      await tab.waitForFunction(() => __drover.story.riders.length > 1, null, { timeout: 15000 }).catch(() => {});
+      await tab.evaluate(() => window.__pad(1, {})); await tab.waitForTimeout(1500);
+      const v = await tab.evaluate(() => { const g = __drover.game; return { riders: __drover.story.riders.length, W: g.W, H: g.H, vps: (g.viewports || []).map(p => [p.x, p.y, p.w, p.h]) }; });
+      const inside = v.vps.every(([x, y, vw, vh]) => vw > 0 && vh > 0 && x >= 0 && y >= 0 && x + vw <= v.W + 1 && y + vh <= v.H + 1);
+      const [a, b] = v.vps, apart = v.vps.length === 2 && (a[0] + a[2] <= b[0] || b[0] + b[2] <= a[0] || a[1] + a[3] <= b[1] || b[1] + b[3] <= a[1]);
+      const share = v.vps.map(([, , vw, vh]) => vw * vh / (v.W * v.H)), good = v.riders === 2 && v.vps.length === 2 && inside && apart && share.every(s => s > .4) && !errors.length;
+      if (!good) ok = false;
+      await tab.screenshot({ path: path.join(out, `${w}x${h}-couch.png`) });
+      echo.push(`couch ${w}x${h}: ${v.riders} riders, ${v.vps.length} views (${v.vps.map(q => q[2] + 'x' + q[3]).join(' and ')} of ${v.W}x${v.H})${good ? '' : ' FAIL'}, ${errors.length ? 'errors: ' + errors[0] : 'no errors'}`);
+      await ctx.close();
+    }
     // a device with touch alone (a phone, emulated, on end and on its side): no touch controls and not the engine's notice;
     // the game's own notice; the entries that play dimmed and refused; what a tap can open first and on the screen; the
     // demo with its banner for touch; a tap back to the title; a key, and every entry is back
@@ -45,5 +65,5 @@ export default async ({ ROOT, quick }) => {
       await ctx.close();
     }
   });
-  return { status: ok ? 'PASS' : 'FAIL', detail: `${SHAPES.map(s => s.join('x')).join(', ')}: picture to every edge, the journal whole at each, ${ok ? 0 : 'some'} console errors${quick ? ' (story edition)' : ' (4 editions)'}; a phone with touch alone shown the game, not handed it`, echo };
+  return { status: ok ? 'PASS' : 'FAIL', detail: `${SHAPES.map(s => s.join('x')).join(', ')}: picture to every edge, the journal whole at each, couch co-op two views at each, ${ok ? 0 : 'some'} console errors${quick ? ' (story edition)' : ' (4 editions)'}; a phone with touch alone shown the game, not handed it`, echo };
 };
