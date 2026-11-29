@@ -68671,7 +68671,7 @@ var moment_default = {
   },
   goal(st3, r4) {
     const m4 = cfg(st3);
-    if (m4.posts) return P7[st3.next] || null;
+    if (m4.posts) return st3.next <= m4.from + m4.posts ? P7[st3.next] : null;
     const g4 = !m4.hunt && gunmen(st3).find((o4) => o4.alive);
     return g4 ? [g4.x, g4.y] : null;
   },

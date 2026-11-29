@@ -1,202 +1,34 @@
-VERIFY SUMMARY  2026-11-28T23:00:50Z  9a3c3a8+dirty
-[PASS] unit       56 of 56 tests (sim rules)
-[PASS] systems    S1–S15 in-page proofs
-             PASS S1: 12 checks
-                ✓ speeds walk/jog/sprint/crouch 28/60/105/22
-                ✓ turn begins within 1 step (0.1167 rad)
-                ✓ vault a 1.06 m rail: vault, ends past it
-                ✓ mantle a 2.1 m ledge: mantle, up 35
-                ✓ fists 12, knife 35
-                ✓ loot: searched, purse +3.50
-                ✓ tie a surrendered man (hold 1.2 s): tied
-                ✓ carry him (walk 22)
-                ✓ put him on the horse: stowed
-                ✓ soft cover (crouched behind a 1 m wall, a gunman at his post 12 m off, 120 s): in cover true (open false); of the shots that reached her, 8 of 11 did harm behind the wall, 16 of 16 in the open (42 and 42 shots)
-                ✓ knife takedown from behind: down; the other man idle
-                ✓ mount and get down
-             PASS S2: 16 checks
-                ✓ gaits walk/trot/canter/gallop 29/64/112/200
-                ✓ turn 159°/s at a walk, 60°/s at a gallop
-                ✓ bond: rear false→true at level 2; skid false→true at level 3
-                ✓ drift at level 4 turns 1.80× faster
-                ✓ spook at level 1: true, at level 4: false
-                ✓ whistle at 100 m: comes true, arrives true; at 200 m: ignored true
-                ✓ follow: 8.5 m behind after walking off
-                ✓ brush +15, again soon 0, after 2 h +15
-                ✓ gallop drains 4.0 wind a second
-                ✓ auto-ride: 37 m nearer the waypoint in 8 s, hands off, along the road
-                ✓ auto-ride with the waypoint behind her: turned and 42 m nearer in 10 s; slowest 0 (never backing)
-                ✓ getting down: a tenth-second press: riding true → false, leading false; then a 1.2 s press beside her takes the reins (its own meaning): riding false, leading true
-                ✓ lead: on the reins; she follows 2.2 m behind, Jo at a walk (28)
-                ✓ let go: yes
-                ✓ calm: fright 0.0, bond +8
-                ✓ creek 1.60 m deep: bond 2 stops 5.8 m short; spur held: 4.8 m past; bond 3: 4.8 m past
-             PASS S3: 7 checks
-                ✓ zones head/chest/limb 100/48/24
-                ✓ revolver: 6 shots in 2 s (rate 3/s, magazine 6)
-                ✓ reload round by round: 6 in, 18 left
-                ✓ spread from the hip ×6.3 the aimed
-                ✓ condition after 120 shots 0.52, oiled 1
-                ✓ wheel: time ×0.3 while open; took repeater
-                ✓ bow: drawn and loosed, the target hit for 42
-             PASS S4: 3 checks
-                ✓ Hush: time ×0.35, 2 painted by sweep, both hit after release (2), nerve −9.8 in 0.40 s real
-                ✓ rank 2: fire paints (0→1)
-                ✓ multiplayer Hush: time ×1, spread ×0.25
-             PASS S5: 4 checks
-                ✓ health ring refills toward its core (48.8), slowly from a low core (42.2)
-                ✓ beans: core 50→70; tonic: ring 120 (fortified); sleep: all full
-                ✓ the horse has its own health and wind (100/100)
-                ✓ rings on the HUD: three, and the horse's two
-             PASS S14: 6 checks
-                ✓ the prompt beside Juniper reads the player's key: "E"; rebound to U (null): "U"; back: "E"
-                ✓ a pad pressed (device gamepad): the prompt reads "△", the pad's own button for use
-                ✓ the satchel by the pad: opened true (d-pad left), the cursor 0 → 1 (d-pad down), confirm acted true, cancel closed it true
-                ✓ the map: open true, found places [Three Cottonwoods], the first picked: waypoint camp; the map shut true; the radar's goal dot true
-                ✓ the journal (J): open true; it reads the objective "Greet Hattie, Sid and Amos Calder: aim at them with L2, then △ (0 of 3)" and the ledger line: true; closed true
-                ✓ text size: the objective at 17.0 px, "largest" 25.5 px
-             PASS S6: 5 checks
-                ✓ greetings through focus: +0.2, +0.1, +0.05, +0, +0.025, +0.0125 (the day: +0.388); Martha again: +0.00 ("talk.again")
-                ✓ two hundred more greetings the same day: the day's total +0.400000 (a series 0.2 × 0.5ⁿ⁻¹: never more than 0.4 a day, it cannot be farmed)
-                ✓ deeds: rob -2, wasteful kill -0.5, firewood 0.25 then 0 the same day, a bounty paid 0, $45 donated +1 (capped at +1)
-                ✓ beans at the Mercantile: $0.66 at Standing +6, $0.84 at −6 (×0.88 and ×1.12 of design §8's $0.75)
-                ✓ by band: Otis "talk.greet.friendly.high" at +4, "talk.greet.friendly.low" at −4; Sid "talk.camp.sid.high" / "talk.camp.sid.low"
-             PASS S7: 7 checks
-                ✓ focus on Ade (12 m, no gun): Greet Ade Okafor | Antagonize
-                ✓ with a gun drawn: Greet Ade Okafor | Antagonize | Rob Ade Okafor
-                ✓ antagonize Wade (ornery): squares up true; the prompt becomes "Talk Wade Coyle down"; Defuse: fight over true ("talk.defused")
-                ✓ antagonize Fen (coward): runs true
-                ✓ Nell remembers: antagonized "talk.antag.friendly", then a greeting "talk.after_antag"; the next day "talk.greet.friendly.mid"
-                ✓ bumped Otis: "talk.bump"; a greeting within 3 s: "talk.apology_ok", held against her 0
-                ✓ bumped Tomas and walked on: it counts after 3 s (held against her 1)
-             PASS S8: 10 checks
-                ✓ robbed Martha at gunpoint (talk.robbed): Standing -2.0; a witness runs to report (Martha Hollis, 12 s)
-                ✓ not stopped: wanted in town (stop), bounty $40; 2 lawmen ride out
-                ✓ lawmen within 30 m after 4.5 s (arrest,arrest): "talk.hands_up"; prompt Hands up
-                ✓ surrendered: 07:00 day 2, paid $36 of the $40 (her purse held $36), wanted false, bounty $0
-                ✓ a witness held at gunpoint (1.0 s): stopped true, wanted false
-                ✓ masked (the bandana): wanted true, bounty $0
-                ✓ out of the 250 m zone and unseen: the search given up after 31 s ("note.lost_law"), wanted false
-                ✓ a punch reported: bounty $5, level -; at the post counter "Pay your bounty ($5)": paid $5, Standing 0.00, wanted false
-                ✓ murder (Cal shot dead true, before witnesses): wanted level shoot, bounty $50, the lawmen combat,combat
-                ✓ knocked Jesse with the horse and stopped: "talk.knock_ok", Standing 0, reports 0; rode on: Standing -1, reported true
-             PASS S9: 11 checks
-                ✓ by day on the grass: 6 pronghorn (herds), 1 rabbits, 1 coyotes
-                ✓ a herd of 6; standing at 60 m a pronghorn runs; crouched at 45 m it grazes on
-                ✓ prints on the ground: 106 (57 from the last 5 s); the oldest is 9 s old (they last 180 s)
-                ✓ Sign held: "Pronghorn ★☆☆"
-                ✓ grades: pronghorn, repeater, heart: 1★ (quality 1); pronghorn, revolver, haunch: 1★ (q 1); rabbit, shotgun: 1★ (q 3)
-                ✓ carrion birds over the carcasses: 3 carcasses, 9 birds drawn
-                ✓ skinning ("Lift the carcass · hold to skin", held): 1.52 s; pelt on Juniper ["pronghorn1"], raw meat 3
-                ✓ carry the second carcass ("Lift the carcass · hold to skin"): carried true, at most a walk (22); stowed on Juniper true
-                ✓ at Okafor's: Raw meat ×3 $1.00; Pronghorn pelt ★☆☆ $3.00; Pronghorn carcass $6.00; sold the 1★ pelt and the 1★ carcass for $9.00 (shown $9.00; design §8: $9), hunt money $9.00; left on Juniper: 0 pelts, a load false
-                ✓ a kill left unskinned, ridden away from: Standing -0.50
-                ✓ night near the rim: 3 wolves (attack,attack,attack); bites taken: 98 health
-             PASS S10: 9 checks
-                ✓ at the wagon "Open the ledger": In the tin $12.00 · Owed $200 · Short $188.00
-                ✓ gave $1 (the tin $13), then $5: the tin $18, Standing +0.25; shares {"honest":18,"hard":0,"stolen":0,"bought":0}
-                ✓ the HUD keeps the debt in view: "In the tin $18 · Owed $200 · Short $182"
-                ✓ meat ×4 into the tin: +$2.00; a 3★ pronghorn pelt: +$9.60 (80 % of $12)
-                ✓ upgrades from the tin: provisions,medicine,tack ($60 out of the tin); fast travel rows 3
-                ✓ the next morning: Sid's jerky +1, Ruth's tonic +1; saddlebags hold 4 pelts
-                ✓ stew ("Eat a bowl of stew"): health core 40 → 99.9939999999998; then "The stew pot (more tomorrow)"
-                ✓ the chore ("Chop firewood"): Standing +0.25; then no more today
-                ✓ slept until 18:00 (day 2 → 2); wind 100; autosave "sleep"
-             PASS S11: 10 checks
-                ✓ five counters (design §8), each one screen of two columns (buy | sell): {"store":"2:12","gunsmith":"2:8","butcher":"2:0","livery":"2:3","saloon":"2:3"}
-                ✓ bought beans: $0.75, beans 1 → 2
-                ✓ sold a bunch of sage on the same screen: +$0.25 (design §8: herbs $0.25), sage 1
-                ✓ services: cleaning $1 (repeater 1), stew $0.75 (health core 90), Wade's brushing $0 (bond +15)
-                ✓ a stack holds 10; with the pouch ($8) 15
-                ✓ pistol cartridges: 40 → 48 (the cap 48); again: "No room for it"
-                ✓ at the fire ("Eat a bowl of stew · hold to cook your meat", held): sage meat 1, meat 1, raw 0; the stew still waits (true)
-                ✓ a mint clump by the creek ("Pick the Mint"): +1 mint; picked, it offers nothing (true); the next day "Pick the Mint"
-                ✓ from the satchel: gun oil → the revolver's condition 0.4 → 1; the bandana → masked true
-                ✓ "Ask Martha Hollis for work": four crates from the depot to the store: +$8 work money
-             PASS S12: 8 checks
-                ✓ a day is 20 minutes: one real minute moves the clock 1.20 h (08:00 → 09:12)
-                ✓ phases and skies: dawn=dawn #273962, day=day #4682d4, golden=golden #4e70b1, dusk=dusk #313f72, night=night #0b1630
-                ✓ rain: day 1 at 7.25 h it rains (the rain layer 0.78); a dry noon 0.00
-                ✓ Martha's day plan: at 09:12 out at the store (1 m from its door); at 21:00 inside at home2
-                ✓ the Mercantile at noon "Shop at Hollis Mercantile", at 22:00 "Hollis Mercantile: closed (opens 07:00)"
-                ✓ street lamps: 12:00 false, 19:30 true, 23:00 true, 05:00 true
-                ✓ the clock jumped 05:00 → 10:00: 13 townsfolk out, 13 of them already at their places (their doors, the marshal on the street)
-                ✓ sleeping at 15:00, chose dawn: woke 06:00 on day 2
-             PASS S13: 20 checks
-                ✓ the director, riding on the main road: an encounter after 2 rolls (prisoner)
-                ✓ stranded · help: help — "Give A stranded rider a tonic": Standing +1, a tonic given (0 left), $5 paid in town ("note.stranded_paid")
-                ✓ stranded · exploit: exploit — robbed: +$6 (found), Standing -2
-                ✓ stranded · leave: leave — rode on
-                ✓ ambush · fight: fight — the call at 30 m (demand true, arrest,arrest); after the fight: down, down
-                ✓ ambush · pay: pay — "Hand over your money": paid $4, they run (flee,flee)
-                ✓ ambush · escape: escape — rode clear of them
-                ✓ ambush · seen from afar: call — in sight at 130 m for 3 s: idle; at 26 m the call (arrest,arrest)
-                ✓ snakebite · help: help — +$3, Standing +1
-                ✓ snakebite · exploit: exploit — sold the tonic for $8
-                ✓ snakebite · leave: leave — rode on
-                ✓ prisoner · help: help — escorted 45 s: +$5 (bounty), Standing +1
-                ✓ prisoner · exploit: exploit — cut loose: +$10; the deputy combat
-                ✓ prisoner · leave: leave — rode on
-                ✓ dog · help: help — called (true); at the Mercantile "Give Martha her boy's dog · hold to ask more": +$4, Standing +1
-                ✓ dog · exploit: exploit — held out for $8
-                ✓ dog · leave: leave — left it where it was
-                ✓ hunter · help: help — +2 raw meat
-                ✓ hunter · exploit: exploit — a pelt to Juniper (1)
-                ✓ hunter · leave: leave — rode on
-             PASS S13b: 5 checks
-                ✓ the poster ("Take the bounty on Cyrus Pell"): taken true; Cyrus Pell at the windmill, hurt: surrender; tied true; "Pick up" true; on Juniper true; at the marshal "Hand Cyrus Pell to the marshal ($40)": +$40 (bounty $40), Standing +1
-                ✓ dead: alive false; "Lift the body" true; on Juniper true; "Hand over Cyrus Pell's body ($20)": +$20 (bounty_dead $20)
-                ✓ a peaceful visit 11 m from the guards for 8 s and a shot at the sky: their states patrol; the warning "job.guard.warn"; then one shot: combat,combat,combat
-                ✓ the line camp: 3 guards; "Break open the strongbox": +$120 (robbery true), Standing -3; the guards combat,combat,combat; reported: wanted true, bounty $40
-                ✓ masked: Standing -3 all the same; wanted true, bounty $0
-             PASS S15: 6 checks
-                ✓ the save screen's slots: auto,0,1,2; saving allowed in the Story: true
-                ✓ rode to Bitter Ford: autosave "Bitter Ford", day 1
-                ✓ loaded slot 3 in 8 ms: at 930,860 (saved 930,860), purse $13 ($13), apples 3, Standing 1.25, bond 150, 14:00 (14:00)
-                ✓ fell (dead true); after 3.2 s on the ground she is back at the checkpoint 930,860 (930,860) with $13; the restart itself took 0.3 ms
-                ✓ slept: autosave "Three Cottonwoods", day 2 (sleep)
-                ✓ assists (aimAssist, sprintMode, autoRide, textSize, safeMarks): text ×1.5; colour-safe markers true; run as a toggle: jog 60 → run 105 without holding, stops with her (60); auto-ride off false, on true
-[PASS] story      the story bot, twice: both endings reached in both runs true; the state hash repeats true
-             run 1: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:19); m3 → m4.sentinel (day 2 12:28); m4 → m5.drive (day 2 21:14); m5 → m5.choose (day 3 07:34); played 2535 s; retries 1; page errors 0
-                ending A: ended true (A; the largest share bought; sold, 4 horses sold); the closing panel true; chapter over true; state hash 3f2521cb
-                ending B: ended true (B; the largest share honest; sold, 8 horses sold); the closing panel true; chapter over true; state hash c929e1a
-             run 2: m1 → m2.ride (day 1 07:35); m2 → m3.sid (day 1 11:19); m3 → m4.sentinel (day 2 12:28); m4 → m5.drive (day 2 21:14); m5 → m5.choose (day 3 07:34); played 2535 s; retries 1; page errors 0
-                ending A: ended true (A; the largest share bought; sold, 4 horses sold); the closing panel true; chapter over true; state hash 3f2521cb
-                ending B: ended true (B; the largest share honest; sold, 8 horses sold); the closing panel true; chapter over true; state hash c929e1a
-             the state hash repeats: true (A 3f2521cb / 3f2521cb, B c929e1a / c929e1a)
-                run 1 m1: m2.ride (day 1 07:35, 70 s)  
-                run 1 m2: m3.sid (day 1 11:19, 257 s)  
-                run 1 m3: m4.sentinel (day 2 12:28, 1514 s)  hunt try 0: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 166 m idle; retries 0; wolves 0 ; hunt try 1: pronghorn alive flee at 276 m; Jo hp 100 alive true; horse 428 m idle; retries 0; wolves 0 ; hunt try 2: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 58 m idle; retries 0; wolves 0 ; hunt try 3: pronghorn alive flee at 446 m; Jo hp 100 alive true; horse 73 m idle; retries 0; wolves 0 ; hunt try 4: pronghorn down chest at 41 m; Jo hp 100 alive true; horse 37 m idle; retries 0; wolves 0
-                run 1 m4: m5.drive (day 2 21:14, 1960 s)  rode to 766,560 in 118 s SHORT at 781,579 riding true (horse speed 76, fright 0.0; nudges 13; waypoint 1600,470; Jo hp 100) ;   take, attempt 0: taken true, defenders able 0, Jo hp 100, retries 0
-                run 1 m5: m5.choose (day 3 07:34, 2535 s)  home: not the objective now (m5.choose) ;   drive, attempt 0: horses home 0, ford held false, retries 1, Tom on Juniper true ; drive: not the objective now (m5.choose) ; ford: not the objective now (m5.choose) ; home: not the objective now (m5.choose) ;   drive, attempt 1: horses home 0, ford held false, retries 1, Tom on Juniper true
-                run 2 m1: m2.ride (day 1 07:35, 70 s)  
-                run 2 m2: m3.sid (day 1 11:19, 257 s)  
-                run 2 m3: m4.sentinel (day 2 12:28, 1514 s)  hunt try 0: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 166 m idle; retries 0; wolves 0 ; hunt try 1: pronghorn alive flee at 276 m; Jo hp 100 alive true; horse 428 m idle; retries 0; wolves 0 ; hunt try 2: pronghorn alive flee at 53 m; Jo hp 100 alive true; horse 58 m idle; retries 0; wolves 0 ; hunt try 3: pronghorn alive flee at 446 m; Jo hp 100 alive true; horse 73 m idle; retries 0; wolves 0 ; hunt try 4: pronghorn down chest at 41 m; Jo hp 100 alive true; horse 37 m idle; retries 0; wolves 0
-                run 2 m4: m5.drive (day 2 21:14, 1960 s)  rode to 766,560 in 118 s SHORT at 781,579 riding true (horse speed 76, fright 0.0; nudges 13; waypoint 1600,470; Jo hp 100) ;   take, attempt 0: taken true, defenders able 0, Jo hp 100, retries 0
-                run 2 m5: m5.choose (day 3 07:34, 2535 s)  home: not the objective now (m5.choose) ;   drive, attempt 0: horses home 0, ford held false, retries 1, Tom on Juniper true ; drive: not the objective now (m5.choose) ; ford: not the objective now (m5.choose) ; home: not the objective now (m5.choose) ;   drive, attempt 1: horses home 0, ford held false, retries 1, Tom on Juniper true
-[PASS] modes      Bounty Board, Mail Run, Posse, Showdown bots finish alone; couch split screen runs with a fake second pad; the attract mode
-             bounty: results after 360 s of game time (30 s real); {"0":0}
-             mail: results after 240 s of game time (25 s real); each rider's finish (s into the round; the idle local rider 0 does not ride): {"0":null,"1":153.2,"2":147.1,"3":148.5}
-             posse: results after 180 s of game time (16 s real); {"home":8,"lost":3,"won":true}
+VERIFY SUMMARY  2026-11-29T02:12:59Z  3b83834
+[PASS] modes      Bounty Board, Mail Run, Posse, Showdown bots finish alone; couch split screen runs with a fake second pad; the attract mode; five moments each cleared by playing and the gunfights lost by not
+             bounty: results after 360 s of game time (27 s real); {"0":0}
+             mail: results after 240 s of game time (24 s real); each rider's finish (s into the round; the idle local rider 0 does not ride): {"0":null,"1":153.2,"2":147.1,"3":148.5}
+             posse: results after 180 s of game time (15 s real); {"home":8,"lost":3,"won":true}
              showdown: results after 300 s of game time (29 s real); {"0":0,"1":19,"2":38,"3":73}
-             couch: joined {"riders":2,"viewports":2,"cams":2}; the second pad's rider went 65 m; after unplug {"riders":1,"viewports":0}
-             attract: 14 s untouched: title; 15.6 s: a demo of bounty (1 rider, all bots, the camera on rider 0), "Bounty Board / DEMO / Press any key or button to play"; the riders went 50 m in 5 s; a key (X): title, the menu untouched; the next idle: mail, its rider in view 95% of 30 s; at 46 s: title by itself; world bodies at the title 0, after 0; "Watch a demo" tapped: a demo of showdown
-[PASS] perf       update 0.96 ms/step (≤3), 157 draw calls (≤300), 484986 triangles (≤500k), 0 pipelines after boot, boot 3.3 s (≤10), soak 10 min flat
-             story: riding: update 0.96 ms/step, 156 draw calls, 484986 triangles
-             posse: bots: update 0.21 ms/step, 156 draw calls, 430636 triangles
-             showdown: bots: update 0.26 ms/step, 152 draw calls, 450566 triangles
-             mail: bots: update 0.3 ms/step, 157 draw calls, 387619 triangles
-             boot to title 3.3 s; pipelines at title 27, after every scene 27; soak 10 min heap 73.1→73.1 MB (growth 0 MB after the first minute), errors 0
-[PASS] lines      lines --check on 4 editions; lines-scan en-XA: 0 words outside lines; zh-XC, ar-XB and en-XA shots of the title, play and the journal saved, none cut off (evidence/lines)
-             story: every word it showed is a line (0 texts drawn, 84 in the menus)
-             mail: every word it showed is a line (0 texts drawn, 83 in the menus)
-             posse: every word it showed is a line (0 texts drawn, 83 in the menus)
-             showdown: every word it showed is a line (0 texts drawn, 83 in the menus)
-[PASS] shapes     1600x900, 2100x900, 1200x900, 390x844: picture to every edge, the journal whole at each, 0 console errors (4 editions); a phone with touch alone shown the game, not handed it
-             touch alone (a phone on end, 412x839): touch controls off, the engine's notice off; "Requires a gamepad, or a keyboard and mouse"; 6 entries that play dimmed, a tap on one: title; 3 a tap can open, first and all on the screen; the demo: "Bounty Board / DEMO / Requires a gamepad, or a keyboard and mouse / Tap to return to the menu"; a tap: title; a key: 0 dimmed
-             touch alone (on its side, 839x412): touch controls off, the engine's notice off; "Requires a gamepad, or a keyboard and mouse"; 6 entries that play dimmed, a tap on one: title; 3 a tap can open, first and all on the screen; the demo: "Bounty Board / DEMO / Requires a gamepad, or a keyboard and mouse / Tap to return to the menu"; a tap: title; a key: 0 dimmed
-[PASS] ip         banned-terms scan clean; no file from outside; licences present (three.js, Rapier, my-3D2dge)
-             ip-check: 72 files, 60 banned terms: clean
-[PASS] covers     12 frames, 640x480 q58 baseline, none blank, no two alike
-             least spread 21.1, least pair difference 9.5 (story/0 vs posse/0)
-VERIFY: PASS (9/9, partial)
+             couch: joined {"riders":2,"viewports":2,"cams":2}; the second pad's rider went 66 m; after unplug {"riders":1,"viewports":0}
+             attract: 14 s untouched: title; 15.6 s: a demo of bounty (1 rider, all bots, the camera on rider 0), "Bounty Board / DEMO / Press any key or button to play"; the riders went 53 m in 5 s; a key (X): title, the menu untouched; the next idle: mail, its rider in view 95% of 30 s; at 46 s: title by itself; world bodies at the title 0, after 0; "Watch a demo" tapped: a demo of showdown
+             moments: first-post played cleared at 16.8 of 25 s; two-posts played cleared at 19.9 of 30 s; quick-draw played cleared at 0.5 of 20 s; two-guns played cleared at 1.4 of 40 s; outlast played cleared at 11.1 of 30 s; quick-draw left alone failed at 2.3 of 20 s; two-guns left alone failed at 1.6 of 40 s; outlast left alone failed at 14.7 of 30 s
+[PASS] sessions   hub-check: every online mode, every run PASS (20 runs: standard at each count, host-leave, server for the shared world, on its own); settings: 1 of 1 PASS (hub-check --settings: AIHubSettings, the controller, the DualSense)
+             [story] command (in hubkit/ai-hub): node scripts/hub-check.mjs games/<story folder>/index.html (no extra flags: every run hub-check makes by default)
+             PASS  [story]  parallel  1 players  standard
+             PASS  [story]  parallel  2 players  standard
+             PASS  [story]  parallel  2 players  host-leave
+             PASS  [story]  ghost  2 players  standard
+             PASS  [story]  ghost  3 players  standard
+             PASS  [story]  ghost  4 players  standard
+             PASS  [story]  ghost  3 players  host-leave
+             PASS  [story]  moments  1 players  standard
+             PASS  [story]  moments  2 players  standard
+             PASS  [story]  moments  2 players  host-leave
+             PASS  [story]  shared-world co-op  2 players  standard
+             PASS  [story]  shared-world co-op  3 players  standard
+             PASS  [story]  shared-world co-op  4 players  standard
+             PASS  [story]  shared-world co-op  3 players  host-leave
+             PASS  [story]  shared-world co-op  2 players  server
+             PASS  [story]  shared-world versus  2 players  standard
+             PASS  [story]  shared-world versus  3 players  standard
+             PASS  [story]  shared-world versus  4 players  standard
+             PASS  [story]  shared-world versus  3 players  host-leave
+             PASS  [story]  on its own
+             [story] command (in hubkit/ai-hub): node scripts/hub-check.mjs games/<story folder>/index.html --settings
+             PASS  [story]  the player's settings and the controller
+VERIFY: PASS (2/2, partial)
