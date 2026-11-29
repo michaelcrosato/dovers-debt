@@ -5094,7 +5094,7 @@ class Game {
         ok(); if (live) { requestAnimationFrame(next); return; }   // one step a frame: the screen shows each
       }
       if (live && o.min && now() - t0 < o.min * 1000) { requestAnimationFrame(next); return; }
-      if (live) BOOT._step(n + 1, n + 1, 'Warming up');
+      if (live) BOOT._step(n + 1, n + 1, n ? steps[n - 1][0] : 'Warming up');   // (the last step's own label, a game's line, while the first scene starts: not English the game cannot translate; game change 11)
       this._booting = false; const bg = this._bootGo; this._bootGo = null;
       if (bg && h.scenes && h.scenes[bg.name]) Object.assign(h, { scene: bg.name, data: bg.data }); else if (bg) warn('go:' + bg.name, 'game.go("' + bg.name + '") in a boot step: no such scene. Scenes: ' + Object.keys(h.scenes || {}).join(', '));
       this.start(h); res(this);
@@ -69089,7 +69089,7 @@ if (SESSION) {
 steps.push([T5("boot.shaders"), () => {
   for (const w4 of W32.worlds) w4.prepare();
 }]);
-game.start({ scenes, scene: "start", boot: { title: T5("title.name"), steps } });
+game.start({ scenes, scene: "start", boot: { title: T5("title.name"), steps, checks: false } });
 globalThis.__drover = { game, hub, stage: stage.st, story: story.S, lab: lab.L, ctx, score, beds };
 game.debug = { snapshot: () => ({ scene: game.sceneName, riders: (active === stage ? stage.st.riders : story.S.riders).map((r4) => [r4.id, Math.round(r4.x), Math.round(r4.y), r4.gait]) }) };
 
