@@ -29,6 +29,7 @@ test('Showdown bounties grow linearly: a hundred kills of the leader stay within
 test('a session round plays the mode the welcome from the hub names', () => {
   assert.equal(roundOf({ mode: 'parallel', play: null }), 'bounty');
   assert.equal(roundOf({ mode: 'ghost', play: null }), 'mail');
+  assert.equal(roundOf({ mode: 'moments', play: null, moment: 'quick-draw' }), 'moment');
   assert.equal(roundOf({ mode: 'shared-world', play: 'co-op' }), 'posse');
   assert.equal(roundOf({ mode: 'shared-world', play: 'versus' }), 'showdown');
   assert.equal(roundOf({ mode: 'shared-world', play: null }), 'posse');   // (a welcome naming no play: the co-op world)

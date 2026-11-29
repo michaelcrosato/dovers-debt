@@ -507,7 +507,7 @@
 <meta name="hub:source" content="Red Dead Redemption 2">
 <meta name="hub:series" content="Red Dead Redemption">
 <meta name="hub:players" content="1-4">
-<meta name="hub:multiplayer" content="parallel 1-4, ghost 1-4, shared-world co-op 1-4, shared-world versus 2-4, split-screen co-op 2">
+<meta name="hub:multiplayer" content="parallel 1-4, ghost 1-4, moments 1-4, shared-world co-op 1-4, shared-world versus 2-4, split-screen co-op 2">
 <meta name="hub:dualsense" content="light bar, adaptive triggers, haptics, touchpad">
 <meta name="hub:session-players" content="1-4">
 <meta name="hub:session-mode" content="parallel">
@@ -521,6 +521,13 @@
 <meta name="hub:session-minutes-co-op" content="7">
 <meta name="hub:session-goal-versus" content="Highest bounty when the clock runs out wins">
 <meta name="hub:session-minutes-versus" content="5">
+<meta name="hub:session-goal-moments" content="Clear each moment you are dealt, faster than the rest">
+<meta name="hub:session-minutes-moments" content="2">
+<meta name="hub:moment" content="first-post race 25 Ride to the first mail post">
+<meta name="hub:moment" content="two-posts race 30 Ride through the next two mail posts">
+<meta name="hub:moment" content="quick-draw defeat 20 Gun down the outlaw before he guns you down">
+<meta name="hub:moment" content="two-guns defeat 40 Win the street against two outlaws">
+<meta name="hub:moment" content="outlast survive 30 Stay alive while three outlaws hunt you">
 <script type="application/json" id="game-lines">
 {
   "version": 1,
@@ -580,6 +587,12 @@
     "mode.bounty.objective": "Bring in the three bounties: alive pays half again",
     "mode.bounty.progress": "${dollars} · {done} of {total}",
     "mode.mail.objective": "Ride through every mail post, in order",
+    "moment.first_post": "Ride to the first mail post",
+    "moment.two_posts": "Ride through the next two mail posts",
+    "moment.quick_draw": "Gun down the outlaw before he guns you down",
+    "moment.two_guns": "Win the street against two outlaws",
+    "moment.outlast": "Stay alive while three outlaws hunt you",
+    "moment.guns_left": {"one":"{count} outlaw left","other":"{count} outlaws left"},
     "mode.mail.progress": "Post {post} of {total}",
     "mode.mail.unfinished": "Still riding",
     "mode.posse.objective": "Bring the horses home: {home} of {need} at the corral",
@@ -1594,7 +1607,7 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
 <body>
 <div id="e3-boot" role="status" style="position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px;background:#160f0a"><span style="display:block;height:4px;max-width:440px;overflow:hidden;background:#ffffff14"><span style="display:block;width:30%;height:100%;background:#b5762a"></span></span></div>
 <div id="stage"><canvas id="view" aria-hidden="true"></canvas><canvas id="screen"></canvas><div id="ui"></div></div>
-<script>(function(){var m=["parallel","ghost","shared-world"],s=[1,4],p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>
+<script>(function(){var m=["parallel","ghost","shared-world","moments"],s=[1,4],p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>
 <script src="../my-3d2dge.js"></script>
 <script type="module" src="../my-3d2dge-3d.js"></script>
 <script type="module" src="./main.js"></script>

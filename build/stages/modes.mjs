@@ -64,6 +64,25 @@ export default async ({ ROOT, quick }) => {
       echo.push(`attract: 14 s untouched: ${t14.scene}; 15.6 s: a demo of ${a.mode} (${a.kinds.length} rider${a.kinds.length > 1 ? 's' : ''}, ${a.kinds.every(k => k === 'bot') ? 'all bots' : 'not all bots'}, the camera on rider ${a.view}), "${a.banner}"; the riders went ${went.toFixed(0)} m in 5 s; a key (X): ${back.scene}, the menu ${back.menu === t0.menu ? 'untouched' : 'moved'}; the next idle: ${b.mode}, its rider in view ${(inView * 100).toFixed(0)}% of 30 s; at 46 s: ${end.scene} by itself; world bodies at the title ${t0.actors}, after ${end.actors}; "Watch a demo" tapped: ${tapped.demo ? 'a demo of ' + tapped.mode : 'no demo (' + tapped.scene + ')'}${p.errors.length ? ' ERR ' + p.errors[0] : ''}`);
       await p.close();
     }
+    // the moments (52in1's Session Protocol v1, Moments): each outside a session, the local rider on the autopilot, cleared
+    // within its seconds; the gunfights left alone, failed: each can be won by playing and lost by not
+    {
+      const { MOMENTS } = await import(path.join(ROOT, 'drover/sim/moments.js'));
+      const p = await open(browser, `${url}/games/${story.folder}/index.html`, { width: 960, height: 540 }); await scene(p.tab, 'title');
+      const runs = [...Object.keys(MOMENTS).map(id => [id, true]), ...Object.keys(MOMENTS).filter(id => MOMENTS[id].guns).map(id => [id, false])], out = [];
+      for (const [id, auto] of runs) {
+        const m = MOMENTS[id];
+        await p.tab.evaluate(() => __drover.game.go('title', undefined, { fade: 0 })); await scene(p.tab, 'title');
+        await p.tab.evaluate(([id, region]) => __drover.game.go('stage', { mode: 'moment', moment: id, region, session: false }, { fade: 0 }), [id, m.region]);
+        await p.tab.waitForFunction(id => __drover.game.sceneName === 'stage' && __drover.stage.momentId === id && __drover.stage.me, id, { timeout: 60000 });
+        const r = await p.tab.evaluate(([auto, secs]) => { const g = __drover.game, st = __drover.stage; if (auto) st.me.kind = 'bot'; g.stop(); let t = 0; while (st.won === null && t < secs + 4) { g.advance(.25); t += .25; } const o = st.mode.outcome(st, true); if (g.start) g.start(); return o; }, [auto, m.seconds]);
+        const good = r.won === auto && r.time <= m.seconds * 1000;
+        if (!good) ok = false;
+        out.push(`${id} ${auto ? 'played' : 'left alone'} ${r.won ? 'cleared' : 'failed'} at ${(r.time / 1000).toFixed(1)} of ${m.seconds} s${good ? '' : ' FAIL'}`);
+      }
+      echo.push(`moments: ${out.join('; ')}${p.errors.length ? '; errors: ' + p.errors[0] : ''}`); if (p.errors.length) ok = false;
+      await p.close();
+    }
   });
-  return { status: ok ? 'PASS' : 'FAIL', detail: `Bounty Board, Mail Run, Posse, Showdown bots finish alone; couch split screen runs with a fake second pad; the attract mode${quick ? ' (quick: Mail Run)' : ''}`, echo };
+  return { status: ok ? 'PASS' : 'FAIL', detail: `Bounty Board, Mail Run, Posse, Showdown bots finish alone; couch split screen runs with a fake second pad; the attract mode; five moments each cleared by playing and the gunfights lost by not${quick ? ' (quick: Mail Run)' : ''}`, echo };
 };

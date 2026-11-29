@@ -105,7 +105,7 @@ export class Hud {
     setText(this.obj, st.mode.objective(st));
     const scores = st.host ? st.mode.scores(st) : st.netScores || st.mode.scores(st);
     const mine = me ? scores[me.id] || 0 : 0;
-    setText(this.big, st.mode.kind === 'ghost' ? T('hud.posts', { post: Math.max(0, Math.min(7, (st.next && me ? st.next[me.id] : 1) - 1)), total: 7 }) : T('hud.money', { dollars: dollars(mine) }));
+    setText(this.big, st.mode.big ? st.mode.big(st) : st.mode.kind === 'ghost' ? T('hud.posts', { post: Math.max(0, Math.min(7, (st.next && me ? st.next[me.id] : 1) - 1)), total: 7 }) : T('hud.money', { dollars: dollars(mine) }));
     setText(this.small, ms > -Infinity ? clock(st.roundMs - Math.max(0, ms)) : '');
     if (me) {
       this.ring(0, me.hp, 100); this.ring(1, me.wind, 100); this.ring(2, 100, 100);

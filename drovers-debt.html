@@ -492,7 +492,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drover's Debt — A frontier tale of horses, honor and what's owed</title>
-<meta name="description" content="An open-world western. As a cattle outfit's wrangler, ride, hunt, trade and fight across the Coldwater Basin to win back your stolen horses and settle the camp's debt, alone or with a friend.">
+<meta name="description" content="An open-world western. As a cattle outfit's wrangler, ride, hunt, trade and fight across the Coldwater Basin to win back your stolen horses and settle the camp's debt, alone or with friends.">
 <meta name="theme-color" content="#b5762a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%232a1d14%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2240%22%20r%3D%2217%22%20fill%3D%22%23b5762a%22%2F%3E%3Crect%20y%3D%2240%22%20width%3D%2264%22%20height%3D%2224%22%20fill%3D%22%232a1d14%22%2F%3E%3Cpath%20d%3D%22M18%2046%20C18%2022%2046%2022%2046%2046%22%20fill%3D%22none%22%20stroke%3D%22%23f1e6cf%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%232a1d14%22%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2240%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2240%22%20r%3D%221.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="hub:catalogue" content="1">
@@ -506,14 +506,28 @@
 <meta name="hub:session" content="1">
 <meta name="hub:source" content="Red Dead Redemption 2">
 <meta name="hub:series" content="Red Dead Redemption">
-<meta name="hub:players" content="1-2">
-<meta name="hub:multiplayer" content="parallel 1-4, split-screen co-op 2">
-<meta name="hub:dualsense" content="haptics, touchpad">
+<meta name="hub:players" content="1-4">
+<meta name="hub:multiplayer" content="parallel 1-4, ghost 1-4, moments 1-4, shared-world co-op 1-4, shared-world versus 2-4, split-screen co-op 2">
+<meta name="hub:dualsense" content="light bar, adaptive triggers, haptics, touchpad">
 <meta name="hub:session-players" content="1-4">
 <meta name="hub:session-mode" content="parallel">
 <meta name="hub:session-goal" content="Earn the most dollars for the outfit in six minutes">
 <meta name="hub:session-howto" content="WASD or left stick to move; click or R2 to fire; E or Triangle to use">
 <meta name="hub:session-minutes" content="6">
+<meta name="hub:session-goal-ghost" content="Fastest rider through every mail post wins">
+<meta name="hub:session-howto-ghost" content="WASD or left stick to steer; Shift or Cross to spur; Space or Square to jump">
+<meta name="hub:session-minutes-ghost" content="4">
+<meta name="hub:session-goal-co-op" content="Save the horses together; most dollars earned ranks first">
+<meta name="hub:session-minutes-co-op" content="7">
+<meta name="hub:session-goal-versus" content="Highest bounty when the clock runs out wins">
+<meta name="hub:session-minutes-versus" content="5">
+<meta name="hub:session-goal-moments" content="Clear each moment you are dealt, faster than the rest">
+<meta name="hub:session-minutes-moments" content="2">
+<meta name="hub:moment" content="first-post race 25 Ride to the first mail post">
+<meta name="hub:moment" content="two-posts race 30 Ride through the next two mail posts">
+<meta name="hub:moment" content="quick-draw defeat 20 Gun down the outlaw before he guns you down">
+<meta name="hub:moment" content="two-guns defeat 40 Win the street against two outlaws">
+<meta name="hub:moment" content="outlast survive 30 Stay alive while three outlaws hunt you">
 <script type="application/json" id="game-lines">
 {
   "version": 1,
@@ -529,7 +543,6 @@
     "menu.showdown": "Showdown",
     "menu.settings": "Settings",
     "menu.credits": "Credits",
-    "menu.this_edition": "this edition",
     "menu.p2_leave": "Player 2 leaves",
     "boot.engine": "Saddling the engine",
     "boot.basin": "Laying out the Coldwater Basin",
@@ -574,6 +587,12 @@
     "mode.bounty.objective": "Bring in the three bounties: alive pays half again",
     "mode.bounty.progress": "${dollars} · {done} of {total}",
     "mode.mail.objective": "Ride through every mail post, in order",
+    "moment.first_post": "Ride to the first mail post",
+    "moment.two_posts": "Ride through the next two mail posts",
+    "moment.quick_draw": "Gun down the outlaw before he guns you down",
+    "moment.two_guns": "Win the street against two outlaws",
+    "moment.outlast": "Stay alive while three outlaws hunt you",
+    "moment.guns_left": {"one":"{count} outlaw left","other":"{count} outlaws left"},
     "mode.mail.progress": "Post {post} of {total}",
     "mode.mail.unfinished": "Still riding",
     "mode.posse.objective": "Bring the horses home: {home} of {need} at the corral",
@@ -1398,7 +1417,7 @@
     "engine.setting.tank3d.help": "Up walks forward the way your character faces, down backs away, left and right turn it, whatever the camera does. Off: the stick moves it the way the camera looks."
   },
   "notes": {
-    "title.foot": "{version} is the game engine's version number, such as 0.93.0.",
+    "title.foot": "{version} is the game's version number, such as 0.94.0.",
     "hud.money": "An amount in US dollars of 1886; keep the dollar sign.",
     "mode.bounty.progress": "Shown on the hub's scoreboard (24 characters at most): money earned, then bounties done of the total.",
     "mode.mail.progress": "Shown on the hub's scoreboard: the mail post reached, of the total.",
@@ -1420,8 +1439,7 @@
   },
   "max": {
     "mode.bounty.progress": 24,
-    "mode.mail.progress": 24,
-    "menu.this_edition": 20
+    "mode.mail.progress": 24
   },
   "names": ["Drover's Debt","Jo Tallis","Wes Tallis","Coldwater Basin","Juniper","Dun","Ida Beck","Lyle Pruitt","Martha Hollis","Tomas Ruiz","Ade Okafor","Wade Coyle","Nell Sorensen","Doc Hale","Fen Whitlow","Otis Crane","Rosa Delgado","Clara Vance","Cal Fenn","Jesse Ortiz","Old Mick","Danny Hollis","Abel Strand","Sid Vargas","Pete Gale","Mose Amble","Ruth Calder","Amos Calder","Hattie Lund","Three Cottonwoods","Tallow Springs","Bitter Ford","Gallows Notch","Pike's Windmill","The Sentinel","Anvil Butte","Painted Draw","Bone Flats","Cairn Hill","Cyrus Pell","Tom Ferris","Silas Rook","Notch boys"],
   "brief": "Drover's Debt is an original western set in the autumn of 1886, the last season of the open range, in an invented valley called the Coldwater Basin. The player is Jo Tallis, a woman in her late twenties, the wrangler of a small cattle outfit: she looks after its saddle horses. Rustlers have stolen the horses, and the outfit owes a land company $200 by the third sundown. The tone is dry, humane and unhurried; people speak plainly and briefly, never in a cartoon accent. Hush is Jo's own word for the moment she slows the world to aim (a gunfighter's calm); Sign is her word for reading tracks. Mail Run, Posse and Showdown are the names of three ways to play with friends.\n\nLines with ids starting engine. are the engine's own words (its pause menu, settings, controls screen, save slots, notices, key names); keep them short."
@@ -1477,7 +1495,7 @@
 .dd-menu { display: flex; flex-direction: column; gap: 6px; min-width: min(340px, 86vw) }
 .dd-menu button { font: 600 16px Georgia, "Times New Roman", serif; letter-spacing: .03em; text-align: start; color: #f1e6cf; background: rgba(22,15,10,.55); border: 1px solid rgba(241,230,207,.25); border-radius: 4px; padding: 10px 14px; cursor: pointer; min-height: 44px }
 .dd-menu button.on { background: #b5762a; border-color: #e8b46a; color: #1b120b }
-.dd-menu button .mark { font: 11px system-ui, sans-serif; letter-spacing: .08em; opacity: .8; margin-inline-start: 10px }
+
 .dd-menu button:disabled { opacity: .45 }
 .dd-foot { margin-top: 18px; font-size: 12px; opacity: .7 }
 .dd-results { place-items: center; background: rgba(22,15,10,.78) }
@@ -1586,10 +1604,10 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-req { margin-top: 10px } .dd-foot { margin-top: 4px }
 }</style>
 </head>
-<body data-edition="story">
+<body>
 <div id="e3-boot" role="status" style="position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px;background:#160f0a"><span style="display:block;height:4px;max-width:440px;overflow:hidden;background:#ffffff14"><span style="display:block;width:30%;height:100%;background:#b5762a"></span></span></div>
 <div id="stage"><canvas id="view" aria-hidden="true"></canvas><canvas id="screen"></canvas><div id="ui"></div></div>
-<script>(function(){var m="parallel",s=[1,4],p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>
+<script>(function(){var m=["parallel","ghost","shared-world","moments"],s=[1,4],p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>
 <script>
 /*!
  * my-3D2dge v0.108.11  (My "3D" 2D Game Engine)
@@ -21231,8 +21249,8 @@ var vr = class _vr {
     return this.multiplyMatrices(t4, this);
   }
   multiplyMatrices(t4, e3) {
-    const i4 = t4.elements, s4 = e3.elements, r4 = this.elements, n4 = i4[0], a4 = i4[4], o4 = i4[8], h4 = i4[12], l4 = i4[1], c4 = i4[5], u4 = i4[9], d4 = i4[13], p4 = i4[2], m4 = i4[6], y4 = i4[10], g4 = i4[14], f4 = i4[3], x4 = i4[7], b4 = i4[11], v4 = i4[15], w4 = s4[0], M7 = s4[4], S4 = s4[8], _4 = s4[12], A4 = s4[1], T6 = s4[5], z4 = s4[9], C5 = s4[13], I4 = s4[2], B4 = s4[6], k4 = s4[10], O4 = s4[14], P7 = s4[3], R4 = s4[7], N5 = s4[11], V4 = s4[15];
-    return r4[0] = n4 * w4 + a4 * A4 + o4 * I4 + h4 * P7, r4[4] = n4 * M7 + a4 * T6 + o4 * B4 + h4 * R4, r4[8] = n4 * S4 + a4 * z4 + o4 * k4 + h4 * N5, r4[12] = n4 * _4 + a4 * C5 + o4 * O4 + h4 * V4, r4[1] = l4 * w4 + c4 * A4 + u4 * I4 + d4 * P7, r4[5] = l4 * M7 + c4 * T6 + u4 * B4 + d4 * R4, r4[9] = l4 * S4 + c4 * z4 + u4 * k4 + d4 * N5, r4[13] = l4 * _4 + c4 * C5 + u4 * O4 + d4 * V4, r4[2] = p4 * w4 + m4 * A4 + y4 * I4 + g4 * P7, r4[6] = p4 * M7 + m4 * T6 + y4 * B4 + g4 * R4, r4[10] = p4 * S4 + m4 * z4 + y4 * k4 + g4 * N5, r4[14] = p4 * _4 + m4 * C5 + y4 * O4 + g4 * V4, r4[3] = f4 * w4 + x4 * A4 + b4 * I4 + v4 * P7, r4[7] = f4 * M7 + x4 * T6 + b4 * B4 + v4 * R4, r4[11] = f4 * S4 + x4 * z4 + b4 * k4 + v4 * N5, r4[15] = f4 * _4 + x4 * C5 + b4 * O4 + v4 * V4, this;
+    const i4 = t4.elements, s4 = e3.elements, r4 = this.elements, n4 = i4[0], a4 = i4[4], o4 = i4[8], h4 = i4[12], l4 = i4[1], c4 = i4[5], u4 = i4[9], d4 = i4[13], p4 = i4[2], m4 = i4[6], y4 = i4[10], g4 = i4[14], f4 = i4[3], x4 = i4[7], b4 = i4[11], v4 = i4[15], w4 = s4[0], M7 = s4[4], S4 = s4[8], _4 = s4[12], A4 = s4[1], T6 = s4[5], z4 = s4[9], C5 = s4[13], I4 = s4[2], B4 = s4[6], k4 = s4[10], O4 = s4[14], P8 = s4[3], R4 = s4[7], N5 = s4[11], V4 = s4[15];
+    return r4[0] = n4 * w4 + a4 * A4 + o4 * I4 + h4 * P8, r4[4] = n4 * M7 + a4 * T6 + o4 * B4 + h4 * R4, r4[8] = n4 * S4 + a4 * z4 + o4 * k4 + h4 * N5, r4[12] = n4 * _4 + a4 * C5 + o4 * O4 + h4 * V4, r4[1] = l4 * w4 + c4 * A4 + u4 * I4 + d4 * P8, r4[5] = l4 * M7 + c4 * T6 + u4 * B4 + d4 * R4, r4[9] = l4 * S4 + c4 * z4 + u4 * k4 + d4 * N5, r4[13] = l4 * _4 + c4 * C5 + u4 * O4 + d4 * V4, r4[2] = p4 * w4 + m4 * A4 + y4 * I4 + g4 * P8, r4[6] = p4 * M7 + m4 * T6 + y4 * B4 + g4 * R4, r4[10] = p4 * S4 + m4 * z4 + y4 * k4 + g4 * N5, r4[14] = p4 * _4 + m4 * C5 + y4 * O4 + g4 * V4, r4[3] = f4 * w4 + x4 * A4 + b4 * I4 + v4 * P8, r4[7] = f4 * M7 + x4 * T6 + b4 * B4 + v4 * R4, r4[11] = f4 * S4 + x4 * z4 + b4 * k4 + v4 * N5, r4[15] = f4 * _4 + x4 * C5 + b4 * O4 + v4 * V4, this;
   }
   multiplyScalar(t4) {
     const e3 = this.elements;
@@ -25427,12 +25445,12 @@ var Rl = class _Rl extends Wn {
       const k4 = [];
       for (let t6 = 0, e4 = z4.length, i5 = e4 - 1, s5 = t6 + 1; t6 < e4; t6++, i5++, s5++) i5 === e4 && (i5 = 0), s5 === e4 && (s5 = 0), k4[t6] = B4(z4[t6], z4[i5], z4[s5]);
       const O4 = [];
-      let P7, R4, N5 = k4.concat();
+      let P8, R4, N5 = k4.concat();
       for (let t6 = 0, e4 = T6; t6 < e4; t6++) {
         const e5 = _4[t6];
-        P7 = [];
-        for (let t7 = 0, i5 = e5.length, s5 = i5 - 1, r5 = t7 + 1; t7 < i5; t7++, s5++, r5++) s5 === i5 && (s5 = 0), r5 === i5 && (r5 = 0), P7[t7] = B4(e5[t7], e5[s5], e5[r5]);
-        O4.push(P7), N5 = N5.concat(P7);
+        P8 = [];
+        for (let t7 = 0, i5 = e5.length, s5 = i5 - 1, r5 = t7 + 1; t7 < i5; t7++, s5++, r5++) s5 === i5 && (s5 = 0), r5 === i5 && (r5 = 0), P8[t7] = B4(e5[t7], e5[s5], e5[r5]);
+        O4.push(P8), N5 = N5.concat(P8);
       }
       if (0 === p4) R4 = kl.triangulateShape(z4, _4);
       else {
@@ -25445,10 +25463,10 @@ var Rl = class _Rl extends Wn {
           }
           for (let t7 = 0, i6 = T6; t7 < i6; t7++) {
             const i7 = _4[t7];
-            P7 = O4[t7];
+            P8 = O4[t7];
             const a5 = [];
             for (let t8 = 0, e5 = i7.length; t8 < e5; t8++) {
-              const e6 = C5(i7[t8], P7[t8], n6);
+              const e6 = C5(i7[t8], P8[t8], n6);
               E7(e6.x, e6.y, -r5), 0 === s5 && a5.push(e6);
             }
             0 === s5 && e4.push(a5);
@@ -25473,9 +25491,9 @@ var Rl = class _Rl extends Wn {
         }
         for (let t7 = 0, e5 = _4.length; t7 < e5; t7++) {
           const e6 = _4[t7];
-          P7 = O4[t7];
+          P8 = O4[t7];
           for (let t8 = 0, r5 = e6.length; t8 < r5; t8++) {
-            const r6 = C5(e6[t8], P7[t8], s5);
+            const r6 = C5(e6[t8], P8[t8], s5);
             w4 ? E7(r6.x, r6.y + g4[o4 - 1].y, g4[o4 - 1].x + i5) : E7(r6.x, r6.y, h4 + i5);
           }
         }
@@ -51995,15 +52013,15 @@ var Merger = class {
     this.by = /* @__PURE__ */ new Map();
   }
   add(geo, at7, mats, shadow = true) {
-    const P7 = geo.attributes.position, N5 = geo.attributes.normal, UV = geo.attributes.uv, idx = geo.index ? geo.index.array : null;
-    const groups = geo.groups.length ? geo.groups : [{ start: 0, count: idx ? idx.length : P7.count, materialIndex: 0 }];
+    const P8 = geo.attributes.position, N5 = geo.attributes.normal, UV = geo.attributes.uv, idx = geo.index ? geo.index.array : null;
+    const groups = geo.groups.length ? geo.groups : [{ start: 0, count: idx ? idx.length : P8.count, materialIndex: 0 }];
     for (const gr3 of groups) {
       const m4 = Array.isArray(mats) ? mats[gr3.materialIndex] : mats;
       let b4 = this.by.get(m4);
       if (!b4) this.by.set(m4, b4 = { pos: [], nor: [], uv: [], shadow: false });
       for (let k4 = gr3.start; k4 < gr3.start + gr3.count; k4++) {
         const i4 = idx ? idx[k4] : k4;
-        b4.pos.push(P7.getX(i4) + at7[0], P7.getY(i4) + at7[1], P7.getZ(i4) + at7[2]);
+        b4.pos.push(P8.getX(i4) + at7[0], P8.getY(i4) + at7[1], P8.getZ(i4) + at7[2]);
         b4.nor.push(N5.getX(i4), N5.getY(i4), N5.getZ(i4));
         b4.uv.push(UV ? UV.getX(i4) : 0, UV ? UV.getY(i4) : 0);
       }
@@ -52434,8 +52452,8 @@ Level.prototype.meshes = function(world) {
       let q4 = quads.get(key);
       if (!q4) quads.set(key, q4 = { style, sp: sp2, pos: [], uv: [] });
       const Sh3 = (SIDE[style] || SIDE.block).h, v4 = (z4) => 1 - (s4 - z4) / Sh3;
-      const P7 = (p4, z4) => [p4[0] / U4, z4 / U4, p4[1] / U4];
-      q4.pos.push(...P7(A4, lo4), ...P7(Bp2, lo4), ...P7(Bp2, s4), ...P7(A4, lo4), ...P7(Bp2, s4), ...P7(A4, s4));
+      const P8 = (p4, z4) => [p4[0] / U4, z4 / U4, p4[1] / U4];
+      q4.pos.push(...P8(A4, lo4), ...P8(Bp2, lo4), ...P8(Bp2, s4), ...P8(A4, lo4), ...P8(Bp2, s4), ...P8(A4, s4));
       q4.uv.push(0, v4(lo4), 1, v4(lo4), 1, 1, 0, v4(lo4), 1, 1, 0, 1);
     }
   }
@@ -52841,7 +52859,7 @@ Terrain.prototype.meshes = function(world) {
 };
 Terrain.prototype._build = function(slot, L4, nx2, ny2) {
   const n4 = this.n, s4 = 2 ** L4, gx0 = nx2 * n4 * s4, gy0 = ny2 * n4 * s4, c4 = this.cell, colorOf = this.def.color, geo = slot.mesh.geometry;
-  const P7 = geo.attributes.position.array, N5 = geo.attributes.normal.array, C5 = geo.attributes.color.array, hs3 = this._hs || (this._hs = new Float32Array((n4 + 3) * (n4 + 3)));
+  const P8 = geo.attributes.position.array, N5 = geo.attributes.normal.array, C5 = geo.attributes.color.array, hs3 = this._hs || (this._hs = new Float32Array((n4 + 3) * (n4 + 3)));
   for (let j4 = -1; j4 <= n4 + 1; j4++) for (let i4 = -1; i4 <= n4 + 1; i4++) hs3[(j4 + 1) * (n4 + 3) + i4 + 1] = this.sample(gx0 + i4 * s4, gy0 + j4 * s4);
   let lo4 = 1e9, hi4 = -1e9;
   const nm3 = [0, 0, 1], col = [0, 0, 0], k22 = 1 / 255;
@@ -52851,9 +52869,9 @@ Terrain.prototype._build = function(slot, L4, nx2, ny2) {
     nm3[0] = -ddx / l4;
     nm3[1] = -ddy / l4;
     nm3[2] = 1 / l4;
-    P7[v4 * 3] = x4 / U4;
-    P7[v4 * 3 + 1] = h4 / U4;
-    P7[v4 * 3 + 2] = y4 / U4;
+    P8[v4 * 3] = x4 / U4;
+    P8[v4 * 3 + 1] = h4 / U4;
+    P8[v4 * 3 + 2] = y4 / U4;
     N5[v4 * 3] = nm3[0];
     N5[v4 * 3 + 1] = nm3[2];
     N5[v4 * 3 + 2] = nm3[1];
@@ -52870,9 +52888,9 @@ Terrain.prototype._build = function(slot, L4, nx2, ny2) {
   const drop = s4 * c4 * 0.75 + 6;
   for (let side = 0; side < 4; side++) for (let k4 = 0; k4 <= n4; k4++) {
     const a4 = this._edge[side](k4), b4 = (n4 + 1) * (n4 + 1) + side * (n4 + 1) + k4;
-    P7[b4 * 3] = P7[a4 * 3];
-    P7[b4 * 3 + 1] = P7[a4 * 3 + 1] - drop / U4;
-    P7[b4 * 3 + 2] = P7[a4 * 3 + 2];
+    P8[b4 * 3] = P8[a4 * 3];
+    P8[b4 * 3 + 1] = P8[a4 * 3 + 1] - drop / U4;
+    P8[b4 * 3 + 2] = P8[a4 * 3 + 2];
     for (let q4 = 0; q4 < 3; q4++) {
       N5[b4 * 3 + q4] = N5[a4 * 3 + q4];
       C5[b4 * 3 + q4] = C5[a4 * 3 + q4] * 0.8;
@@ -53343,10 +53361,10 @@ function shapeKit(world) {
   const build = (M7, flip) => {
     const pos = [], nrm2 = [], uv2 = [], tl4 = [], gl4 = [], fx2 = flip ? -1 : 1;
     for (const G4 of M7.groups) {
-      const t4 = tileOf(G4.mat, G4.lid, G4.curved, G4.face), glow = G4.mat.glow ? 1 : 0, P7 = G4.pos, N5 = G4.nrm, V4 = G4.uv;
+      const t4 = tileOf(G4.mat, G4.lid, G4.curved, G4.face), glow = G4.mat.glow ? 1 : 0, P8 = G4.pos, N5 = G4.nrm, V4 = G4.uv;
       const uvOf = (q4) => G4.face ? clamp(q4, 1e-3, 0.999) : q4 / SH_TILE;
-      for (let i4 = 0; i4 < P7.length; i4 += 9) {
-        const c4 = [0, 1, 2].map((k4) => [P7[i4 + k4 * 3] * fx2 / U4, P7[i4 + k4 * 3 + 2] / U4, P7[i4 + k4 * 3 + 1] / U4]), n4 = [0, 1, 2].map((k4) => [N5[i4 + k4 * 3] * fx2, N5[i4 + k4 * 3 + 2], N5[i4 + k4 * 3 + 1]]);
+      for (let i4 = 0; i4 < P8.length; i4 += 9) {
+        const c4 = [0, 1, 2].map((k4) => [P8[i4 + k4 * 3] * fx2 / U4, P8[i4 + k4 * 3 + 2] / U4, P8[i4 + k4 * 3 + 1] / U4]), n4 = [0, 1, 2].map((k4) => [N5[i4 + k4 * 3] * fx2, N5[i4 + k4 * 3 + 2], N5[i4 + k4 * 3 + 1]]);
         const a4 = c4[0], e1 = [c4[1][0] - a4[0], c4[1][1] - a4[1], c4[1][2] - a4[2]], e22 = [c4[2][0] - a4[0], c4[2][1] - a4[1], c4[2][2] - a4[2]];
         const cx2 = e1[1] * e22[2] - e1[2] * e22[1], cy2 = e1[2] * e22[0] - e1[0] * e22[2], cz = e1[0] * e22[1] - e1[1] * e22[0];
         const order = cx2 * (n4[0][0] + n4[1][0] + n4[2][0]) + cy2 * (n4[0][1] + n4[1][1] + n4[2][1]) + cz * (n4[0][2] + n4[1][2] + n4[2][2]) < 0 ? [0, 2, 1] : [0, 1, 2];
@@ -53709,11 +53727,11 @@ var CARD_QUAD = new El(1, 1);
 var CARD_RECT = fe2("cardRect", "vec4");
 function makeAtlas(world) {
   const pages = [], scene = world.scene;
-  let P7 = 0, cell = 0, ncol = 0, per = 0, n4 = 0, key = "";
+  let P8 = 0, cell = 0, ncol = 0, per = 0, n4 = 0, key = "";
   function page(i4) {
     if (pages[i4]) return pages[i4];
     const cv2 = document.createElement("canvas"), out = document.createElement("canvas");
-    cv2.width = cv2.height = out.width = out.height = P7;
+    cv2.width = cv2.height = out.width = out.height = P8;
     const tex = canvasTex(out, false), room = Math.max(per, 1001), rect = new oo(new Float32Array(room * 4), 4), geo = CARD_QUAD.clone();
     geo.setAttribute("cardRect", rect);
     const mat = world._obj(new bg({ alphaTest: 0.5 }));
@@ -53744,13 +53762,13 @@ function makeAtlas(world) {
       if (size + ":" + cell !== key) {
         reset();
         key = size + ":" + cell;
-        P7 = size;
+        P8 = size;
       }
-      ncol = Math.floor(P7 / cell);
+      ncol = Math.floor(P8 / cell);
       per = ncol * ncol;
       n4 = 0;
       for (const pg2 of pages) {
-        if (pg2.rows) pg2.g.clearRect(0, 0, P7, pg2.rows * cell);
+        if (pg2.rows) pg2.g.clearRect(0, 0, P8, pg2.rows * cell);
         pg2.n = 0;
       }
     },
@@ -53803,10 +53821,10 @@ function makeAtlas(world) {
       A4[i4 + 14] = tz;
       A4[i4 + 15] = 1;
       const q4 = pg2.rect.array, k4 = j4 * 4;
-      q4[k4] = cx2 / P7;
-      q4[k4 + 1] = 1 - (cy2 + cell) / P7;
-      q4[k4 + 2] = cell / P7;
-      q4[k4 + 3] = cell / P7;
+      q4[k4] = cx2 / P8;
+      q4[k4 + 1] = 1 - (cy2 + cell) / P8;
+      q4[k4 + 2] = cell / P8;
+      q4[k4 + 3] = cell / P8;
       pg2.n++;
       n4++;
       return true;
@@ -53818,16 +53836,16 @@ function makeAtlas(world) {
       const OFFS = t4 === 1 ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : [[t4, 0], [-t4, 0], [0, t4], [0, -t4], [d4, d4], [-d4, d4], [d4, -d4], [-d4, -d4]];
       for (const pg2 of pages) {
         const rows = Math.ceil(pg2.n / ncol), hNow = rows * cell, hWas = pg2.rows * cell, go4 = pg2.go;
-        if (hWas) go4.clearRect(0, 0, P7, hWas);
+        if (hWas) go4.clearRect(0, 0, P8, hWas);
         if (pg2.n) {
           if (outlines) {
-            for (const [dx2, dy2] of OFFS) go4.drawImage(pg2.cv, 0, 0, P7, hNow, dx2, dy2, P7, hNow);
+            for (const [dx2, dy2] of OFFS) go4.drawImage(pg2.cv, 0, 0, P8, hNow, dx2, dy2, P8, hNow);
             go4.globalCompositeOperation = "source-in";
             go4.fillStyle = OUTLINE;
-            go4.fillRect(0, 0, P7, hNow + t4);
+            go4.fillRect(0, 0, P8, hNow + t4);
             go4.globalCompositeOperation = "source-over";
           }
-          go4.drawImage(pg2.cv, 0, 0, P7, hNow, 0, 0, P7, hNow);
+          go4.drawImage(pg2.cv, 0, 0, P8, hNow, 0, 0, P8, hNow);
         }
         if (pg2.n || hWas) pg2.tex.needsUpdate = true;
         pg2.rows = rows;
@@ -53964,8 +53982,8 @@ var Camera3D = class {
     }
     const L4 = this.lockOn, F4 = this.lockFrom;
     if (L4 && (L4.alive === false || !this.world.actors.includes(L4) || !F4 || Math.hypot(L4.x - F4.x, L4.y - F4.y) > this.lockRange * 1.25)) this.unlock();
-    const m4 = this.mode, P7 = this.world.passing;
-    this.pose = P7 ? this._passPose(P7) : m4 === "view" ? this._viewPose(dt3, t4) : m4 === "chase" ? this._chasePose(dt3, t4) : m4 === "first" ? this._firstPose(dt3, t4) : m4 === "fly" ? this._flyPose(dt3) : m4 === "zones" ? this._zonePose(dt3, t4) : m4 === "behind" ? this._behindPose(dt3, t4) : Object.assign({ ortho: false }, this.fixed || this._viewPose(dt3, t4));
+    const m4 = this.mode, P8 = this.world.passing;
+    this.pose = P8 ? this._passPose(P8) : m4 === "view" ? this._viewPose(dt3, t4) : m4 === "chase" ? this._chasePose(dt3, t4) : m4 === "first" ? this._firstPose(dt3, t4) : m4 === "fly" ? this._flyPose(dt3) : m4 === "zones" ? this._zonePose(dt3, t4) : m4 === "behind" ? this._behindPose(dt3, t4) : Object.assign({ ortho: false }, this.fixed || this._viewPose(dt3, t4));
     if (this._cutting) {
       this._cutting = false;
       this._was = null;
@@ -54042,9 +54060,9 @@ var Camera3D = class {
     return { x: x4, y: y4, z: z4, yaw: Math.atan2(dy2, dx2), pitch: Math.atan2(look[2] - z4, Math.hypot(dx2, dy2)), roll: s4[5], fov: B4.fov, ortho: false };
   }
   /** the door opening between rooms (world.through): from the actor's side to the far one, through the doorway */
-  _passPose(P7) {
-    const d4 = P7.door, v4 = clamp((P7.t / P7.time - 0.2) / 0.8, 0, 1), s4 = lerp(34, -16, v4 * v4 * (3 - 2 * v4)) * P7.side;
-    return { x: d4.x + P7.nx * s4, y: d4.y + P7.ny * s4, z: d4.z + 22, yaw: Math.atan2(-P7.ny * P7.side, -P7.nx * P7.side), pitch: -0.06, fov: 55, ortho: false };
+  _passPose(P8) {
+    const d4 = P8.door, v4 = clamp((P8.t / P8.time - 0.2) / 0.8, 0, 1), s4 = lerp(34, -16, v4 * v4 * (3 - 2 * v4)) * P8.side;
+    return { x: d4.x + P8.nx * s4, y: d4.y + P8.ny * s4, z: d4.z + 22, yaw: Math.atan2(-P8.ny * P8.side, -P8.nx * P8.side), pitch: -0.06, fov: 55, ortho: false };
   }
   _viewPose(dt3, t4) {
     const g4 = this.world.game, k4 = dt3 > 0 ? 1 - Math.exp(-dt3 / Math.max(1e-3, this.lag)) : 1, L4 = this.lockOn && this.lockFrom === t4 ? this.lockOn : null;
@@ -54269,7 +54287,7 @@ var _sph = new ur();
 var Actor = class {
   /** made by world.hero(o) and world.mob(o); see the manual for its fields */
   constructor(world, kind, o4) {
-    const round = !!(o4.blob || o4.orb), r4 = o4.r ?? (kind === "hero" ? 4.5 : round ? 6 : 5), half = o4.half ?? (round ? 0 : kind === "hero" ? 9 : 8);
+    const round2 = !!(o4.blob || o4.orb), r4 = o4.r ?? (kind === "hero" ? 4.5 : round2 ? 6 : 5), half = o4.half ?? (round2 ? 0 : kind === "hero" ? 9 : 8);
     Object.assign(this, {
       world,
       kind,
@@ -54509,7 +54527,7 @@ var Flyer = class {
     }
   }
   _frame() {
-    const R4 = this.o.rail, P7 = R4.path, a4 = P7.at(this.d), b4 = P7.at(this.d + 8);
+    const R4 = this.o.rail, P8 = R4.path, a4 = P8.at(this.d), b4 = P8.at(this.d + 8);
     this.frame = { x: a4.x, y: a4.y, z: a4.z, yaw: a4.angle, pitch: Math.atan2(b4.z - a4.z, 8), angle: a4.angle };
   }
   /** one step (before world.step): an intent { steer: [x, y] (the stick: x right, y down), boost, brake, roll (-1 | 1:
@@ -54600,14 +54618,14 @@ var Track = class {
     if (!o4.path || typeof o4.path.at !== "function") throw new Error("my-3D2dge 3D: world.track({ path }) needs a path: new E.Path(points, { closed: true, smooth: 'catmull' }), points [x, y, z]");
     this.world = world;
     this.o = Object.assign({ width: 96, bank: 0.25, walls: true, wallH: 10, kerb: 8, step: 8, lift: 1, pads: [], gaps: [], off: null, surface: "road", color: "#4a4a54", line: "#e8e4d0", kerbs: ["#ece8e0", "#c8302a"], wall: "#b8b8c4" }, o4);
-    const P7 = this.path = o4.path, L4 = this.length = P7.length, n4 = Math.max(8, Math.round(L4 / this.o.step)), S4 = this.samples = [];
+    const P8 = this.path = o4.path, L4 = this.length = P8.length, n4 = Math.max(8, Math.round(L4 / this.o.step)), S4 = this.samples = [];
     for (let i4 = 0; i4 <= n4; i4++) {
-      const d4 = L4 * i4 / n4, p4 = P7.at(d4), a4 = P7.at(d4 - 16), b4 = P7.at(d4 + 16), k4 = E4.angDiff(a4.angle, b4.angle) / 32;
+      const d4 = L4 * i4 / n4, p4 = P8.at(d4), a4 = P8.at(d4 - 16), b4 = P8.at(d4 + 16), k4 = E4.angDiff(a4.angle, b4.angle) / 32;
       S4.push({ d: d4, x: p4.x, y: p4.y, z: p4.z, angle: p4.angle, bank: clamp(k4 * 140, -1, 1) * this.o.bank, rx: -Math.sin(p4.angle), ry: Math.cos(p4.angle) });
     }
     for (let pass = 0; pass < 50; pass++) {
       const B4 = S4.map((s4) => s4.bank);
-      for (let i4 = 0; i4 <= n4; i4++) S4[i4].bank = (B4[i4 ? i4 - 1 : P7.closed ? n4 - 1 : 0] + B4[i4] * 2 + B4[i4 < n4 ? i4 + 1 : P7.closed ? 1 : n4]) / 4;
+      for (let i4 = 0; i4 <= n4; i4++) S4[i4].bank = (B4[i4 ? i4 - 1 : P8.closed ? n4 - 1 : 0] + B4[i4] * 2 + B4[i4 < n4 ? i4 + 1 : P8.closed ? 1 : n4]) / 4;
     }
     this._build();
   }
@@ -55194,16 +55212,16 @@ var World3D = class {
     return true;
   }
   _pass(dt3) {
-    const P7 = this.passing, u4 = (P7.t += dt3) / P7.time, D4 = P7.door;
+    const P8 = this.passing, u4 = (P8.t += dt3) / P8.time, D4 = P8.door;
     D4.open = clamp(u4 < 0.5 ? u4 * 2 : (1 - u4) / 0.15, 0, 1);
     if (u4 < 1) return;
     this.passing = null;
     D4.open = 0;
-    P7.a.visible = P7.vis;
-    P7.a.place(P7.to[0], P7.to[1]);
+    P8.a.visible = P8.vis;
+    P8.a.place(P8.to[0], P8.to[1]);
     this.camera._cutNow();
     this.camera.zone = null;
-    if (P7.then) P7.then(D4);
+    if (P8.then) P8.then(D4);
   }
   /* ---- shapes (section 5b) ---- */
   /** a shape (an E.SHAPES id, a store set's 'SET:id' after E.addAssets, or an entry) standing at (x, y), on the floor
@@ -55486,12 +55504,12 @@ function ribbons(world) {
 }
 var WOOD = { planks: ["#9d6a3f", "#8f5f37", "#a87547"].map(H4), frame: H4("#6e4528"), line: H4("#4a2e1c"), hi: H4("#c08a55"), nail: H4("#2e2420") };
 function crateTex(x4, y4) {
-  const P7 = WOOD, n4 = 12;
-  if (x4 === 0 || y4 === 0 || x4 === n4 - 1 || y4 === n4 - 1) return P7.line;
-  if (x4 === 1 || y4 === 1 || x4 === n4 - 2 || y4 === n4 - 2) return (x4 === 1 || x4 === n4 - 2) && (y4 === 1 || y4 === n4 - 2) ? P7.nail : P7.frame;
-  if (Math.abs(x4 - y4) <= 0.5 || Math.abs(x4 - y4 - 1) <= 0.5) return x4 === y4 ? P7.hi : P7.frame;
-  if ((y4 - 2) % 3 === 2) return P7.line;
-  return P7.planks[Math.floor((y4 - 2) / 3) % P7.planks.length];
+  const P8 = WOOD, n4 = 12;
+  if (x4 === 0 || y4 === 0 || x4 === n4 - 1 || y4 === n4 - 1) return P8.line;
+  if (x4 === 1 || y4 === 1 || x4 === n4 - 2 || y4 === n4 - 2) return (x4 === 1 || x4 === n4 - 2) && (y4 === 1 || y4 === n4 - 2) ? P8.nail : P8.frame;
+  if (Math.abs(x4 - y4) <= 0.5 || Math.abs(x4 - y4 - 1) <= 0.5) return x4 === y4 ? P8.hi : P8.frame;
+  if ((y4 - 2) % 3 === 2) return P8.line;
+  return P8.planks[Math.floor((y4 - 2) / 3) % P8.planks.length];
 }
 function barrelTex(x4, y4) {
   if (y4 === 2 || y4 === 3 || y4 === 10 || y4 === 11) return y4 === 2 || y4 === 10 ? H4("#5d5a66") : H4("#3a3842");
@@ -55696,19 +55714,19 @@ Object.assign(World3D.prototype, {
   },
   /** the torches nearest the focus lit (two of them through the shadow casters when shadows are on), your lights, the sun */
   _light(fx2, fy2, fz) {
-    const T0 = this.torches, n4 = T0.length, t4 = this.time, P7 = this.torchPower;
+    const T0 = this.torches, n4 = T0.length, t4 = this.time, P8 = this.torchPower;
     const near = n4 ? T0.map((b4, i4) => [Math.hypot(b4.x - fx2, b4.y - fy2), i4]).sort((a4, b4) => a4[0] - b4[0]).map((a4) => a4[1]) : [];
     const sh3 = this.shadows && this._shadowLights.length ? near.slice(0, this._shadowLights.length) : [];
     this._shadowLights.forEach((L4, k5) => {
       const i4 = sh3[k5], on4 = i4 !== void 0;
       L4.castShadow = on4;
-      L4.intensity = on4 ? P7 * FLICKER(t4 + T0[i4].t) : 0;
+      L4.intensity = on4 ? P8 * FLICKER(t4 + T0[i4].t) : 0;
       if (on4) L4.position.set(T0[i4].x / U4, (T0[i4].z + 16) / U4, T0[i4].y / U4);
     });
     const rest = near.slice(sh3.length);
     this._torchLights.forEach((L4, k5) => {
       const i4 = rest[k5], on4 = i4 !== void 0;
-      L4.intensity = on4 ? P7 * FLICKER(t4 + T0[i4].t) : 0;
+      L4.intensity = on4 ? P8 * FLICKER(t4 + T0[i4].t) : 0;
       if (on4) L4.position.set(T0[i4].x / U4, (T0[i4].z + 16) / U4, T0[i4].y / U4);
     });
     for (const h4 of this._handles) {
@@ -55762,10 +55780,10 @@ Object.assign(World3D.prototype, {
   },
   /** where a point (engine units) is on the game's screen, in game pixels [x, y] (for the HUD), or null behind the camera */
   project(x4, y4, z4) {
-    const P7 = this._proj, c4 = P7 ? P7.cam : this.camera.cam;
+    const P8 = this._proj, c4 = P8 ? P8.cam : this.camera.cam;
     _pv.set(x4 / U4, z4 / U4, y4 / U4).project(c4);
     if (_pv.z > 1 || _pv.z < -1) return null;
-    const g4 = this.game, v4 = P7 && P7.vp || { x: 0, y: 0, w: g4.W, h: g4.H };
+    const g4 = this.game, v4 = P8 && P8.vp || { x: 0, y: 0, w: g4.W, h: g4.H };
     return [v4.x + (_pv.x + 1) / 2 * v4.w, v4.y + (1 - _pv.y) / 2 * v4.h];
   },
   /** where a point of the page (client pixels: a mouse) lands on the plane at height z, in engine units [x, y], or null */
@@ -55809,11 +55827,11 @@ Object.assign(World3D.prototype, {
     const t0 = performance.now(), g4 = this.game;
     g4.particles.ground = (x4, y4, z4) => this.level.floorAt(x4, y4, z4);
     if (!g4.particles._3d) {
-      const P7 = g4.particles, draw2d = P7.draw.bind(P7);
-      P7._3d = true;
-      P7.draw = (rr3) => {
-        const w4 = P7._world;
-        P7._world = null;
+      const P8 = g4.particles, draw2d = P8.draw.bind(P8);
+      P8._3d = true;
+      P8.draw = (rr3) => {
+        const w4 = P8._world;
+        P8._world = null;
         if (w4) w4._texts(rr3);
         else draw2d(rr3);
       };
@@ -56474,6 +56492,7 @@ var TAU2 = Math.PI * 2;
 var PI2 = Math.PI;
 var M4 = 16;
 var T5 = (id3, v4) => E5.t(id3, v4);
+var VERSION = "0.94.0";
 var MOVES = /* @__PURE__ */ new Set(["mvUp", "mvDown", "mvLeft", "mvRight"]);
 var engineControl = E5.lang.control.bind(E5.lang);
 var keysOf = null;
@@ -56503,10 +56522,97 @@ var approachAng = (a4, b4, k4) => {
   const d4 = angDiff(a4, b4);
   return Math.abs(d4) <= k4 ? b4 : a4 + Math.sign(d4) * k4;
 };
-var EDITION = typeof document !== "undefined" && document.body && document.body.dataset.edition || "story";
 var SESSION = !!(globalThis.AIHub && globalThis.AIHub.active);
 var dollars = (n4) => E5.lang.num(Math.round(n4), { useGrouping: true });
 var rngOf = (label2, seed = 1) => SESSION && globalThis.AIHub.rng && globalThis.AIHub.seed !== void 0 ? globalThis.AIHub.rng(label2) : E5.rng(seed + [...label2].reduce((a4, c4) => a4 * 31 + c4.charCodeAt(0) | 0, 7));
+
+// drover/sim/modes.js
+function bountyPay(price, alive) {
+  return alive ? Math.round(price * 1.5) : price;
+}
+function bountyScore({ bounties = [], pelts = [], fines = 0 }) {
+  return bounties.reduce((s4, b4) => s4 + bountyPay(b4.price, b4.alive), 0) + pelts.reduce((s4, p4) => s4 + p4, 0) - fines;
+}
+function mailScore(posts, legShare) {
+  return posts * 1e3 + Math.floor(999 * Math.min(1, Math.max(0, legShare || 0)));
+}
+function showdownKill(bounty, killer, victim) {
+  const b4 = Object.assign({}, bounty), lead = leaderOf(b4), half = Math.floor((b4[victim] || 0) / 2), worth = 10 + half;
+  b4[killer] = (b4[killer] || 0) + (victim === lead && lead !== null ? worth + 10 : worth);
+  void worth;
+  b4[victim] = (b4[victim] || 0) - half;
+  return b4;
+}
+function leaderOf(bounty) {
+  let best = null, v4 = 0;
+  for (const [id3, n4] of Object.entries(bounty)) if (n4 > v4 || n4 === v4 && n4 > 0 && best !== null && +id3 < best) {
+    best = +id3;
+    v4 = n4;
+  }
+  return v4 > 0 ? best : null;
+}
+function standingsOf(scores, ids) {
+  const list = ids.filter((id3) => scores[id3] !== void 0).map((id3) => [id3, scores[id3]]).sort((a4, b4) => b4[1] - a4[1]);
+  const out = [];
+  for (const [id3, s4] of list) {
+    const last = out[out.length - 1];
+    if (last && scores[last[0]] === s4) last.push(id3);
+    else out.push([id3]);
+  }
+  return out;
+}
+var POSSE = { horses: 12, need: 8, lose: 5, raider: 5, revive: 10, horse: 5, raiders: (seats) => 6 + 3 * seats };
+function posseWon(home, lost) {
+  return home >= POSSE.need ? true : lost >= POSSE.lose ? false : null;
+}
+function roundOf(info) {
+  return { parallel: "bounty", ghost: "mail", moments: "moment" }[info.mode] || (info.play === "versus" ? "showdown" : "posse");
+}
+
+// drover/sim/pad.js
+var PAD = { ochre: "#b5762a", hurt: "#d0402a", dying: ["#ff2a1a", "#5a0a06"], wanted: "#a3121a", hush: "#9ec8ff" };
+var TRIGGER = { revolver: { weapon: [0.3, 0.55, 0.6] }, repeater: { weapon: [0.3, 0.6, 0.7] }, shotgun: { weapon: [0.35, 0.65, 0.95] }, bow: { resist: [0.15, 0.7] } };
+function lightOf(s4, t4 = 0) {
+  if (!s4) return null;
+  if (s4.hp < 0.25) return PAD.dying[Math.floor(t4 * 3) % 2];
+  return s4.hp < 0.5 ? PAD.hurt : s4.wanted ? PAD.wanted : s4.hush ? PAD.hush : PAD.ochre;
+}
+function triggerOf(s4) {
+  return s4 && s4.aiming ? TRIGGER[s4.weapon] || null : null;
+}
+
+// drover/ui/pad.js
+var PadExtras = class {
+  constructor(game2) {
+    this.ds = E5.DualSense ? E5.DualSense.attach(game2, { light: true, triggers: true }) : null;
+    this.t = 0;
+    this.light = void 0;
+    this.trig = void 0;
+  }
+  /** each frame: the local player's state { hp (0..1), wanted, hush, aiming, weapon }, or null */
+  step(dt3, s4) {
+    const ds3 = this.ds;
+    if (!ds3) return;
+    if (!s4) {
+      if (this.light !== null) {
+        ds3.clear();
+        this.light = null;
+        this.trig = "null";
+      }
+      return;
+    }
+    this.t += dt3;
+    const l4 = lightOf(s4, this.t), r4 = triggerOf(s4), rk = JSON.stringify(r4);
+    if (l4 !== this.light) {
+      this.light = l4;
+      ds3.light(l4);
+    }
+    if (rk !== this.trig) {
+      this.trig = rk;
+      ds3.trigger("right", r4);
+    }
+  }
+};
 
 // drover/net/hub.js
 var H5 = globalThis.AIHub;
@@ -56522,6 +56628,7 @@ var hub = {
   isHost: false,
   server: false,
   mode: null,
+  play: null,
   started: false,
   ended: false,
   timeUp: false,
@@ -56535,7 +56642,7 @@ var hub = {
       hub.active = false;
       return null;
     }
-    Object.assign(hub, { info, me: info.me, players: info.players.slice(), isHost: !!info.isHost, server: !!info.server, mode: info.mode });
+    Object.assign(hub, { info, me: info.me, players: info.players.slice(), isHost: !!info.isHost, server: !!info.server, mode: info.mode, play: info.play || null });
     H5.on("start", () => {
       hub.started = true;
       emit("start");
@@ -57243,16 +57350,16 @@ function geoKit() {
     }
   };
   const frame2 = (m4, n4, yaw = 0, z4 = null) => ({ x: m4 * M4, y: n4 * M4, z: z4 ?? height(m4 * M4, n4 * M4), yaw, c: Math.cos(yaw), s: Math.sin(yaw) });
-  const atP = (P7, lx2, ly2) => [P7.x + (lx2 * P7.c - ly2 * P7.s) * M4, P7.y + (lx2 * P7.s + ly2 * P7.c) * M4];
-  const B4 = (P7, lx2, ly2, lz, w4, d4, h4, lyaw, color2, kind = K_PLAIN, solid = false, ground = false) => {
-    const [x4, y4] = atP(P7, lx2, ly2), a4 = P7.yaw + lyaw, c4 = Math.cos(a4), s4 = Math.sin(a4), z0 = (ground ? height(x4, y4) : P7.z) + lz * M4;
+  const atP = (P8, lx2, ly2) => [P8.x + (lx2 * P8.c - ly2 * P8.s) * M4, P8.y + (lx2 * P8.s + ly2 * P8.c) * M4];
+  const B4 = (P8, lx2, ly2, lz, w4, d4, h4, lyaw, color2, kind = K_PLAIN, solid = false, ground = false) => {
+    const [x4, y4] = atP(P8, lx2, ly2), a4 = P8.yaw + lyaw, c4 = Math.cos(a4), s4 = Math.sin(a4), z0 = (ground ? height(x4, y4) : P8.z) + lz * M4;
     boxAx([x4, y4, z0 + h4 * M4 / 2], [c4 * w4 * M4 / 2, s4 * w4 * M4 / 2, 0], [-s4 * d4 * M4 / 2, c4 * d4 * M4 / 2, 0], [0, 0, h4 * M4 / 2], color2, kind);
     if (solid) solids.push({ x: x4, y: y4, z: z0, w: w4 * M4, d: d4 * M4, h: (solid === true ? h4 : solid) * M4, yaw: a4 });
   };
-  const beam = (P7, a4, b4, w4, t4, color2, kind = K_PLAIN, up2 = [0, 0, 1]) => {
-    const pa4 = [...atP(P7, a4[0], a4[1]), P7.z + a4[2] * M4], pb2 = [...atP(P7, b4[0], b4[1]), P7.z + b4[2] * M4], c4 = [(pa4[0] + pb2[0]) / 2, (pa4[1] + pb2[1]) / 2, (pa4[2] + pb2[2]) / 2];
+  const beam = (P8, a4, b4, w4, t4, color2, kind = K_PLAIN, up2 = [0, 0, 1]) => {
+    const pa4 = [...atP(P8, a4[0], a4[1]), P8.z + a4[2] * M4], pb2 = [...atP(P8, b4[0], b4[1]), P8.z + b4[2] * M4], c4 = [(pa4[0] + pb2[0]) / 2, (pa4[1] + pb2[1]) / 2, (pa4[2] + pb2[2]) / 2];
     const d4 = [(pb2[0] - pa4[0]) / 2, (pb2[1] - pa4[1]) / 2, (pb2[2] - pa4[2]) / 2], L4 = Math.hypot(...d4) || 1, f4 = d4.map((v4) => v4 / L4);
-    const u0 = [up2[0] * P7.c - up2[1] * P7.s, up2[0] * P7.s + up2[1] * P7.c, up2[2]], dt3 = u0[0] * f4[0] + u0[1] * f4[1] + u0[2] * f4[2];
+    const u0 = [up2[0] * P8.c - up2[1] * P8.s, up2[0] * P8.s + up2[1] * P8.c, up2[2]], dt3 = u0[0] * f4[0] + u0[1] * f4[1] + u0[2] * f4[2];
     let u4 = [u0[0] - f4[0] * dt3, u0[1] - f4[1] * dt3, u0[2] - f4[2] * dt3];
     const ul4 = Math.hypot(...u4);
     if (ul4 < 1e-3) u4 = [1, 0, 0];
@@ -57260,46 +57367,46 @@ function geoKit() {
     const s4 = [f4[1] * u4[2] - f4[2] * u4[1], f4[2] * u4[0] - f4[0] * u4[2], f4[0] * u4[1] - f4[1] * u4[0]];
     boxAx(c4, d4, s4.map((v4) => v4 * w4 * M4 / 2), u4.map((v4) => v4 * t4 * M4 / 2), color2, kind);
   };
-  const CYL = (P7, lx2, ly2, lz, r4, h4, color2, kind = K_PLAIN, seg = 10, solid = false, ground = false) => {
-    const [x4, y4] = atP(P7, lx2, ly2), z0 = (ground ? height(x4, y4) : P7.z) + lz * M4;
+  const CYL = (P8, lx2, ly2, lz, r4, h4, color2, kind = K_PLAIN, seg = 10, solid = false, ground = false) => {
+    const [x4, y4] = atP(P8, lx2, ly2), z0 = (ground ? height(x4, y4) : P8.z) + lz * M4;
     cylAx([x4, y4, z0], [x4, y4, z0 + h4 * M4], r4 * M4, seg, color2, kind);
     if (solid) solids.push({ x: x4, y: y4, z: z0, r: r4 * M4, h: h4 * M4 });
   };
-  const pole = (P7, a4, b4, r4, color2, kind = K_PLAIN, seg = 6) => cylAx([...atP(P7, a4[0], a4[1]), P7.z + a4[2] * M4], [...atP(P7, b4[0], b4[1]), P7.z + b4[2] * M4], r4 * M4, seg, color2, kind);
+  const pole = (P8, a4, b4, r4, color2, kind = K_PLAIN, seg = 6) => cylAx([...atP(P8, a4[0], a4[1]), P8.z + a4[2] * M4], [...atP(P8, b4[0], b4[1]), P8.z + b4[2] * M4], r4 * M4, seg, color2, kind);
   return { G: G4, solids, quad: quad2, quadPts, boxAx, cylAx, frame: frame2, atP, B: B4, beam, CYL, pole };
 }
-function cabin(k4, P7, lx2, ly2, w4, d4, h4, o4 = {}) {
+function cabin(k4, P8, lx2, ly2, w4, d4, h4, o4 = {}) {
   const { B: B4, beam } = k4, t4 = 0.15, wall = o4.wall || WOOD2, roof = o4.roof || WOOD_D, kind = o4.batten ? K_BATTEN : K_SIDING, ridge = o4.ridge ?? 0.9;
-  B4(P7, lx2, ly2, -0.4, w4 + 0.4, d4 + 0.4, 0.55, 0, STONE2, K_STONE);
+  B4(P8, lx2, ly2, -0.4, w4 + 0.4, d4 + 0.4, 0.55, 0, STONE2, K_STONE);
   const x0 = lx2 - w4 / 2, x1 = lx2 + w4 / 2, y0 = ly2 - d4 / 2, y1 = ly2 + d4 / 2, door = o4.door ?? lx2;
-  B4(P7, (x0 + door - 0.55) / 2, y0, 0, door - 0.55 - x0, t4, h4, 0, wall, kind, true);
-  B4(P7, (door + 0.55 + x1) / 2, y0, 0, x1 - door - 0.55, t4, h4, 0, wall, kind, true);
-  B4(P7, door, y0, 2.1, 1.1, t4, h4 - 2.1, 0, wall, kind);
-  B4(P7, door, y0 - 0.02, 0, 1, 0.06, 2.05, 0, o4.ruin ? wall : WOOD_D, K_BATTEN);
-  B4(P7, lx2, y1, 0, w4, t4, h4 * (o4.ruin ? 0.55 : 1), 0, wall, kind, true);
+  B4(P8, (x0 + door - 0.55) / 2, y0, 0, door - 0.55 - x0, t4, h4, 0, wall, kind, true);
+  B4(P8, (door + 0.55 + x1) / 2, y0, 0, x1 - door - 0.55, t4, h4, 0, wall, kind, true);
+  B4(P8, door, y0, 2.1, 1.1, t4, h4 - 2.1, 0, wall, kind);
+  B4(P8, door, y0 - 0.02, 0, 1, 0.06, 2.05, 0, o4.ruin ? wall : WOOD_D, K_BATTEN);
+  B4(P8, lx2, y1, 0, w4, t4, h4 * (o4.ruin ? 0.55 : 1), 0, wall, kind, true);
   for (const xx2 of [x0, x1]) {
-    B4(P7, xx2, ly2, 0, t4, d4, h4 * (o4.ruin ? 0.7 : 1), 0, wall, kind, true);
-    if (!o4.ruin) for (let i4 = 0; i4 < 4; i4++) B4(P7, xx2, ly2, h4 + ridge * i4 / 4, t4, d4 * (1 - (i4 + 0.5) / 4), ridge / 4, 0, wall, kind);
+    B4(P8, xx2, ly2, 0, t4, d4, h4 * (o4.ruin ? 0.7 : 1), 0, wall, kind, true);
+    if (!o4.ruin) for (let i4 = 0; i4 < 4; i4++) B4(P8, xx2, ly2, h4 + ridge * i4 / 4, t4, d4 * (1 - (i4 + 0.5) / 4), ridge / 4, 0, wall, kind);
   }
   if (!o4.ruin) {
-    for (const sd3 of [-1, 1]) beam(P7, [lx2, ly2 + sd3 * (d4 / 2 + 0.35), h4 - 0.12], [lx2, ly2, h4 + ridge + 0.05], w4 + 0.6, 0.09, roof, K_SIDING);
-    if (o4.chimney) B4(P7, x1 - 0.6, ly2 + d4 / 4, 0, 0.8, 0.8, h4 + ridge + 0.8, 0, STONE2, K_STONE, true);
+    for (const sd3 of [-1, 1]) beam(P8, [lx2, ly2 + sd3 * (d4 / 2 + 0.35), h4 - 0.12], [lx2, ly2, h4 + ridge + 0.05], w4 + 0.6, 0.09, roof, K_SIDING);
+    if (o4.chimney) B4(P8, x1 - 0.6, ly2 + d4 / 4, 0, 0.8, 0.8, h4 + ridge + 0.8, 0, STONE2, K_STONE, true);
   }
   if (o4.porch) {
-    B4(P7, lx2, y0 - 0.9, 0, w4, 1.8, 0.22, 0, WOOD_L, K_SIDING);
-    for (const xx2 of [x0 + 0.15, x1 - 0.15]) B4(P7, xx2, y0 - 1.7, 0, 0.14, 0.14, h4 - 0.2, 0, WOOD_D);
-    B4(P7, lx2, y0 - 0.95, h4 - 0.25, w4 + 0.2, 2.1, 0.1, 0, roof, K_SIDING);
+    B4(P8, lx2, y0 - 0.9, 0, w4, 1.8, 0.22, 0, WOOD_L, K_SIDING);
+    for (const xx2 of [x0 + 0.15, x1 - 0.15]) B4(P8, xx2, y0 - 1.7, 0, 0.14, 0.14, h4 - 0.2, 0, WOOD_D);
+    B4(P8, lx2, y0 - 0.95, h4 - 0.25, w4 + 0.2, 2.1, 0.1, 0, roof, K_SIDING);
   }
   if (o4.window) {
-    for (const xx2 of [x0 + w4 * 0.22, x1 - w4 * 0.22]) if (Math.abs(xx2 - door) > 1) B4(P7, xx2, y0 - 0.04, 1.1, 0.8, 0.05, 0.7, 0, "#2a2420");
+    for (const xx2 of [x0 + w4 * 0.22, x1 - w4 * 0.22]) if (Math.abs(xx2 - door) > 1) B4(P8, xx2, y0 - 0.04, 1.1, 0.8, 0.05, 0.7, 0, "#2a2420");
   }
 }
-function fenceLine(k4, P7, pts, o4 = {}) {
+function fenceLine(k4, P8, pts, o4 = {}) {
   const hs3 = o4.rope ? [0.95] : [0.55, 1.05], col = o4.color || WOOD2;
   for (let i4 = 0; i4 < pts.length - 1; i4++) {
     const a4 = pts[i4], b4 = pts[i4 + 1], L4 = Math.hypot(b4[0] - a4[0], b4[1] - a4[1]), n4 = Math.max(1, Math.round(L4 / 3)), at7 = [];
     for (let j4 = 0; j4 <= n4; j4++) {
-      const t4 = j4 / n4, [wx2, wy2] = k4.atP(P7, lerp4(a4[0], b4[0], t4), lerp4(a4[1], b4[1], t4)), z4 = height(wx2, wy2);
+      const t4 = j4 / n4, [wx2, wy2] = k4.atP(P8, lerp4(a4[0], b4[0], t4), lerp4(a4[1], b4[1], t4)), z4 = height(wx2, wy2);
       at7.push([wx2, wy2, z4]);
       if (j4 || !i4) k4.boxAx([wx2, wy2, z4 + 0.55 * M4], [0.09 * M4, 0, 0], [0, 0.09 * M4, 0], [0, 0, 0.7 * M4], col, K_PLAIN);
     }
@@ -57314,8 +57421,8 @@ function fenceLine(k4, P7, pts, o4 = {}) {
   }
 }
 function buildCamp(k4) {
-  const [cm3, cn4] = PLACES.camp.at, P7 = k4.frame(cm3, cn4, 0), { B: B4, CYL, beam, pole } = k4;
-  const W4 = k4.frame(cm3 + 7, cn4 - 5, Math.PI, P7.z);
+  const [cm3, cn4] = PLACES.camp.at, P8 = k4.frame(cm3, cn4, 0), { B: B4, CYL, beam, pole } = k4;
+  const W4 = k4.frame(cm3 + 7, cn4 - 5, Math.PI, P8.z);
   B4(W4, 0, 0, 0.85, 3.4, 1.45, 0.6, 0, WOOD2, K_SIDING, 1.7);
   B4(W4, 0, 0, 0.7, 3.6, 1.3, 0.15, 0, WOOD_D);
   for (let i4 = 0; i4 < 7; i4++) {
@@ -57357,11 +57464,11 @@ function buildCamp(k4) {
   B4(Bd3, -0.8, 0, 0.14, 0.45, 0.7, 0.14, 0, CANVAS, K_CANVAS);
   for (let i4 = 0; i4 < 9; i4++) {
     const a4 = i4 / 9 * TAU3;
-    CYL(P7, Math.cos(a4) * 0.55, Math.sin(a4) * 0.55, -0.05, 0.14, 0.2, "#7a7068", K_STONE, 6);
+    CYL(P8, Math.cos(a4) * 0.55, Math.sin(a4) * 0.55, -0.05, 0.14, 0.2, "#7a7068", K_STONE, 6);
   }
-  for (const a4 of [0, 2.1, 4.2]) pole(P7, [Math.cos(a4) * 0.7, Math.sin(a4) * 0.7, 0], [0, 0, 1.45], 0.03, IRON, K_IRON);
-  CYL(P7, 0, 0, 0.5, 0.24, 0.3, IRON, K_IRON, 10);
-  pole(P7, [0, 0, 1.45], [0, 0, 0.8], 0.01, IRON, K_IRON);
+  for (const a4 of [0, 2.1, 4.2]) pole(P8, [Math.cos(a4) * 0.7, Math.sin(a4) * 0.7, 0], [0, 0, 1.45], 0.03, IRON, K_IRON);
+  CYL(P8, 0, 0, 0.5, 0.24, 0.3, IRON, K_IRON, 10);
+  pole(P8, [0, 0, 1.45], [0, 0, 0.8], 0.01, IRON, K_IRON);
   const Bl4 = k4.frame(cm3 + 9, cn4 + 7, 0, height((cm3 + 9) * M4, (cn4 + 7) * M4));
   CYL(Bl4, 0, 0, 0, 0.36, 0.5, "#7a5a3a", K_PLAIN, 10, true);
   for (let i4 = 0; i4 < 7; i4++) pole(Bl4, [0.9 + i4 % 4 * 0.02, -0.55 + i4 % 4 * 0.36, 0.12 + Math.floor(i4 / 4) * 0.26], [1.9, -0.55 + i4 % 4 * 0.36, 0.12 + Math.floor(i4 / 4) * 0.26], 0.12, "#8a6a46", K_PLAIN, 7);
@@ -57385,46 +57492,46 @@ var PAINT = {
 function buildTown(k4) {
   const { B: B4, CYL, beam } = k4, y0 = STREET.y;
   for (const b4 of BUILDINGS) {
-    const s4 = b4.side === "n" ? 1 : -1, P7 = k4.frame(b4.x, b4.y, 0), W4 = b4.w, D4 = b4.d, H6 = b4.h, fy2 = s4 * D4 / 2, paint = PAINT[b4.id] || [b4.c[0], "square"], front = paint[0], wall = E5.shade(front, -0.12), trim = b4.c[1];
-    B4(P7, 0, 0, -0.3, W4 + 0.2, D4 + 0.2, 0.35, 0, STONE2, K_STONE);
-    B4(P7, 0, 0, 0, W4, D4, H6 * 0.74, 0, b4.home ? b4.c[0] : wall, b4.home ? K_SIDING : K_BATTEN);
+    const s4 = b4.side === "n" ? 1 : -1, P8 = k4.frame(b4.x, b4.y, 0), W4 = b4.w, D4 = b4.d, H6 = b4.h, fy2 = s4 * D4 / 2, paint = PAINT[b4.id] || [b4.c[0], "square"], front = paint[0], wall = E5.shade(front, -0.12), trim = b4.c[1];
+    B4(P8, 0, 0, -0.3, W4 + 0.2, D4 + 0.2, 0.35, 0, STONE2, K_STONE);
+    B4(P8, 0, 0, 0, W4, D4, H6 * 0.74, 0, b4.home ? b4.c[0] : wall, b4.home ? K_SIDING : K_BATTEN);
     if (b4.home || paint[1] === "barn") {
       const rh3 = b4.home ? 1.6 : 2.4;
-      for (const sd3 of [-1, 1]) beam(P7, [0, sd3 * (D4 / 2 + 0.3), H6 * 0.74 - 0.1], [0, 0, H6 * 0.74 + rh3], W4 + 0.5, 0.14, "#5a4636", K_SIDING);
-      for (const xx2 of [-W4 / 2, W4 / 2]) for (let i4 = 0; i4 < 4; i4++) B4(P7, xx2, 0, H6 * 0.74 + rh3 * i4 / 4, 0.12, D4 * (1 - (i4 + 0.5) / 4), rh3 / 4, 0, b4.home ? b4.c[0] : wall, K_SIDING);
-    } else B4(P7, 0, 0, H6 * 0.74, W4 + 0.3, D4 + 0.3, 0.22, 0, "#5a4636", K_SIDING);
+      for (const sd3 of [-1, 1]) beam(P8, [0, sd3 * (D4 / 2 + 0.3), H6 * 0.74 - 0.1], [0, 0, H6 * 0.74 + rh3], W4 + 0.5, 0.14, "#5a4636", K_SIDING);
+      for (const xx2 of [-W4 / 2, W4 / 2]) for (let i4 = 0; i4 < 4; i4++) B4(P8, xx2, 0, H6 * 0.74 + rh3 * i4 / 4, 0.12, D4 * (1 - (i4 + 0.5) / 4), rh3 / 4, 0, b4.home ? b4.c[0] : wall, K_SIDING);
+    } else B4(P8, 0, 0, H6 * 0.74, W4 + 0.3, D4 + 0.3, 0.22, 0, "#5a4636", K_SIDING);
     if (b4.home) {
-      B4(P7, 0, fy2 + s4 * 0.04, 0, 1, 0.1, 2.05, 0, "#3e3024", K_BATTEN);
-      for (const wx2 of [-W4 * 0.28, W4 * 0.28]) B4(P7, wx2, fy2 + s4 * 0.04, 1.1, 0.9, 0.08, 0.8, 0, "#2a2e32");
+      B4(P8, 0, fy2 + s4 * 0.04, 0, 1, 0.1, 2.05, 0, "#3e3024", K_BATTEN);
+      for (const wx2 of [-W4 * 0.28, W4 * 0.28]) B4(P8, wx2, fy2 + s4 * 0.04, 1.1, 0.9, 0.08, 0.8, 0, "#2a2e32");
       continue;
     }
-    B4(P7, 0, fy2 + s4 * 0.15, 0, W4, 0.3, H6, 0, front, K_SIDING);
+    B4(P8, 0, fy2 + s4 * 0.15, 0, W4, 0.3, H6, 0, front, K_SIDING);
     if (paint[1] === "step") {
-      B4(P7, 0, fy2 + s4 * 0.15, H6, W4 * 0.6, 0.3, 0.9, 0, front, K_SIDING);
-      B4(P7, 0, fy2 + s4 * 0.15, H6 + 0.9, W4 * 0.3, 0.3, 0.6, 0, front, K_SIDING);
-      B4(P7, 0, fy2 + s4 * 0.32, H6 + 1.5, W4 * 0.34, 0.14, 0.14, 0, trim);
+      B4(P8, 0, fy2 + s4 * 0.15, H6, W4 * 0.6, 0.3, 0.9, 0, front, K_SIDING);
+      B4(P8, 0, fy2 + s4 * 0.15, H6 + 0.9, W4 * 0.3, 0.3, 0.6, 0, front, K_SIDING);
+      B4(P8, 0, fy2 + s4 * 0.32, H6 + 1.5, W4 * 0.34, 0.14, 0.14, 0, trim);
     }
-    B4(P7, 0, fy2 + s4 * 0.32, H6 - 0.45, W4 + 0.2, 0.24, 0.32, 0, trim);
-    B4(P7, 0, fy2 + s4 * 0.32, H6 * 0.55, W4 * 0.8, 0.14, 1.15, 0, trim, K_SIDING);
-    B4(P7, 0, fy2 + s4 * 0.36, H6 * 0.55 + 0.2, W4 * 0.72, 0.1, 0.75, 0, E5.shade(front, -0.35), K_PLAIN);
-    B4(P7, 0, fy2 + s4 * 1.45, 3.3, W4, 2.7, 0.18, 0, "#6a5440", K_SIDING);
-    for (const px2 of [-W4 / 2 + 0.3, W4 / 2 - 0.3]) B4(P7, px2, fy2 + s4 * 2.5, 0, 0.2, 0.2, 3.3, 0, "#5a4636");
-    B4(P7, 0, fy2 + s4 * 1.45, 0, W4, 2.7, 0.32, 0, "#8a7050", K_SIDING);
-    B4(P7, b4.door[0] - b4.x, fy2 + s4 * 0.32, 0.3, 1.3, 0.12, 2.3, 0, "#3e3024", K_BATTEN);
-    for (const wx2 of [-W4 * 0.3, W4 * 0.3]) B4(P7, wx2, fy2 + s4 * 0.32, 1.2, 1.3, 0.1, 1.2, 0, "#2a2e32");
+    B4(P8, 0, fy2 + s4 * 0.32, H6 - 0.45, W4 + 0.2, 0.24, 0.32, 0, trim);
+    B4(P8, 0, fy2 + s4 * 0.32, H6 * 0.55, W4 * 0.8, 0.14, 1.15, 0, trim, K_SIDING);
+    B4(P8, 0, fy2 + s4 * 0.36, H6 * 0.55 + 0.2, W4 * 0.72, 0.1, 0.75, 0, E5.shade(front, -0.35), K_PLAIN);
+    B4(P8, 0, fy2 + s4 * 1.45, 3.3, W4, 2.7, 0.18, 0, "#6a5440", K_SIDING);
+    for (const px2 of [-W4 / 2 + 0.3, W4 / 2 - 0.3]) B4(P8, px2, fy2 + s4 * 2.5, 0, 0.2, 0.2, 3.3, 0, "#5a4636");
+    B4(P8, 0, fy2 + s4 * 1.45, 0, W4, 2.7, 0.32, 0, "#8a7050", K_SIDING);
+    B4(P8, b4.door[0] - b4.x, fy2 + s4 * 0.32, 0.3, 1.3, 0.12, 2.3, 0, "#3e3024", K_BATTEN);
+    for (const wx2 of [-W4 * 0.3, W4 * 0.3]) B4(P8, wx2, fy2 + s4 * 0.32, 1.2, 1.3, 0.1, 1.2, 0, "#2a2e32");
   }
   for (const [x4, y4] of LAMPS) {
-    const P7 = k4.frame(x4, y4, 0);
-    CYL(P7, 0, 0, 0, 0.09, 3.2, "#3a3028", K_IRON, 6, true);
-    B4(P7, 0, 0, 3.15, 0.5, 0.5, 0.1, 0, "#3a3028", K_IRON);
+    const P8 = k4.frame(x4, y4, 0);
+    CYL(P8, 0, 0, 0, 0.09, 3.2, "#3a3028", K_IRON, 6, true);
+    B4(P8, 0, 0, 3.15, 0.5, 0.5, 0.1, 0, "#3a3028", K_IRON);
   }
   for (const id3 of ["saloon", "store", "livery", "marshal"]) {
     const b4 = BUILDINGS.find((q4) => q4.id === id3), s4 = b4.side === "n" ? -1 : 1, yy2 = b4.door[1] - s4 * 3.2;
-    const P7 = k4.frame(b4.door[0] + 3.5, yy2, 0);
-    B4(P7, -1.6, 0, 0, 0.16, 0.16, 1.1, 0, WOOD_D);
-    B4(P7, 1.6, 0, 0, 0.16, 0.16, 1.1, 0, WOOD_D);
-    B4(P7, 0, 0, 0.98, 3.6, 0.12, 0.12, 0, WOOD2);
-    k4.solids.push({ x: P7.x, y: P7.y, z: P7.z, w: 3.4 * M4, d: 0.3 * M4, h: 1.1 * M4, yaw: 0 });
+    const P8 = k4.frame(b4.door[0] + 3.5, yy2, 0);
+    B4(P8, -1.6, 0, 0, 0.16, 0.16, 1.1, 0, WOOD_D);
+    B4(P8, 1.6, 0, 0, 0.16, 0.16, 1.1, 0, WOOD_D);
+    B4(P8, 0, 0, 0.98, 3.6, 0.12, 0.12, 0, WOOD2);
+    k4.solids.push({ x: P8.x, y: P8.y, z: P8.z, w: 3.4 * M4, d: 0.3 * M4, h: 1.1 * M4, yaw: 0 });
     if (id3 !== "marshal") {
       const T6 = k4.frame(b4.door[0] - 3.5, yy2, 0);
       B4(T6, 0, 0, 0, 2.2, 0.7, 0.6, 0, WOOD_D, K_SIDING, true);
@@ -57433,8 +57540,8 @@ function buildTown(k4) {
   }
   const dp2 = BUILDINGS.find((q4) => q4.id === "depot");
   if (dp2) {
-    const P7 = k4.frame(dp2.x, dp2.y + dp2.d / 2 + 3.2, 0);
-    B4(P7, 0, 0, 0, dp2.w + 6, 3.4, 0.5, 0, WOOD_L, K_SIDING, 0.5);
+    const P8 = k4.frame(dp2.x, dp2.y + dp2.d / 2 + 3.2, 0);
+    B4(P8, 0, 0, 0, dp2.w + 6, 3.4, 0.5, 0, WOOD_L, K_SIDING, 0.5);
   }
   const Wt3 = k4.frame(1326, 1027, 0);
   for (const [x4, y4] of [[-1.4, -1.4], [1.4, -1.4], [1.4, 1.4], [-1.4, 1.4]]) beam(Wt3, [x4 * 1.15, y4 * 1.15, 0], [x4, y4, 6], 0.22, 0.22, WOOD_D);
@@ -57467,15 +57574,15 @@ function buildRail(k4) {
     void gnd;
     for (let bi4 = 0; bi4 < nb2; bi4++) {
       const tt3 = (bi4 + 0.5) / nb2;
-      const bm3 = m0 + dm3 * tt3, bn4 = n0 + dn4 * tt3, gz = height(bm3 * M4, bn4 * M4), P7 = { x: bm3 * M4, y: bn4 * M4, z: gz, yaw: Math.atan2(f4[1], f4[0]), c: f4[0], s: f4[1] }, hh3 = (lerp4(h0, h1, tt3) * M4 - gz) / M4;
+      const bm3 = m0 + dm3 * tt3, bn4 = n0 + dn4 * tt3, gz = height(bm3 * M4, bn4 * M4), P8 = { x: bm3 * M4, y: bn4 * M4, z: gz, yaw: Math.atan2(f4[1], f4[0]), c: f4[0], s: f4[1] }, hh3 = (lerp4(h0, h1, tt3) * M4 - gz) / M4;
       if (hh3 < 0.35) continue;
       anyBent = true;
-      for (const sd3 of [-1.3, -0.45, 0.45, 1.3]) k4.beam(P7, [0, sd3 * 1.15, -0.5], [0, sd3, hh3], 0.22, 0.22, "#5a4636");
-      k4.beam(P7, [0, -1.3, hh3 * 0.5], [0, 1.3, hh3 * 0.5], 0.12, 0.16, "#6a5240");
-      k4.beam(P7, [0, -1.25, hh3 * 0.15], [0, 1.25, hh3 * 0.85], 0.1, 0.14, "#6a5240");
-      k4.beam(P7, [0, 1.25, hh3 * 0.15], [0, -1.25, hh3 * 0.85], 0.1, 0.14, "#6a5240");
-      k4.beam(P7, [-len2 / nb2 / 2, -0.9, hh3 - 0.05], [len2 / nb2 / 2, -0.9, hh3 - 0.05], 0.3, 0.3, "#5a4636");
-      k4.beam(P7, [-len2 / nb2 / 2, 0.9, hh3 - 0.05], [len2 / nb2 / 2, 0.9, hh3 - 0.05], 0.3, 0.3, "#5a4636");
+      for (const sd3 of [-1.3, -0.45, 0.45, 1.3]) k4.beam(P8, [0, sd3 * 1.15, -0.5], [0, sd3, hh3], 0.22, 0.22, "#5a4636");
+      k4.beam(P8, [0, -1.3, hh3 * 0.5], [0, 1.3, hh3 * 0.5], 0.12, 0.16, "#6a5240");
+      k4.beam(P8, [0, -1.25, hh3 * 0.15], [0, 1.25, hh3 * 0.85], 0.1, 0.14, "#6a5240");
+      k4.beam(P8, [0, 1.25, hh3 * 0.15], [0, -1.25, hh3 * 0.85], 0.1, 0.14, "#6a5240");
+      k4.beam(P8, [-len2 / nb2 / 2, -0.9, hh3 - 0.05], [len2 / nb2 / 2, -0.9, hh3 - 0.05], 0.3, 0.3, "#5a4636");
+      k4.beam(P8, [-len2 / nb2 / 2, 0.9, hh3 - 0.05], [len2 / nb2 / 2, 0.9, hh3 - 0.05], 0.3, 0.3, "#5a4636");
     }
   }
 }
@@ -57495,8 +57602,8 @@ function buildNotch(k4) {
     k4.CYL(F4, Math.cos(a4) * 0.6, Math.sin(a4) * 0.6, -0.05, 0.15, 0.22, "#6a6058", K_STONE, 6);
   }
   for (const [u4, v4] of [[60, 8], [64, 9], [100, 13]]) {
-    const P7 = S4(u4, v4);
-    k4.B(P7, 0, 0, 0, 0.9, 0.9, 0.9, 0.3, WOOD2, K_SIDING, true);
+    const P8 = S4(u4, v4);
+    k4.B(P8, 0, 0, 0, 0.9, 0.9, 0.9, 0.3, WOOD2, K_SIDING, true);
   }
   const [lm3, ln4] = along2(18, -30), L4 = k4.frame(lm3, ln4, yaw);
   for (const [x4, y4] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) k4.pole(L4, [x4 * 1.1, y4 * 1.1, -0.3], [x4, y4, 3.2], 0.09, WOOD_D);
@@ -57510,35 +57617,35 @@ function buildNotch(k4) {
   }
 }
 function buildLineCamp(k4) {
-  const [cm3, cn4] = PLACES.linecamp.at, P7 = k4.frame(cm3, cn4, 0);
-  cabin(k4, P7, 0, -4, 7, 5, 2.6, { porch: true, door: 0, window: true, chimney: true });
-  k4.B(P7, 1.1, -7, 0, 1.25, 0.8, 0.72, 0.15, "#7a5a3a", K_PLAIN);
-  for (const bx2 of [-0.42, 0, 0.42]) k4.B(P7, 1.1 + bx2, -7, 0, 0.1, 0.84, 0.76, 0.15, "#24201e", K_IRON);
-  k4.B(P7, 1.1, -7, 0.72, 1.3, 0.84, 0.1, 0.15, "#5a4630", K_SIDING);
-  k4.B(P7, 1.1, -7.43, 0.42, 0.22, 0.04, 0.24, 0.15, "#b8a060", K_IRON);
-  fenceLine(k4, P7, [[-16, -16], [16, -16], [16, 14], [-16, 14], [-16, -16]], { gap: 2 });
-  k4.CYL(P7, 4.6, -7.4, 0, 0.4, 1, WOOD2, K_BATTEN, 10, true);
-  k4.CYL(P7, 4.6, -7.4, 0.2, 0.42, 0.06, IRON, K_IRON, 10);
-  k4.CYL(P7, 4.6, -7.4, 0.8, 0.42, 0.06, IRON, K_IRON, 10);
+  const [cm3, cn4] = PLACES.linecamp.at, P8 = k4.frame(cm3, cn4, 0);
+  cabin(k4, P8, 0, -4, 7, 5, 2.6, { porch: true, door: 0, window: true, chimney: true });
+  k4.B(P8, 1.1, -7, 0, 1.25, 0.8, 0.72, 0.15, "#7a5a3a", K_PLAIN);
+  for (const bx2 of [-0.42, 0, 0.42]) k4.B(P8, 1.1 + bx2, -7, 0, 0.1, 0.84, 0.76, 0.15, "#24201e", K_IRON);
+  k4.B(P8, 1.1, -7, 0.72, 1.3, 0.84, 0.1, 0.15, "#5a4630", K_SIDING);
+  k4.B(P8, 1.1, -7.43, 0.42, 0.22, 0.04, 0.24, 0.15, "#b8a060", K_IRON);
+  fenceLine(k4, P8, [[-16, -16], [16, -16], [16, 14], [-16, 14], [-16, -16]], { gap: 2 });
+  k4.CYL(P8, 4.6, -7.4, 0, 0.4, 1, WOOD2, K_BATTEN, 10, true);
+  k4.CYL(P8, 4.6, -7.4, 0.2, 0.42, 0.06, IRON, K_IRON, 10);
+  k4.CYL(P8, 4.6, -7.4, 0.8, 0.42, 0.06, IRON, K_IRON, 10);
   const T6 = k4.frame(cm3 + 11, cn4 + 9, 0.5);
   for (const [x4, y4] of [[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]]) k4.pole(T6, [x4 * 1.05, y4 * 1.05, 0], [x4, y4, 4], 0.1, WOOD_D);
   k4.B(T6, 0, 0, 3.9, 2.2, 2.2, 0.12, 0, WOOD_L, K_SIDING);
   for (const [x4, y4, w4, d4] of [[0, -1.05, 2.2, 0.08], [0, 1.05, 2.2, 0.08], [-1.05, 0, 0.08, 2.2], [1.05, 0, 0.08, 2.2]]) k4.B(T6, x4, y4, 4, w4, d4, 0.9, 0, WOOD2, K_SIDING);
 }
 function buildWindmill(k4) {
-  const [cm3, cn4] = PLACES.windmill.at, P7 = k4.frame(cm3, cn4, 0), H6 = 9;
-  for (const [x4, y4] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) k4.beam(P7, [x4 * 1.6, y4 * 1.6, 0], [x4 * 0.35, y4 * 0.35, H6], 0.24, 0.24, WOOD_D);
+  const [cm3, cn4] = PLACES.windmill.at, P8 = k4.frame(cm3, cn4, 0), H6 = 9;
+  for (const [x4, y4] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) k4.beam(P8, [x4 * 1.6, y4 * 1.6, 0], [x4 * 0.35, y4 * 0.35, H6], 0.24, 0.24, WOOD_D);
   for (const h4 of [2.2, 4.6, 7]) {
     const w4 = lerp4(1.6, 0.35, h4 / H6);
-    for (const [a4, b4] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) k4.beam(P7, [a4[0] * w4, a4[1] * w4, h4], [b4[0] * w4, b4[1] * w4, h4], 0.08, 0.08, WOOD2);
+    for (const [a4, b4] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) k4.beam(P8, [a4[0] * w4, a4[1] * w4, h4], [b4[0] * w4, b4[1] * w4, h4], 0.08, 0.08, WOOD2);
   }
-  k4.B(P7, 0, 0, H6, 1.2, 1.2, 0.12, 0, WOOD_L);
-  k4.pole(P7, [0, 0, H6 + 0.2], [-2.6, 0, H6 + 0.5], 0.06, IRON, K_IRON);
-  k4.B(P7, -3.1, 0, H6 - 0.1, 1.7, 0.06, 1.2, 0, "#b0705a", K_IRON);
-  k4.solids.push({ x: P7.x, y: P7.y, z: P7.z, w: 3.2 * M4, d: 3.2 * M4, h: 3 * M4, yaw: 0 });
-  k4.CYL(P7, 4.5, 3, 0, 1.6, 1.2, WOOD2, K_BATTEN, 14, true);
-  k4.CYL(P7, 4.5, 3, 0.3, 1.63, 0.08, IRON, K_IRON, 14);
-  k4.CYL(P7, 4.5, 3, 1, 1.63, 0.08, IRON, K_IRON, 14);
+  k4.B(P8, 0, 0, H6, 1.2, 1.2, 0.12, 0, WOOD_L);
+  k4.pole(P8, [0, 0, H6 + 0.2], [-2.6, 0, H6 + 0.5], 0.06, IRON, K_IRON);
+  k4.B(P8, -3.1, 0, H6 - 0.1, 1.7, 0.06, 1.2, 0, "#b0705a", K_IRON);
+  k4.solids.push({ x: P8.x, y: P8.y, z: P8.z, w: 3.2 * M4, d: 3.2 * M4, h: 3 * M4, yaw: 0 });
+  k4.CYL(P8, 4.5, 3, 0, 1.6, 1.2, WOOD2, K_BATTEN, 14, true);
+  k4.CYL(P8, 4.5, 3, 0.3, 1.63, 0.08, IRON, K_IRON, 14);
+  k4.CYL(P8, 4.5, 3, 1, 1.63, 0.08, IRON, K_IRON, 14);
   cabin(k4, k4.frame(cm3 - 14, cn4 + 7, 0.25), 0, 0, 6, 5, 2.8, { ruin: true, chimney: false, door: -1, wall: "#8a7458" });
   k4.B(k4.frame(cm3 - 14, cn4 + 7, 0.25), 3.2, 1, 0, 0.9, 0.9, 3.8, 0, STONE2, K_STONE, true);
   {
@@ -57568,38 +57675,38 @@ function buildLandmarks(k4) {
     }
   }
   {
-    const [m4, n4] = PLACES.sentinel.at, P7 = k4.frame(m4, n4, 0.7), S4 = 1.7, sc4 = (v4) => v4.map((q4) => q4 * S4);
-    k4.pole(P7, [0, 0, -0.5], [0.35, 0.2, 11], 0.72, BARK, K_PLAIN, 9);
-    for (const [a0, b0, r0] of [[[0.1, 0.05, 3.2], [2.6, 0.8, 6.2], 0.2], [[0.15, 0.08, 4.4], [-1.9, 1.2, 7.6], 0.18], [[0.2, 0.1, 6.2], [1.1, -1.6, 9.2], 0.14], [[2.6, 0.8, 6.2], [3.6, 0.2, 7.6], 0.09], [[-1.9, 1.2, 7.6], [-2.4, 0.4, 8.8], 0.08], [[0.2, 0.1, 6.4], [-0.6, -0.3, 8.6], 0.12]]) k4.pole(P7, sc4(a0), sc4(b0), r0 * S4, BARK, K_PLAIN, 6);
-    k4.solids.push({ x: P7.x, y: P7.y, z: P7.z, r: 0.75 * M4, h: 8 * M4 });
+    const [m4, n4] = PLACES.sentinel.at, P8 = k4.frame(m4, n4, 0.7), S4 = 1.7, sc4 = (v4) => v4.map((q4) => q4 * S4);
+    k4.pole(P8, [0, 0, -0.5], [0.35, 0.2, 11], 0.72, BARK, K_PLAIN, 9);
+    for (const [a0, b0, r0] of [[[0.1, 0.05, 3.2], [2.6, 0.8, 6.2], 0.2], [[0.15, 0.08, 4.4], [-1.9, 1.2, 7.6], 0.18], [[0.2, 0.1, 6.2], [1.1, -1.6, 9.2], 0.14], [[2.6, 0.8, 6.2], [3.6, 0.2, 7.6], 0.09], [[-1.9, 1.2, 7.6], [-2.4, 0.4, 8.8], 0.08], [[0.2, 0.1, 6.4], [-0.6, -0.3, 8.6], 0.12]]) k4.pole(P8, sc4(a0), sc4(b0), r0 * S4, BARK, K_PLAIN, 6);
+    k4.solids.push({ x: P8.x, y: P8.y, z: P8.z, r: 0.75 * M4, h: 8 * M4 });
   }
   {
-    const [m4, n4] = PLACES.cairn.at, P7 = k4.frame(m4, n4, 0);
+    const [m4, n4] = PLACES.cairn.at, P8 = k4.frame(m4, n4, 0);
     for (let i4 = 0; i4 < 7; i4++) {
       const r4 = 0.9 - i4 * 0.11, z4 = i4 * 0.32;
       for (let j4 = 0; j4 < 5 - Math.floor(i4 / 2); j4++) {
         const a4 = j4 / (5 - Math.floor(i4 / 2)) * TAU3 + i4;
-        k4.CYL(P7, Math.cos(a4) * r4 * 0.8, Math.sin(a4) * r4 * 0.8, z4 * 1.3, r4 * 0.65, 0.44, j4 % 2 ? "#d0c4ae" : "#bcb09a", K_STONE, 7);
+        k4.CYL(P8, Math.cos(a4) * r4 * 0.8, Math.sin(a4) * r4 * 0.8, z4 * 1.3, r4 * 0.65, 0.44, j4 % 2 ? "#d0c4ae" : "#bcb09a", K_STONE, 7);
       }
     }
-    k4.pole(P7, [0, 0, 2], [0, 0, 3.4], 0.06, BARK);
-    k4.solids.push({ x: P7.x, y: P7.y, z: P7.z, r: 1.1 * M4, h: 2.2 * M4 });
+    k4.pole(P8, [0, 0, 2], [0, 0, 3.4], 0.06, BARK);
+    k4.solids.push({ x: P8.x, y: P8.y, z: P8.z, r: 1.1 * M4, h: 2.2 * M4 });
   }
   {
     const [m4, n4] = PLACES.bones.at;
     for (const [dm3, dn4, a4] of [[-6, 4, 0.4], [9, -7, 2.2], [-4, 14, 1.3], [3, 2.5, 3.6]]) {
-      const P7 = k4.frame(m4 + dm3, n4 + dn4, a4), Z4 = 1.5, q4 = (v4) => [v4[0] * Z4, v4[1] * Z4, v4[2] * Z4];
-      k4.pole(P7, q4([-1, 0, 0.25]), q4([1.1, 0, 0.32]), 0.1, BONE);
+      const P8 = k4.frame(m4 + dm3, n4 + dn4, a4), Z4 = 1.5, q4 = (v4) => [v4[0] * Z4, v4[1] * Z4, v4[2] * Z4];
+      k4.pole(P8, q4([-1, 0, 0.25]), q4([1.1, 0, 0.32]), 0.1, BONE);
       for (let i4 = 0; i4 < 7; i4++) {
         const x4 = -0.8 + i4 * 0.25;
         for (const sd3 of [-1, 1]) {
-          k4.pole(P7, q4([x4, 0, 0.3]), q4([x4, sd3 * 0.32, 0.45]), 0.05, BONE);
-          k4.pole(P7, q4([x4, sd3 * 0.32, 0.45]), q4([x4 - 0.05, sd3 * 0.42, 0.06]), 0.05, BONE);
+          k4.pole(P8, q4([x4, 0, 0.3]), q4([x4, sd3 * 0.32, 0.45]), 0.05, BONE);
+          k4.pole(P8, q4([x4, sd3 * 0.32, 0.45]), q4([x4 - 0.05, sd3 * 0.42, 0.06]), 0.05, BONE);
         }
       }
-      k4.B(P7, 1.45 * Z4, 0, 0.05, 0.5 * Z4, 0.3 * Z4, 0.26 * Z4, 0.1, BONE);
-      k4.B(P7, 1.62 * Z4, 0, 0.18, 0.08, 0.34, 0.1, 0.1, "#3a3430");
-      for (const sd3 of [-1, 1]) k4.pole(P7, q4([1.3, sd3 * 0.12, 0.26]), q4([1.15, sd3 * 0.7, 0.62]), 0.04, BONE);
+      k4.B(P8, 1.45 * Z4, 0, 0.05, 0.5 * Z4, 0.3 * Z4, 0.26 * Z4, 0.1, BONE);
+      k4.B(P8, 1.62 * Z4, 0, 0.18, 0.08, 0.34, 0.1, 0.1, "#3a3430");
+      for (const sd3 of [-1, 1]) k4.pole(P8, q4([1.3, sd3 * 0.12, 0.26]), q4([1.15, sd3 * 0.7, 0.62]), 0.04, BONE);
     }
     const W4 = k4.frame(m4 + 2, n4 - 12, -0.6);
     k4.B(W4, 0, 0, 0.1, 2.8, 1.3, 0.45, 0.12, "#7a6650", K_SIDING);
@@ -57607,8 +57714,8 @@ function buildLandmarks(k4) {
     k4.cylAx([...k4.atP(W4, -1.1, 0.9), W4.z + 0.2 * M4], [...k4.atP(W4, -1.1, 1), W4.z + 0.2 * M4], 0.62 * M4, 10, "#5a4a3a", K_PLAIN);
   }
   {
-    const [m4, n4] = PLACES.ford.at, P7 = k4.frame(m4, n4, 0);
-    for (let i4 = 0; i4 < 6; i4++) k4.CYL(P7, -6 + i4 * 2.3, 6 + i4 % 2 * 0.8, -0.6, 0.45, 0.7, "#7a7062", K_STONE, 7, false, true);
+    const [m4, n4] = PLACES.ford.at, P8 = k4.frame(m4, n4, 0);
+    for (let i4 = 0; i4 < 6; i4++) k4.CYL(P8, -6 + i4 * 2.3, 6 + i4 % 2 * 0.8, -0.6, 0.45, 0.7, "#7a7062", K_STONE, 7, false, true);
     const S4 = k4.frame(m4 - 14, n4 - 12, 0.4);
     k4.pole(S4, [0, 0, 0], [0, 0, 2.2], 0.07, WOOD_D);
     k4.B(S4, 0.55, 0, 1.6, 1.1, 0.06, 0.32, 0, WOOD_L, K_SIDING);
@@ -57676,13 +57783,13 @@ function structureMesh(world, G4) {
 function waterMesh(world) {
   const T32 = E5.THREE, { attribute, positionWorld, sin, uniform, vec3, float } = E5.TSL, L4 = creekLine;
   if (!L4.length) return null;
-  const P7 = [], N5 = [], I4 = [], C5 = [];
+  const P8 = [], N5 = [], I4 = [], C5 = [];
   const i0 = L4.findIndex(([m4, n4]) => Math.hypot(m4 - NOTCH.mouth[0], n4 - NOTCH.mouth[1]) > 80);
   for (let i4 = i0; i4 < L4.length; i4++) {
     const a4 = L4[Math.max(0, i4 - 1)], b4 = L4[Math.min(L4.length - 1, i4 + 1)], dm3 = b4[0] - a4[0], dn4 = b4[1] - a4[1], l4 = Math.hypot(dm3, dn4) || 1, r4 = [-dn4 / l4, dm3 / l4];
     const [m4, n4, h4] = L4[i4], ford = Math.hypot(m4 - 930, n4 - 820) < 26, half = (ford ? 9 : 5.5) + 1.6;
     for (const sd3 of [-1, 1]) {
-      P7.push(m4 + r4[0] * half * sd3, h4, n4 + r4[1] * half * sd3);
+      P8.push(m4 + r4[0] * half * sd3, h4, n4 + r4[1] * half * sd3);
       N5.push(0, 1, 0);
       C5.push(sd3 < 0 ? 0 : 1);
     }
@@ -57692,7 +57799,7 @@ function waterMesh(world) {
     }
   }
   const geo = new T32.BufferGeometry();
-  geo.setAttribute("position", new T32.Float32BufferAttribute(P7, 3));
+  geo.setAttribute("position", new T32.Float32BufferAttribute(P8, 3));
   geo.setAttribute("normal", new T32.Float32BufferAttribute(N5, 3));
   geo.setAttribute("across", new T32.Float32BufferAttribute(C5, 1));
   geo.setIndex(I4);
@@ -57721,7 +57828,7 @@ var SCAT = {
   rock: (s4) => ["rock", { params: { r: 7.5, seed: s4 }, mats: { s: "#b07450 noise" } }]
 };
 function nearPlace(m4, n4) {
-  for (const P7 of Object.values(PLACES)) if (Math.hypot(m4 - P7.at[0], n4 - P7.at[1]) < Math.max(45, (P7.r || 0) + 25)) return true;
+  for (const P8 of Object.values(PLACES)) if (Math.hypot(m4 - P8.at[0], n4 - P8.at[1]) < Math.max(45, (P8.r || 0) + 25)) return true;
   const [am3, an4] = NOTCH.mouth, [bm3, bn4] = NOTCH.end, dx2 = bm3 - am3, dy2 = bn4 - an4, t4 = clamp4(((m4 - am3) * dx2 + (n4 - an4) * dy2) / (dx2 * dx2 + dy2 * dy2), -0.3, 1);
   return Math.hypot(m4 - am3 - dx2 * t4, n4 - an4 - dy2 * t4) < NOTCH.w * 0.5 + 14;
 }
@@ -57892,13 +57999,13 @@ function grassMeshes(world, grass) {
   }
 }
 function buildGrass(world, D4, slot, tx2, ty2) {
-  const geo = slot.mesh.geometry, P7 = geo.attributes.position.array, C5 = geo.attributes.color.array, Tp2 = geo.attributes.tip.array, T6 = world.terrain;
+  const geo = slot.mesh.geometry, P8 = geo.attributes.position.array, C5 = geo.attributes.color.array, Tp2 = geo.attributes.tip.array, T6 = world.terrain;
   const r4 = E5.rng(tx2 * 92837111 ^ ty2 * 689287499 | 0), col = [0, 0, 0], nm3 = [0, 0, 1], step = 1.2 / Math.sqrt(Math.max(0.2, D4.tier.grass));
   let v4 = 0;
   const put = (x4, y4, z4, c4, kk, t4) => {
-    P7[v4 * 3] = x4 / M4;
-    P7[v4 * 3 + 1] = z4 / M4;
-    P7[v4 * 3 + 2] = y4 / M4;
+    P8[v4 * 3] = x4 / M4;
+    P8[v4 * 3 + 1] = z4 / M4;
+    P8[v4 * 3 + 2] = y4 / M4;
     C5[v4 * 3] = srgb(clamp4(c4[0] * kk, 0, 255) / 255);
     C5[v4 * 3 + 1] = srgb(clamp4(c4[1] * kk, 0, 255) / 255);
     C5[v4 * 3 + 2] = srgb(clamp4(c4[2] * kk, 0, 255) / 255);
@@ -58384,17 +58491,17 @@ var Combat = class {
   }
   /** black powder's smoke: a puff thrown out along the shot that hangs, grows and rises (only the picture: Math.random, never the shot's dice) */
   smoke(p4, d4, W4) {
-    const P7 = this.o.particles;
-    if (!P7) return;
+    const P8 = this.o.particles;
+    if (!P8) return;
     const n4 = W4.pellets ? 11 : 8, big = W4.pellets ? 1.3 : 1;
     for (let i4 = 0; i4 < n4; i4++) {
       const v4 = (25 + Math.random() * 70) * big, q4 = 2 + Math.random() * 4;
-      P7.add({ kind: "smoke", x: p4[0] + d4[0] * q4, y: p4[1] + d4[1] * q4, z: p4[2] + d4[2] * q4, vx: d4[0] * v4 + (Math.random() - 0.5) * 22, vy: d4[1] * v4 + (Math.random() - 0.5) * 22, vz: d4[2] * v4 + 3 + Math.random() * 10, g: -5, drag: 3.4, max: 0.6 + Math.random() * 0.8, size: 0.95 * big * (0.6 + Math.random() * 0.8), color: ["#e2ded4", "#cfcabe", "#b9b4a8"][Math.floor(Math.random() * 3)] });
+      P8.add({ kind: "smoke", x: p4[0] + d4[0] * q4, y: p4[1] + d4[1] * q4, z: p4[2] + d4[2] * q4, vx: d4[0] * v4 + (Math.random() - 0.5) * 22, vy: d4[1] * v4 + (Math.random() - 0.5) * 22, vz: d4[2] * v4 + 3 + Math.random() * 10, g: -5, drag: 3.4, max: 0.6 + Math.random() * 0.8, size: 0.95 * big * (0.6 + Math.random() * 0.8), color: ["#e2ded4", "#cfcabe", "#b9b4a8"][Math.floor(Math.random() * 3)] });
     }
   }
   impact(p4, ground) {
-    const P7 = this.o.particles;
-    if (P7) P7.dust(p4[0], p4[1], p4[2], ground ? 4 : 3);
+    const P8 = this.o.particles;
+    if (P8) P8.dust(p4[0], p4[1], p4[2], ground ? 4 : 3);
     if (this.o.onImpact) this.o.onImpact(p4, ground);
   }
   /** the arrows in flight (gravity, the first body or the ground they meet), the tracers and flashes fading */
@@ -58471,9 +58578,9 @@ var climbable = (a4, b4) => {
 function exitOf(R4, to4) {
   const key = Math.round(to4[0]) + "," + Math.round(to4[1]), C5 = R4._exit || (R4._exit = /* @__PURE__ */ new Map());
   if (C5.has(key)) return C5.get(key);
-  const P7 = R4.pts, order = P7.map((q4, k4) => [k4, Math.hypot(q4[0] * M4 - to4[0], q4[1] * M4 - to4[1])]).sort((a4, b4) => a4[1] - b4[1]);
+  const P8 = R4.pts, order = P8.map((q4, k4) => [k4, Math.hypot(q4[0] * M4 - to4[0], q4[1] * M4 - to4[1])]).sort((a4, b4) => a4[1] - b4[1]);
   let best = { j: order[0][0], dj: order[0][1] };
-  for (const [k4, d4] of order.slice(0, 60)) if (climbable([P7[k4][0] * M4, P7[k4][1] * M4], to4)) {
+  for (const [k4, d4] of order.slice(0, 60)) if (climbable([P8[k4][0] * M4, P8[k4][1] * M4], to4)) {
     best = { j: k4, dj: d4 };
     break;
   }
@@ -58635,12 +58742,12 @@ var Horse = class {
     const hz = height(this.x, this.y), was = this._rd;
     let best = null;
     for (const R4 of roads) {
-      const P7 = R4.pts;
+      const P8 = R4.pts;
       let u4 = -1, dm3 = 60 * M4;
       const { j: j4, dj } = exitOf(R4, to4);
       const seg = (k0, k1) => {
-        for (let k4 = Math.max(0, k0); k4 < Math.min(P7.length - 1, k1); k4++) {
-          const ax2 = P7[k4][0] * M4, ay2 = P7[k4][1] * M4, sx2 = P7[k4 + 1][0] * M4 - ax2, sy2 = P7[k4 + 1][1] * M4 - ay2, l22 = sx2 * sx2 + sy2 * sy2 || 1, t4 = Math.max(0, Math.min(1, ((this.x - ax2) * sx2 + (this.y - ay2) * sy2) / l22)), a4 = Math.hypot(ax2 + sx2 * t4 - this.x, ay2 + sy2 * t4 - this.y);
+        for (let k4 = Math.max(0, k0); k4 < Math.min(P8.length - 1, k1); k4++) {
+          const ax2 = P8[k4][0] * M4, ay2 = P8[k4][1] * M4, sx2 = P8[k4 + 1][0] * M4 - ax2, sy2 = P8[k4 + 1][1] * M4 - ay2, l22 = sx2 * sx2 + sy2 * sy2 || 1, t4 = Math.max(0, Math.min(1, ((this.x - ax2) * sx2 + (this.y - ay2) * sy2) / l22)), a4 = Math.hypot(ax2 + sx2 * t4 - this.x, ay2 + sy2 * t4 - this.y);
           if (a4 < dm3) {
             dm3 = a4;
             u4 = k4 + t4;
@@ -58654,43 +58761,43 @@ var Horse = class {
           u4 = -1;
         }
       }
-      if (u4 < 0) seg(0, P7.length - 1);
+      if (u4 < 0) seg(0, P8.length - 1);
       if (u4 < 0 || dj > d4 - 4 * M4 || Math.abs(j4 - u4) < 0.5 || best && dj + dm3 >= best.s) continue;
       best = { s: dj + dm3, R: R4, u: u4, j: j4, dm: dm3 };
     }
     let aim = to4, onRoad = false;
     this._rd = null;
     if (best) {
-      const { R: R4, j: j4, dm: dm3 } = best, P7 = R4.pts;
+      const { R: R4, j: j4, dm: dm3 } = best, P8 = R4.pts;
       let u4 = best.u;
       const lineZ = (v4) => {
-        const k0 = Math.floor(v4), f4 = v4 - k0, q0 = P7[k0], q1 = P7[Math.min(k0 + 1, P7.length - 1)];
+        const k0 = Math.floor(v4), f4 = v4 - k0, q0 = P8[k0], q1 = P8[Math.min(k0 + 1, P8.length - 1)];
         return (q0[2] + (q1[2] - q0[2]) * f4) * M4;
       };
       if (Math.abs(hz - lineZ(u4)) > 3 * M4) {
         let bk = -1, bd3 = 150 * M4;
-        for (let k4 = 0; k4 < P7.length; k4++) {
-          if (Math.abs(P7[k4][2] * M4 - hz) > 2.5 * M4) continue;
-          const a4 = Math.hypot(P7[k4][0] * M4 - this.x, P7[k4][1] * M4 - this.y);
+        for (let k4 = 0; k4 < P8.length; k4++) {
+          if (Math.abs(P8[k4][2] * M4 - hz) > 2.5 * M4) continue;
+          const a4 = Math.hypot(P8[k4][0] * M4 - this.x, P8[k4][1] * M4 - this.y);
           if (a4 < bd3) {
             bd3 = a4;
             bk = k4;
           }
         }
         if (bk >= 0 && bd3 > 6 * M4) {
-          aim = [P7[bk][0] * M4, P7[bk][1] * M4];
+          aim = [P8[bk][0] * M4, P8[bk][1] * M4];
           this._rd = { id: R4.id, u: bk };
         } else if (bk >= 0) u4 = bk;
       }
       if (!this._rd) {
         onRoad = dm3 < 10 * M4 && Math.abs(hz - lineZ(u4)) < 3 * M4;
         this._rd = { id: R4.id, u: u4 };
-        const sg3 = Math.sign(j4 - u4), k0 = Math.floor(u4), f4 = u4 - k0, q0 = P7[k0], q1 = P7[Math.min(k0 + 1, P7.length - 1)];
+        const sg3 = Math.sign(j4 - u4), k0 = Math.floor(u4), f4 = u4 - k0, q0 = P8[k0], q1 = P8[Math.min(k0 + 1, P8.length - 1)];
         let pos = u4, cx2 = (q0[0] + (q1[0] - q0[0]) * f4) * M4, cy2 = (q0[1] + (q1[1] - q0[1]) * f4) * M4, left = 7 * M4;
         while (left > 0) {
           const nx2 = sg3 > 0 ? Math.floor(pos) + 1 : Math.ceil(pos) - 1;
           if (sg3 > 0 ? nx2 > j4 : nx2 < j4) break;
-          const qx2 = P7[nx2][0] * M4, qy2 = P7[nx2][1] * M4, sl4 = Math.hypot(qx2 - cx2, qy2 - cy2);
+          const qx2 = P8[nx2][0] * M4, qy2 = P8[nx2][1] * M4, sl4 = Math.hypot(qx2 - cx2, qy2 - cy2);
           if (sl4 >= left) {
             cx2 += (qx2 - cx2) * left / sl4;
             cy2 += (qy2 - cy2) * left / sl4;
@@ -58897,9 +59004,9 @@ var Horse = class {
   move(dt3, bounds, jump) {
     let vx2 = Math.cos(this.yaw) * this.speed, vy2 = Math.sin(this.yaw) * this.speed;
     if (bounds) {
-      const pad = 20 * M4, nx2 = this.x + vx2 * dt3, ny2 = this.y + vy2 * dt3;
-      if (nx2 < bounds[0] + pad && vx2 < 0 || nx2 > bounds[2] - pad && vx2 > 0) vx2 = 0;
-      if (ny2 < bounds[1] + pad && vy2 < 0 || ny2 > bounds[3] - pad && vy2 > 0) vy2 = 0;
+      const pad2 = 20 * M4, nx2 = this.x + vx2 * dt3, ny2 = this.y + vy2 * dt3;
+      if (nx2 < bounds[0] + pad2 && vx2 < 0 || nx2 > bounds[2] - pad2 && vx2 > 0) vx2 = 0;
+      if (ny2 < bounds[1] + pad2 && vy2 < 0 || ny2 > bounds[3] - pad2 && vy2 > 0) vy2 = 0;
     }
     if (this.actor) {
       this.actor.vx = vx2;
@@ -59134,9 +59241,9 @@ var Rider = class {
     const acc = (top > this._speed ? FOOT.accel : FOOT.decel) * dt3;
     let vx2 = approach2(a4.vx, want[0], acc), vy2 = approach2(a4.vy, want[1], acc);
     if (bounds) {
-      const pad = 20 * M4;
-      if (this.x < bounds[0] + pad && vx2 < 0 || this.x > bounds[2] - pad && vx2 > 0) vx2 = 0;
-      if (this.y < bounds[1] + pad && vy2 < 0 || this.y > bounds[3] - pad && vy2 > 0) vy2 = 0;
+      const pad2 = 20 * M4;
+      if (this.x < bounds[0] + pad2 && vx2 < 0 || this.x > bounds[2] - pad2 && vx2 > 0) vx2 = 0;
+      if (this.y < bounds[1] + pad2 && vy2 < 0 || this.y > bounds[3] - pad2 && vy2 > 0) vy2 = 0;
     }
     a4.vx = vx2;
     a4.vy = vy2;
@@ -59862,10 +59969,10 @@ function poseQuad(q4, world, dt3) {
         }
       }
       if (rear > 0.3 && FRONT(i4)) {
-        const pad = Math.sin(q4.t * 9 + i4 * 1.7);
-        p4[0] = R4[0] + fw2[0] * (4 + pad * 2.5) * k4;
-        p4[1] = R4[1] + fw2[1] * (4 + pad * 2.5) * k4;
-        p4[2] = R4[2] - (6 + pad * 2) * k4;
+        const pad2 = Math.sin(q4.t * 9 + i4 * 1.7);
+        p4[0] = R4[0] + fw2[0] * (4 + pad2 * 2.5) * k4;
+        p4[1] = R4[1] + fw2[1] * (4 + pad2 * 2.5) * k4;
+        p4[2] = R4[2] - (6 + pad2 * 2) * k4;
       }
       if (lunge > 0.3) {
         const reach = FRONT(i4) ? [10, -4.5] : [-9, -lb0(i4) * 0.78];
@@ -60326,11 +60433,11 @@ function pose(world, b4, dt3) {
   let pz = (15.2 - b4.cr * 5.2 - b4.air * 0.6) * k4 + (walking ? (bob - 0.6) * (0.5 + run * 0.9) * b4.amp * k4 : 0) + b4.dip.x - hw2 * (HR2 && HR2.zone === "limb" ? 3.4 : 1.8) * k4 * (Q5 ? 0.3 : 1);
   if (b4.move === "stand" && !walking) pz += Math.sin(drawT * 1.6) * 0.12 * k4;
   if (b4.sitB > 1e-3) pz = lerp6(pz, 8.4 * k4, b4.sitB);
-  let P7 = [b4.x + b4.jx.x * 0.3, b4.y + b4.jy.x * 0.3, b4.z + pz];
+  let P8 = [b4.x + b4.jx.x * 0.3, b4.y + b4.jy.x * 0.3, b4.z + pz];
   if (walking) {
     const sw2 = Math.sin(b4.ph * TAU4) * (0.35 + run * 0.25) * b4.amp * k4;
-    P7[0] += rt3[0] * sw2;
-    P7[1] += rt3[1] * sw2;
+    P8[0] += rt3[0] * sw2;
+    P8[1] += rt3[1] * sw2;
   }
   let seat = null, side0 = null;
   if (Qm2 && b4.rideB > 0) {
@@ -60341,7 +60448,7 @@ function pose(world, b4, dt3) {
       const hrx = nrm([-S5.f[1], S5.f[0], 0]);
       seat = add(add(seat, hrx, Math.sin(Qm2.ph * TAU4) * 1.1 * k4), S5.f, Math.cos(Qm2.ph * TAU4 * 2) * 0.6 * k4);
     }
-    if (b4.rideB >= 1) P7 = seat;
+    if (b4.rideB >= 1) P8 = seat;
     else {
       const hf3 = nrm([S5.f[0], S5.f[1], 0]), hr3 = [-hf3[1], hf3[0], 0], st3 = [seat[0] - hr3[0] * 6.5 * k4, seat[1] - hr3[1] * 6.5 * k4];
       const from = QS2 ? b4.footAt && Math.hypot(b4.footAt[0] - st3[0], b4.footAt[1] - st3[1]) < 4 * M6 ? b4.footAt : st3 : [b4.x, b4.y];
@@ -60350,10 +60457,10 @@ function pose(world, b4, dt3) {
       const peak = seat[2] + 5.5 * k4, uzZ = sit > 0 ? lerp6(peak, seat[2], sit) : lerp6(gz, peak, up2);
       side0 = { g: [sx2, sy2, gz - 15.2 * k4], hr: hr3, hf: hf3, u: u4 };
       Qm2.load = win(u4, 0.2, 0.35) * (1 - win(u4, 0.78, 0.95));
-      P7 = [lerp6(sx2, seat[0], ux2), lerp6(sy2, seat[1], ux2), uzZ];
+      P8 = [lerp6(sx2, seat[0], ux2), lerp6(sy2, seat[1], ux2), uzZ];
       if (Qm2.stirrups && u4 > 0.12) {
-        const s0 = Qm2.stirrups[0], hx2 = P7[0] - hr3[0] * 1.85 * k4 - s0[0], hy2 = P7[1] - hr3[1] * 1.85 * k4 - s0[1], R4 = (LT2 + LS2) * 0.975, top = s0[2] + 1 * k4 + Math.sqrt(Math.max(0, R4 * R4 - hx2 * hx2 - hy2 * hy2));
-        if (P7[2] > top) P7[2] = lerp6(P7[2], top, clamp5((u4 - 0.12) / 0.1, 0, 1));
+        const s0 = Qm2.stirrups[0], hx2 = P8[0] - hr3[0] * 1.85 * k4 - s0[0], hy2 = P8[1] - hr3[1] * 1.85 * k4 - s0[1], R4 = (LT2 + LS2) * 0.975, top = s0[2] + 1 * k4 + Math.sqrt(Math.max(0, R4 * R4 - hx2 * hx2 - hy2 * hy2));
+        if (P8[2] > top) P8[2] = lerp6(P8[2], top, clamp5((u4 - 0.12) / 0.1, 0, 1));
       }
     }
   }
@@ -60368,9 +60475,9 @@ function pose(world, b4, dt3) {
     if (S0.t < 1) {
       S0.t = Math.min(1, S0.t + dt3 / 0.32);
       const t4 = S0.t, u0 = clamp5(t4 / 0.58, 0, 1), u1 = clamp5((t4 - 0.42) / 0.58, 0, 1), sh3 = (Math.sin(u0 * Math.PI) * (S0.lead ? -1 : 1) + Math.sin(u1 * Math.PI) * (S0.lead ? 1 : -1)) * 0.5 * k4;
-      P7[0] += rt3[0] * sh3;
-      P7[1] += rt3[1] * sh3;
-      P7[2] -= (Math.max(0, 1 - Math.abs(t4 - 0.6) / 0.1) + Math.max(0, 1 - Math.abs(t4 - 0.96) / 0.08)) * 0.3 * k4;
+      P8[0] += rt3[0] * sh3;
+      P8[1] += rt3[1] * sh3;
+      P8[2] -= (Math.max(0, 1 - Math.abs(t4 - 0.6) / 0.1) + Math.max(0, 1 - Math.abs(t4 - 0.96) / 0.08)) * 0.3 * k4;
     }
   }
   const standFoot = (i4, yaw, x4, y4) => {
@@ -60385,7 +60492,7 @@ function pose(world, b4, dt3) {
       const { g: g4, hr: hr3, hf: hf3, u: u4 } = side0, ground = add(add(g4, hr3, side * 2 * k4), UP, 1.15 * k4), stir = add(Qm2.stirrups[i4], UP, 1 * k4);
       if (i4 === 0) A4[i4] = u4 < 0.1 ? ground : u4 < 0.22 ? mixv(ground, stir, ease((u4 - 0.1) / 0.12)) : stir;
       else {
-        const hang = add(add(add(P7, hr3, 1.85 * k4), UP, -(LT2 + LS2) * 0.9), hf3, -2 * k4), v4 = (u4 - 0.45) / 0.43, over = add(add(Qm2.saddle.o, Qm2.saddle.u, 7 * k4), hf3, -7 * k4);
+        const hang = add(add(add(P8, hr3, 1.85 * k4), UP, -(LT2 + LS2) * 0.9), hf3, -2 * k4), v4 = (u4 - 0.45) / 0.43, over = add(add(Qm2.saddle.o, Qm2.saddle.u, 7 * k4), hf3, -7 * k4);
         A4[i4] = u4 < 0.2 ? ground : u4 < 0.42 ? mixv(ground, hang, ease((u4 - 0.2) / 0.22)) : u4 < 0.45 ? hang : u4 < 0.88 ? v4 < 0.5 ? mixv(hang, over, ease(v4 * 2)) : mixv(over, stir, ease(v4 * 2 - 1)) : stir;
       }
       toe[i4] = hf3;
@@ -60440,21 +60547,21 @@ function pose(world, b4, dt3) {
     }
   }
   if (b4.sitB > 0.02 && !Q5) for (let i4 = 0; i4 < 2; i4++) {
-    const base2 = add(add([P7[0], P7[1], 0], fw2, 8.4 * k4), rt3, (i4 ? 1 : -1) * 2.3 * k4), tg2 = [base2[0], base2[1], footZ(base2[0], base2[1]) + 1.15 * k4];
+    const base2 = add(add([P8[0], P8[1], 0], fw2, 8.4 * k4), rt3, (i4 ? 1 : -1) * 2.3 * k4), tg2 = [base2[0], base2[1], footZ(base2[0], base2[1]) + 1.15 * k4];
     A4[i4] = A4[i4] ? mixv(A4[i4], tg2, b4.sitB) : tg2;
     toe[i4] = fw2;
   }
   const kick = b4.act === "kick" ? win(b4.actT, 0.04, 0.2) * (1 - win(b4.actT, 0.3, 0.58)) : 0;
   if (kick > 0 && A4[1]) A4[1] = mixv(A4[1], add(add([b4.x, b4.y, b4.z + 9 * k4], fw2, 12.5 * k4), rt3, 0.8 * k4), kick), toe[1] = nrm(mixv(toe[1], add(fw2, UP, 1.2), kick));
   if (!Q5 && !side0) {
-    const pz0 = P7[2];
+    const pz0 = P8[2];
     for (let i4 = 0; i4 < 2; i4++) if (A4[i4] && !(kick > 0 && i4 === 1)) {
-      const hx2 = P7[0] + rt3[0] * (i4 ? 1.85 : -1.85) * k4 - A4[i4][0], hy2 = P7[1] + rt3[1] * (i4 ? 1.85 : -1.85) * k4 - A4[i4][1], R4 = (LT2 + LS2) * 0.985;
-      P7[2] = Math.min(P7[2], A4[i4][2] + Math.sqrt(Math.max(0, R4 * R4 - hx2 * hx2 - hy2 * hy2)));
+      const hx2 = P8[0] + rt3[0] * (i4 ? 1.85 : -1.85) * k4 - A4[i4][0], hy2 = P8[1] + rt3[1] * (i4 ? 1.85 : -1.85) * k4 - A4[i4][1], R4 = (LT2 + LS2) * 0.985;
+      P8[2] = Math.min(P8[2], A4[i4][2] + Math.sqrt(Math.max(0, R4 * R4 - hx2 * hx2 - hy2 * hy2)));
     }
-    const drop = pz0 - P7[2], D4 = b4.dropS || (b4.dropS = { x: drop, v: 0 });
+    const drop = pz0 - P8[2], D4 = b4.dropS || (b4.dropS = { x: drop, v: 0 });
     spring(D4, drop, 900, 60, dt3);
-    P7[2] = pz0 - Math.max(0, D4.x);
+    P8[2] = pz0 - Math.max(0, D4.x);
   }
   const tw2 = Q5 ? 1.9 : 1.3, twist = clamp5((b4.aimYaw - b4.yaw + Math.PI * 3) % TAU4 - Math.PI, -tw2, tw2) * (b4.drawB > 0.2 || b4.ads ? 1 : 0.25);
   let lf2 = b4.leanF.x - (b4.sitB || 0) * 0.06 + b4.cr * 0.18 + b4.air * (b4.vz > 0 ? 0.08 : -0.05) - kick * 0.35 + hf2 * 0.55, ls3 = b4.leanS.x - hs3 * 0.4;
@@ -60477,19 +60584,19 @@ function pose(world, b4, dt3) {
   const fT2 = nrm(cross2(rtT, upT));
   const pitchBend = b4.aimPitch * (0.42 + b4.adsB * 0.1) * (1 - b4.spB) * Math.max(b4.drawB, b4.adsB);
   const upC = nrm(add(mul(upT, Math.cos(pitchBend)), fT2, Math.sin(pitchBend))), fC2 = nrm(cross2(rtT, upC));
-  const C5 = add(add(P7, upT, 5.2 * k4), [b4.jx.x, b4.jy.x, b4.jz.x]), N5 = add(C5, upC, 4.4 * k4), Hd3 = add(add(N5, nrm(add(upC, fC2, Math.sin(b4.aimPitch) * 0.3 * b4.drawB + b4.spB * 0.45)), 2.3 * k4), HR2 && HR2.zone === "head" ? [Math.cos(HR2.dir) * hw2 * 1.6 * k4, Math.sin(HR2.dir) * hw2 * 1.6 * k4, 0] : [0, 0, 0]);
+  const C5 = add(add(P8, upT, 5.2 * k4), [b4.jx.x, b4.jy.x, b4.jz.x]), N5 = add(C5, upC, 4.4 * k4), Hd3 = add(add(N5, nrm(add(upC, fC2, Math.sin(b4.aimPitch) * 0.3 * b4.drawB + b4.spB * 0.45)), 2.3 * k4), HR2 && HR2.zone === "head" ? [Math.cos(HR2.dir) * hw2 * 1.6 * k4, Math.sin(HR2.dir) * hw2 * 1.6 * k4, 0] : [0, 0, 0]);
   const S4 = [add(add(N5, upC, -1.3 * k4), rtT, -3 * k4), add(add(N5, upC, -1.3 * k4), rtT, 3 * k4)];
-  const Hp2 = [add(P7, rt3, -1.85 * k4), add(P7, rt3, 1.85 * k4)];
+  const Hp2 = [add(P8, rt3, -1.85 * k4), add(P8, rt3, 1.85 * k4)];
   const feet = [];
   for (let i4 = 0; i4 < 2; i4++) {
     const side = i4 ? 1 : -1;
     if ((b4.move === "air" || b4.move === "vault") && !Q5) {
       const up2 = clamp5(b4.vz / 110, -1, 1), tuck = b4.move === "vault" ? 1 : 0.55 + up2 * 0.4;
-      A4[i4] = add(add(P7, rt3, side * 2.1 * k4), fw2, (i4 ? 2 : -1.5) * k4 * (1 - tuck * 0.4));
-      A4[i4][2] = P7[2] - (13.2 - tuck * 6.5 - (i4 ? 1.5 : 0)) * k4;
+      A4[i4] = add(add(P8, rt3, side * 2.1 * k4), fw2, (i4 ? 2 : -1.5) * k4 * (1 - tuck * 0.4));
+      A4[i4][2] = P8[2] - (13.2 - tuck * 6.5 - (i4 ? 1.5 : 0)) * k4;
     }
     if (!A4[i4]) {
-      A4[i4] = add(add(P7, rt3, side * 2 * k4), UP, -13.6 * k4);
+      A4[i4] = add(add(P8, rt3, side * 2 * k4), UP, -13.6 * k4);
       toe[i4] = fw2;
     }
   }
@@ -60498,17 +60605,17 @@ function pose(world, b4, dt3) {
     const side = i4 ? 1 : -1, hint = Q5 || side0 ? nrm(add(add(fw2, rt3, side * 0.9), UP, 0.2)) : nrm(add(add(fw2, rt3, side * 0.25), UP, -0.1));
     feet.push({ A: A4[i4], Kn: ik(Hp2[i4], A4[i4], LT2, LS2, hint)[0], toe: toe[i4] });
   }
-  const G4 = gunFrame(b4, C5, N5, Hd3, upC, fC2, rtT, P7);
-  const hands = handTargets(b4, G4, C5, N5, Hd3, fC2, rtT, upC, S4, P7, fw2);
+  const G4 = gunFrame(b4, C5, N5, Hd3, upC, fC2, rtT, P8);
+  const hands = handTargets(b4, G4, C5, N5, Hd3, fC2, rtT, upC, S4, P8, fw2);
   settle(b4, "handsB", b4.drawn ? "gun" : Q5 ? "reins" : "free", hands, dt3, 0.16);
   const hintR = nrm(add(add(rtT, upC, -0.9 + b4.spB * 0.5), fC2, -0.3)), hintL = nrm(add(add(mul(rtT, -1), upC, -0.9 + b4.spB * 0.5), fC2, -0.3));
   const arms = [ik(S4[0], hands[0], LU, LF, hintL), ik(S4[1], hands[1], LU, LF, hintR)];
-  b4.J = { P: P7, C: C5, N: N5, Hd: Hd3, S: S4, Hp: Hp2, feet, arms, hands: [arms[0][1], arms[1][1]], upT, upC, rtT, fT: fT2, fC: fC2, fw: fw2, rt: rt3 };
+  b4.J = { P: P8, C: C5, N: N5, Hd: Hd3, S: S4, Hp: Hp2, feet, arms, hands: [arms[0][1], arms[1][1]], upT, upC, rtT, fT: fT2, fC: fC2, fw: fw2, rt: rt3 };
   b4.G = G4;
   if (Q5 && Q5.saddle) Q5.hands = b4.drawn && ARMS[b4.weapon].hands === 2 ? null : [b4.J.hands[0], b4.drawn ? add(b4.J.hands[0], rtT, 1.2 * k4) : b4.J.hands[1]];
   if (b4.dead) deadPose(world, b4);
 }
-function gunFrame(b4, C5, N5, Hd3, upC, fC2, rtT, P7) {
+function gunFrame(b4, C5, N5, Hd3, upC, fC2, rtT, P8) {
   const k4 = b4.k, W4 = ARMS[b4.weapon] || ARMS.fists, aim = frameYP([0, 0, 0], b4.aimYaw, b4.aimPitch);
   if (W4.hands === 0) return null;
   let F4;
@@ -60539,7 +60646,7 @@ function gunFrame(b4, C5, N5, Hd3, upC, fC2, rtT, P7) {
     let H6;
     if (W4.holster === "hip") {
       const f4 = nrm(add(mul(upC, -1), fC2, 0.25));
-      H6 = { o: add(add(add(P7, rtT, 3.4 * k4), fC2, 0.6 * k4), upC, 0.4 * k4), f: f4, u: fC2, r: cross2(f4, fC2) };
+      H6 = { o: add(add(add(P8, rtT, 3.4 * k4), fC2, 0.6 * k4), upC, 0.4 * k4), f: f4, u: fC2, r: cross2(f4, fC2) };
     } else {
       const f4 = nrm(add(add(upC, rtT, -0.7), fC2, 0)), u4 = nrm(cross2(fC2, f4));
       H6 = { o: add(add(add(C5, fC2, -2.8 * k4), upC, 1 * k4), rtT, 1.6 * k4), f: f4, u: mul(fC2, -1), r: u4 };
@@ -60568,7 +60675,7 @@ function reloadCurve(weapon, t4, dur) {
   if (weapon === "bow") return { pitch: -0.2 * inOut, yaw: 0, roll: 0.2 * inOut, lift: 0 };
   return { pitch: 0.15 * inOut, yaw: 0.35 * inOut, roll: 0.7 * inOut, lift: 0.6 * inOut, hand: [1.2, -0.4, 0.9] };
 }
-function handTargets(b4, G4, C5, N5, Hd3, fC2, rtT, upC, S4, P7, fw2) {
+function handTargets(b4, G4, C5, N5, Hd3, fC2, rtT, upC, S4, P8, fw2) {
   const k4 = b4.k, W4 = ARMS[b4.weapon] || ARMS.fists, Q5 = b4.mount || b4.lastQ;
   const swing = (i4) => {
     const s4 = Math.sin((b4.ph + (i4 ? 0.5 : 0)) * TAU4) * b4.amp * (2.6 + b4.spB * 2), h4 = add(add(add(S4[i4], upC, -9 * k4 + b4.spB * 3 * k4), fC2, s4 * k4 + b4.spB * 1.5 * k4), rtT, (i4 ? 1 : -1) * 0.6 * k4);
@@ -60610,7 +60717,7 @@ function handTargets(b4, G4, C5, N5, Hd3, fC2, rtT, upC, S4, P7, fw2) {
     R4 = mixv(R4, add(add(S4[1], upC, 7 * k4), rtT, 2 * k4), up2);
   }
   if (b4.sitB > 0.05 && !Q5) {
-    const knee = (sd3) => add(add(add(P7, fw2, 6 * k4), rtT, sd3 * 2.1 * k4), UP, 1.6 * k4);
+    const knee = (sd3) => add(add(add(P8, fw2, 6 * k4), rtT, sd3 * 2.1 * k4), UP, 1.6 * k4);
     Lh3 = mixv(Lh3, knee(-1), b4.sitB);
     R4 = mixv(R4, knee(1), b4.sitB);
   }
@@ -60624,7 +60731,7 @@ function handTargets(b4, G4, C5, N5, Hd3, fC2, rtT, upC, S4, P7, fw2) {
   }
   const H6 = HANDS[b4.act];
   if (H6) {
-    const o4 = H6(b4.actT, k4, { C: C5, N: N5, S: S4, P: P7, fC: fC2, rtT, upC, fw: fw2, Lh: Lh3, R: R4 });
+    const o4 = H6(b4.actT, k4, { C: C5, N: N5, S: S4, P: P8, fC: fC2, rtT, upC, fw: fw2, Lh: Lh3, R: R4 });
     if (o4.R) R4 = o4.R;
     if (o4.L) Lh3 = o4.L;
   }
@@ -60637,15 +60744,15 @@ function deadPose(world, b4) {
   const spin = kind === "head" ? 0.8 * ease(clamp5(t4 / 0.6, 0, 1)) : kind === "saddle" ? -0.6 * fall : 0, lift = kind === "saddle" ? 10 * k4 * Math.max(0, 1 - (D4.t / 0.42) ** 2) : 0;
   const cs3 = Math.cos(spin), ss3 = Math.sin(spin), turnZ = (v4) => [v4[0] * cs3 - v4[1] * ss3, v4[0] * ss3 + v4[1] * cs3, v4[2]];
   const kn4 = -(D4.knock || 0) * 16 * Math.pow(1 - clamp5(t4 / 0.5, 0, 1), 2);
-  const P0 = J4.P, P7 = add(mixv(P0, [P0[0] + dir[0] * 4 * k4, P0[1] + dir[1] * 4 * k4, g4 + 2.4 * k4], sink), [dir[0] * kn4, dir[1] * kn4, 0]), dP = sub(P7, P0);
+  const P0 = J4.P, P8 = add(mixv(P0, [P0[0] + dir[0] * 4 * k4, P0[1] + dir[1] * 4 * k4, g4 + 2.4 * k4], sink), [dir[0] * kn4, dir[1] * kn4, 0]), dP = sub(P8, P0);
   const c4 = Math.cos(phi), sn4 = Math.sin(phi), tilt = (v4) => turnZ(add(add(mul(v4, c4), cross2(axis, v4), sn4), axis, dot(axis, v4) * (1 - c4)));
   const rot = (q4) => {
-    const o4 = add(add(P7, tilt(sub(q4, P0))), [0, 0, lift]);
+    const o4 = add(add(P8, tilt(sub(q4, P0))), [0, 0, lift]);
     o4[2] = Math.max(o4[2], g4 + 1.3 * k4);
     return o4;
   };
   for (const key of ["C", "N", "Hd"]) J4[key] = rot(J4[key]);
-  J4.P = add(P7, [0, 0, lift]);
+  J4.P = add(P8, [0, 0, lift]);
   J4.S = J4.S.map(rot);
   J4.Hp = J4.Hp.map((q4) => add(add(J4.P, turnZ(sub(q4, P0))), [0, 0, 0]));
   for (const key of ["upT", "upC", "fT", "fC", "rtT"]) J4[key] = tilt(J4[key]);
@@ -60670,7 +60777,7 @@ function drawHuman(pen, b4) {
   const slab = (a4, e3, ac4, w4, t4, col) => pen.slab(a4[0], a4[1], a4[2], e3[0], e3[1], e3[2], ac4[0], ac4[1], ac4[2], w4 * k4, t4 * k4, col);
   pen.at();
   pen.flash = b4.flash > 0;
-  const { P: P7, C: C5, N: N5, Hd: Hd3, upT, upC, rtT, fT: fT2, fC: fC2 } = J4;
+  const { P: P8, C: C5, N: N5, Hd: Hd3, upT, upC, rtT, fT: fT2, fC: fC2 } = J4;
   J4.feet.forEach(({ A: A4, Kn: Kn4, toe }, i4) => {
     const fr3 = nrm(cross2(toe, UP)), heel = add(add(A4, toe, -1.3 * k4), UP, -0.55 * k4), tip = add(add(A4, toe, 2.4 * k4), UP, -0.7 * k4);
     slab(heel, tip, fr3, 1.9, 1.6, c4.boot);
@@ -60679,24 +60786,24 @@ function drawHuman(pen, b4) {
     ball(Kn4, 1.25, c4.pants);
     tube(Kn4, J4.Hp[i4], 1.6, c4.pants);
   });
-  slab(add(P7, rtT, -2.4 * k4), add(P7, rtT, 2.4 * k4), fT2, 3.6, 2.6, c4.pants);
-  slab(add(add(P7, upT, 0.9 * k4), rtT, -2.6 * k4), add(add(P7, upT, 0.9 * k4), rtT, 2.6 * k4), fT2, 3.9, 1.1, c4.belt);
-  if (ARMS[b4.weapon] && ARMS[b4.weapon].holster === "hip" && b4.weapon === "revolver") slab(add(add(P7, rtT, 3.1 * k4), upT, 0.6 * k4), add(add(add(P7, rtT, 3.3 * k4), upT, -2.8 * k4), fT2, 0.4 * k4), fT2, 1.4, 0.9, c4.belt);
-  slab(add(P7, upT, 0.6 * k4), add(N5, upC, -0.6 * k4), rtT, 5.6, 3.4, c4.shirt);
+  slab(add(P8, rtT, -2.4 * k4), add(P8, rtT, 2.4 * k4), fT2, 3.6, 2.6, c4.pants);
+  slab(add(add(P8, upT, 0.9 * k4), rtT, -2.6 * k4), add(add(P8, upT, 0.9 * k4), rtT, 2.6 * k4), fT2, 3.9, 1.1, c4.belt);
+  if (ARMS[b4.weapon] && ARMS[b4.weapon].holster === "hip" && b4.weapon === "revolver") slab(add(add(P8, rtT, 3.1 * k4), upT, 0.6 * k4), add(add(add(P8, rtT, 3.3 * k4), upT, -2.8 * k4), fT2, 0.4 * k4), fT2, 1.4, 0.9, c4.belt);
+  slab(add(P8, upT, 0.6 * k4), add(N5, upC, -0.6 * k4), rtT, 5.6, 3.4, c4.shirt);
   if (c4.coat === "vest") {
-    slab(add(add(P7, upT, 1.6 * k4), fC2, 0.15 * k4), add(add(N5, upC, -1 * k4), fC2, 0.15 * k4), rtT, 5.8, 3.5, c4.coatC);
-    slab(add(add(P7, upT, 2.4 * k4), fC2, 1.8 * k4), add(add(N5, upC, -1.6 * k4), fC2, 1.8 * k4), rtT, 1.4, 0.3, c4.shirt);
+    slab(add(add(P8, upT, 1.6 * k4), fC2, 0.15 * k4), add(add(N5, upC, -1 * k4), fC2, 0.15 * k4), rtT, 5.8, 3.5, c4.coatC);
+    slab(add(add(P8, upT, 2.4 * k4), fC2, 1.8 * k4), add(add(N5, upC, -1.6 * k4), fC2, 1.8 * k4), rtT, 1.4, 0.3, c4.shirt);
   } else if (c4.coat === "coat" || c4.coat === "duster") {
-    slab(add(add(P7, upT, 0.2 * k4), fC2, 0.1 * k4), add(add(N5, upC, -0.8 * k4), fC2, 0.1 * k4), rtT, 6, 3.7, c4.coatC);
-    slab(add(add(P7, upT, 2.2 * k4), fC2, 1.95 * k4), add(add(N5, upC, -1.5 * k4), fC2, 1.95 * k4), rtT, 1.6, 0.25, c4.shirt);
+    slab(add(add(P8, upT, 0.2 * k4), fC2, 0.1 * k4), add(add(N5, upC, -0.8 * k4), fC2, 0.1 * k4), rtT, 6, 3.7, c4.coatC);
+    slab(add(add(P8, upT, 2.2 * k4), fC2, 1.95 * k4), add(add(N5, upC, -1.5 * k4), fC2, 1.95 * k4), rtT, 1.6, 0.25, c4.shirt);
     const len2 = c4.coat === "duster" ? 9.5 : 4.5, sway = Math.sin(b4.ph * TAU4) * b4.amp * 0.2;
     for (const sd3 of [-1, 1]) {
-      const top = add(add(P7, rtT, sd3 * 2.3 * k4), upT, 0.4 * k4), bot = add(add(add(top, upT, -len2 * k4), fT2, (-0.6 - b4.rideB * 1.2 + sway * sd3) * k4), rtT, sd3 * (0.6 + b4.rideB * 2.6) * k4);
+      const top = add(add(P8, rtT, sd3 * 2.3 * k4), upT, 0.4 * k4), bot = add(add(add(top, upT, -len2 * k4), fT2, (-0.6 - b4.rideB * 1.2 + sway * sd3) * k4), rtT, sd3 * (0.6 + b4.rideB * 2.6) * k4);
       slab(top, bot, rtT, 2.6, 0.5, c4.coatC);
     }
-    if (b4.rideB > 0.3 && c4.coat === "duster") slab(add(P7, fT2, -2 * k4), add(add(P7, fT2, -5 * k4), upT, -4 * k4), rtT, 4.6, 0.5, c4.coatC);
+    if (b4.rideB > 0.3 && c4.coat === "duster") slab(add(P8, fT2, -2 * k4), add(add(P8, fT2, -5 * k4), upT, -4 * k4), rtT, 4.6, 0.5, c4.coatC);
   }
-  if (c4.apron) slab(add(add(P7, upT, 3.5 * k4), fC2, 1.9 * k4), add(add(add(P7, upT, -6 * k4), fC2, 2.2 * k4), fT2, 0.4 * k4), rtT, 4.6, 0.3, c4.apron);
+  if (c4.apron) slab(add(add(P8, upT, 3.5 * k4), fC2, 1.9 * k4), add(add(add(P8, upT, -6 * k4), fC2, 2.2 * k4), fT2, 0.4 * k4), rtT, 4.6, 0.3, c4.apron);
   if (c4.star) ball(add(add(add(N5, upC, -2.6 * k4), fC2, 1.9 * k4), rtT, -1.3 * k4), 0.55, "#d8c070");
   const sleeve = c4.coat === "coat" || c4.coat === "duster" ? c4.coatC : c4.shirt;
   J4.arms.forEach(([El4, Hn4], i4) => {
@@ -61277,7 +61384,7 @@ var Hud = class {
     setText(this.obj, st3.mode.objective(st3));
     const scores = st3.host ? st3.mode.scores(st3) : st3.netScores || st3.mode.scores(st3);
     const mine = me3 ? scores[me3.id] || 0 : 0;
-    setText(this.big, st3.mode.kind === "ghost" ? T5("hud.posts", { post: Math.max(0, Math.min(7, (st3.next && me3 ? st3.next[me3.id] : 1) - 1)), total: 7 }) : T5("hud.money", { dollars: dollars(mine) }));
+    setText(this.big, st3.mode.big ? st3.mode.big(st3) : st3.mode.kind === "ghost" ? T5("hud.posts", { post: Math.max(0, Math.min(7, (st3.next && me3 ? st3.next[me3.id] : 1) - 1)), total: 7 }) : T5("hud.money", { dollars: dollars(mine) }));
     setText(this.small, ms3 > -Infinity ? clock(st3.roundMs - Math.max(0, ms3)) : "");
     if (me3) {
       this.ring(0, me3.hp, 100);
@@ -61666,11 +61773,12 @@ function makeStage(game2, ctx2) {
   function enter(data) {
     st3.foley = st3.foley || new Foley(game2);
     st3.sfx = (name, at7) => st3.foley.play(name, at7 && at7.x, at7 && at7.y, name.startsWith("gun") ? 320 : 60);
-    const { world, bounds } = ctx2.stage(data.mode);
+    const { world, bounds } = ctx2.stage(data.region || data.mode);
     st3.world = world;
     st3.bounds = bounds;
     st3.mode = ctx2.modes[data.mode];
     st3.modeId = data.mode;
+    st3.momentId = data.moment || null;
     st3.session = !!data.session;
     st3.shared = st3.mode.kind === "shared-world";
     st3.phase = "countdown";
@@ -61698,7 +61806,7 @@ function makeStage(game2, ctx2) {
       const ids = hub.info.players.map((p4) => p4.id);
       for (const p4 of hub.info.players) {
         const mine = p4.id === hub.me && !hub.server;
-        const kind = mine ? "local" : st3.mode.kind === "ghost" ? "ghost" : st3.mode.kind === "parallel" ? null : "remote";
+        const kind = mine ? "local" : st3.mode.kind === "ghost" ? "ghost" : st3.mode.kind === "parallel" || st3.mode.kind === "moments" ? null : "remote";
         if (!kind) continue;
         const s4 = st3.mode.spawnAt(st3, ids.indexOf(p4.id), ids.length);
         st3.riders.push(new Rider({ id: p4.id, slot: ids.indexOf(p4.id), name: p4.name, color: p4.color || COLORS[ids.indexOf(p4.id) % 4], kind, x: s4[0], y: s4[1], yaw: s4[2], look: "jo" }));
@@ -61753,7 +61861,7 @@ function makeStage(game2, ctx2) {
       game2.audio.music(null);
       game2.audio.mute(true);
     });
-    if (st3.mode.kind !== "shared-world") hub.every(1e3, () => {
+    if (st3.mode.kind === "parallel" || st3.mode.kind === "ghost") hub.every(1e3, () => {
       if (st3.clock() >= 0 && st3.me) {
         const p4 = st3.mode.progress(st3);
         hub.progress(p4.score, p4.label);
@@ -64077,9 +64185,9 @@ var Wildlife = class {
   /** keep a few animals round the player: herds of pronghorn on the open grass, rabbits, coyotes; wolves at night near
    *  the rim; the far ones taken away (a kill of hers left unskinned: onWaste) */
   direct(ctx2) {
-    const P7 = ctx2.riders[0];
-    if (!P7) return;
-    for (const a4 of this.animals) if (Math.hypot(a4.x - P7.x, a4.y - P7.y) > 520 * M4 && !(a4.carcass && a4.byJo && !a4.skinned && a4.t - a4.deadAt < 60)) {
+    const P8 = ctx2.riders[0];
+    if (!P8) return;
+    for (const a4 of this.animals) if (Math.hypot(a4.x - P8.x, a4.y - P8.y) > 520 * M4 && !(a4.carcass && a4.byJo && !a4.skinned && a4.t - a4.deadAt < 60)) {
       a4.gone = true;
       if (a4.carcass && a4.byJo && !a4.skinned && ctx2.onWaste) ctx2.onWaste(a4);
     }
@@ -64089,7 +64197,7 @@ var Wildlife = class {
     const count = (k4) => this.animals.filter((a4) => a4.kind === k4 && a4.alive).length, night = ctx2.hour >= 20 || ctx2.hour < 5;
     const spot = (n4, rmin, rmax) => {
       const a4 = hash01(this.seed, this.nid * 13 + n4) * 6.28, r4 = (rmin + hash01(this.seed, this.nid * 17 + n4) * (rmax - rmin)) * M4;
-      return [P7.x + Math.cos(a4) * r4, P7.y + Math.sin(a4) * r4];
+      return [P8.x + Math.cos(a4) * r4, P8.y + Math.sin(a4) * r4];
     };
     const inBasin = ([x4, y4]) => x4 > 60 * M4 && y4 > 60 * M4 && x4 < 1990 * M4 && y4 < 1990 * M4 && Math.hypot(x4 / M4 - 1240, y4 / M4 - 1040) > 180 && Math.hypot(x4 / M4 - 680, y4 / M4 - 1250) > 80;
     if (count("pronghorn") < 6) {
@@ -64111,7 +64219,7 @@ var Wildlife = class {
       const c4 = spot(3, 150, 300);
       if (inBasin(c4)) this.animals.push(new Animal("coyote", c4[0], c4[1], { seed: this.nid++ }));
     }
-    if (night && count("wolf") < 3 && P7.y < 900 * M4) {
+    if (night && count("wolf") < 3 && P8.y < 900 * M4) {
       const c4 = spot(4, 160, 260);
       if (inBasin(c4)) {
         const herd = { lead: null };
@@ -64434,7 +64542,7 @@ function buy(id3, { purse, k: k4 = 1, satchel, arms, price }) {
 var PLANTS = null;
 function plants() {
   if (PLANTS) return PLANTS;
-  const out = [], clear = (m4, n4) => padW(m4, n4) < 0.05 && roadDirt(m4, n4) < 0.05 && !Object.values(PLACES).some((P7) => Math.hypot(m4 - P7.at[0], n4 - P7.at[1]) < 30);
+  const out = [], clear = (m4, n4) => padW(m4, n4) < 0.05 && roadDirt(m4, n4) < 0.05 && !Object.values(PLACES).some((P8) => Math.hypot(m4 - P8.at[0], n4 - P8.at[1]) < 30);
   for (let i4 = 2; i4 < creekLine.length - 1; i4 += 2) {
     const [m0, n0] = creekLine[i4], [m1, n1] = creekLine[i4 + 1], l4 = Math.hypot(m1 - m0, n1 - n0) || 1, side = hash01(i4, 3) < 0.5 ? -1 : 1, d4 = 7 + hash01(i4, 5) * 4;
     const m4 = m0 + -(n1 - n0) / l4 * d4 * side, n4 = n0 + (m1 - m0) / l4 * d4 * side;
@@ -64573,11 +64681,11 @@ var Trade = class {
     if (buys.includes("pelt")) {
       const h4 = r4.horse && Math.hypot(r4.horse.x - r4.x, r4.horse.y - r4.y) < 30 * M4 ? r4.horse : null;
       const pelts = [...(h4 && h4.pelts || []).map((q4, i4) => ({ q: q4, from: "horse", i: i4 })), ...r4.carry && r4.carry.pelt ? [{ q: r4.carry, from: "hand" }] : []];
-      for (const P7 of pelts) {
-        const v4 = priced(peltPrice(FAUNA, P7.q.kind, P7.q.grade), 2 - k4);
-        rows.push({ label: T5("item.pelt", { name: T5(P7.q.name), stars: "\u2605".repeat(P7.q.grade) + "\u2606".repeat(3 - P7.q.grade) }), note: money(v4), act: () => {
-          if (P7.from === "hand") r4.carry = null;
-          else h4.pelts.splice(h4.pelts.indexOf(P7.q), 1);
+      for (const P8 of pelts) {
+        const v4 = priced(peltPrice(FAUNA, P8.q.kind, P8.q.grade), 2 - k4);
+        rows.push({ label: T5("item.pelt", { name: T5(P8.q.name), stars: "\u2605".repeat(P8.q.grade) + "\u2606".repeat(3 - P8.q.grade) }), note: money(v4), act: () => {
+          if (P8.from === "hand") r4.carry = null;
+          else h4.pelts.splice(h4.pelts.indexOf(P8.q), 1);
           this.earn(p4, v4, "hunt");
         } });
       }
@@ -64869,11 +64977,11 @@ var Camp = class {
         this.panel.say("ledger.meat_done");
         this.panel.fill(fill());
       } });
-      for (const P7 of pelts()) {
-        const v4 = Math.round(peltPrice(FAUNA, P7.q.kind, P7.q.grade) * 0.8 * 100) / 100;
-        goods.push({ label: T5("item.pelt", { name: T5(P7.q.name), stars: "\u2605".repeat(P7.q.grade) + "\u2606".repeat(3 - P7.q.grade) }), note: money2(v4), act: () => {
-          if (P7.from === "hand") r4.carry = null;
-          else h4.pelts.splice(h4.pelts.indexOf(P7.q), 1);
+      for (const P8 of pelts()) {
+        const v4 = Math.round(peltPrice(FAUNA, P8.q.kind, P8.q.grade) * 0.8 * 100) / 100;
+        goods.push({ label: T5("item.pelt", { name: T5(P8.q.name), stars: "\u2605".repeat(P8.q.grade) + "\u2606".repeat(3 - P8.q.grade) }), note: money2(v4), act: () => {
+          if (P8.from === "hand") r4.carry = null;
+          else h4.pelts.splice(h4.pelts.indexOf(P8.q), 1);
           L4.toTin(v4, "hunt");
           this.panel.fill(fill());
         } });
@@ -64927,7 +65035,7 @@ var Camp = class {
   /** the camp's things: the wagon, the fire and its pot, the bedroll, the chopping block and its woodpile, three tents, the
    *  hitching line */
   draw(pen, hour) {
-    const P7 = (s4, f4) => {
+    const P8 = (s4, f4) => {
       const [x4, y4] = SPOTS[s4] || s4;
       const X4 = x4 * M4, Y4 = y4 * M4;
       pen.at(X4, Y4, height(X4, Y4));
@@ -64941,7 +65049,7 @@ var Camp = class {
         lightPool.ask({ x: X4, y: Y4, z: height(X4, Y4) + 1.2 * M4, color: "#ff9a4a", reach: 13 * M4, power: 7 + fl4 * 1.5 });
       }
     }
-    P7("fire", () => {
+    P8("fire", () => {
       const t4 = this.S.t || 0;
       for (let i4 = 0; i4 < 4; i4++) {
         const a4 = i4 * 1.7 + t4 * 2, f4 = 0.7 + Math.sin(t4 * 11 + i4 * 2.3) * 0.2 + Math.sin(t4 * 17 + i4) * 0.1;
@@ -64949,7 +65057,7 @@ var Camp = class {
       }
       pen.cone(0, 0, 2, 0, 0, 2 + 6 * (0.8 + Math.sin(t4 * 9) * 0.2), 1.4, "#ffe08a");
     });
-    P7("fire", () => {
+    P8("fire", () => {
       for (let i4 = 0; i4 < 6; i4++) {
         const a4 = i4 * 1.05;
         pen.box(Math.cos(a4) * 5, Math.sin(a4) * 5, 1, 3, 3, 2, "#6a6058");
@@ -65037,8 +65145,8 @@ var Encounters = class {
   ahead(jo4) {
     const m4 = jo4.x / M4, n4 = jo4.y / M4, R4 = nearestRoad(m4, n4);
     if (!R4.road) return null;
-    const P7 = R4.road.pts, f4 = [Math.cos(jo4.yaw), Math.sin(jo4.yaw)], a4 = P7[R4.i], b4 = P7[Math.min(P7.length - 1, R4.i + 1)], dir = (b4[0] - a4[0]) * f4[0] + (b4[1] - a4[1]) * f4[1] >= 0 ? 1 : -1;
-    const k4 = Math.max(1, Math.min(P7.length - 2, R4.i + dir * 12)), q4 = P7[k4], q22 = P7[Math.max(0, Math.min(P7.length - 1, k4 + dir))];
+    const P8 = R4.road.pts, f4 = [Math.cos(jo4.yaw), Math.sin(jo4.yaw)], a4 = P8[R4.i], b4 = P8[Math.min(P8.length - 1, R4.i + 1)], dir = (b4[0] - a4[0]) * f4[0] + (b4[1] - a4[1]) * f4[1] >= 0 ? 1 : -1;
+    const k4 = Math.max(1, Math.min(P8.length - 2, R4.i + dir * 12)), q4 = P8[k4], q22 = P8[Math.max(0, Math.min(P8.length - 1, k4 + dir))];
     return { m: q4[0], n: q4[1], yaw: Math.atan2(q22[1] - q4[1], q22[0] - q4[0]) };
   }
   person(id3, name, look, m4, n4, yaw, o4 = {}) {
@@ -65540,12 +65648,12 @@ function base() {
     img.data[k4 + 3] = 255;
   }
   g4.putImageData(img, 0, 0);
-  const P7 = (m4, n4) => [m4 / s4, n4 / s4];
+  const P8 = (m4, n4) => [m4 / s4, n4 / s4];
   g4.strokeStyle = "#4a7a8a";
   g4.lineWidth = 2.2;
   g4.beginPath();
   creekLine.forEach(([m4, n4], k4) => {
-    const [a4, b4] = P7(m4, n4);
+    const [a4, b4] = P8(m4, n4);
     k4 ? g4.lineTo(a4, b4) : g4.moveTo(a4, b4);
   });
   g4.stroke();
@@ -65554,7 +65662,7 @@ function base() {
   for (const R4 of roads) {
     g4.beginPath();
     R4.pts.forEach(([m4, n4], k4) => {
-      const [a4, b4] = P7(m4, n4);
+      const [a4, b4] = P8(m4, n4);
       k4 ? g4.lineTo(a4, b4) : g4.moveTo(a4, b4);
     });
     g4.stroke();
@@ -65569,8 +65677,8 @@ function explore(S4, m4, n4) {
   }
   const found = S4.found || (S4.found = /* @__PURE__ */ new Set());
   for (const id3 of NAMED) {
-    const P7 = PLACES[id3];
-    if (!found.has(id3) && Math.hypot(m4 - P7.at[0], n4 - P7.at[1]) < Math.max(110, (P7.r || 0) + 60)) found.add(id3);
+    const P8 = PLACES[id3];
+    if (!found.has(id3) && Math.hypot(m4 - P8.at[0], n4 - P8.at[1]) < Math.max(110, (P8.r || 0) + 60)) found.add(id3);
   }
 }
 function openMap(game2, S4, p4, onClose) {
@@ -65711,7 +65819,7 @@ function goldenness(hour, rain = 0) {
 function motes(w4, clock2, dt3, st3) {
   const k4 = goldenness(clock2.hour, clock2.rain);
   if (k4 <= 0 || !(dt3 > 0)) return;
-  const P7 = w4.game.particles, cams = w4.cameras && w4.cameras.length ? w4.cameras : [w4.camera];
+  const P8 = w4.game.particles, cams = w4.cameras && w4.cameras.length ? w4.cameras : [w4.camera];
   st3.acc = (st3.acc || 0) + dt3 * 16 * k4 * cams.length;
   while (st3.acc >= 1) {
     st3.acc -= 1;
@@ -65719,7 +65827,7 @@ function motes(w4, clock2, dt3, st3) {
     if (!pose2) continue;
     const a4 = pose2.yaw + (Math.random() - 0.5) * 1.7, d4 = (4 + Math.random() * 9) * M4, x4 = pose2.x + Math.cos(a4) * d4, y4 = pose2.y + Math.sin(a4) * d4;
     const z4 = w4.ground(x4, y4) + (0.3 + Math.random() * 2.6) * M4;
-    P7.add({ kind: "glint", x: x4, y: y4, z: z4, vx: (Math.random() - 0.3) * 6, vy: (Math.random() - 0.5) * 6, vz: (Math.random() - 0.45) * 2.5, max: 3 + Math.random() * 3, size: 0.16 + Math.random() * 0.18, color: "#e8b064" });
+    P8.add({ kind: "glint", x: x4, y: y4, z: z4, vx: (Math.random() - 0.3) * 6, vy: (Math.random() - 0.5) * 6, vz: (Math.random() - 0.45) * 2.5, max: 3 + Math.random() * 3, size: 0.16 + Math.random() * 0.18, color: "#e8b064" });
   }
 }
 
@@ -65727,9 +65835,9 @@ function motes(w4, clock2, dt3, st3) {
 var NAMED2 = ["town", "camp", "ford", "notch", "linecamp", "windmill", "sentinel", "anvil", "draw", "bones", "cairn"];
 function placeOf(x4, y4) {
   for (const id3 of NAMED2) {
-    const P7 = PLACES[id3];
-    if (!P7) continue;
-    if (Math.hypot(x4 / M4 - P7.at[0], y4 / M4 - P7.at[1]) < Math.max(60, P7.r || 0)) return id3;
+    const P8 = PLACES[id3];
+    if (!P8) continue;
+    if (Math.hypot(x4 / M4 - P8.at[0], y4 / M4 - P8.at[1]) < Math.max(60, P8.r || 0)) return id3;
   }
   return null;
 }
@@ -67248,12 +67356,12 @@ function makeStory(game2, ctx2) {
 
 // drover/ui/title.js
 var ENTRIES = [
-  { id: "story", line: "menu.story", edition: "story", play: true },
+  { id: "story", line: "menu.story", play: true },
   { id: "load", line: "menu.load", play: true },
   { id: "couch", line: "menu.couch", play: true },
-  { id: "mail", line: "menu.mail", edition: "mail", play: true },
-  { id: "posse", line: "menu.posse", edition: "posse", play: true },
-  { id: "showdown", line: "menu.showdown", edition: "showdown", play: true },
+  { id: "mail", line: "menu.mail", play: true },
+  { id: "posse", line: "menu.posse", play: true },
+  { id: "showdown", line: "menu.showdown", play: true },
   { id: "demo", line: "menu.demo" },
   { id: "settings", line: "menu.settings" },
   { id: "credits", line: "menu.credits" }
@@ -67278,10 +67386,6 @@ var Title = class {
       const b4 = el4("button", "", menu);
       b4.type = "button";
       setText(el4("span", "", b4), T5(e3.line));
-      if (e3.edition === EDITION) {
-        b4.classList.add("ed");
-        setText(el4("span", "mark", b4), T5("menu.this_edition"));
-      }
       b4.addEventListener("click", () => {
         if (!this.can(i4)) {
           this.needsFlash();
@@ -67301,14 +67405,14 @@ var Title = class {
     this.req = el4("div", "dd-req", col);
     setText(this.req, T5("title.needs"));
     this.foot = el4("div", "dd-foot", col);
-    this.i = Math.max(0, this.items.findIndex((e3) => e3.edition === EDITION));
+    this.i = 0;
     this.viewOnly = false;
   }
   show(on4) {
     this.el.hidden = !on4;
     if (on4) {
       this.mark();
-      setText(this.foot, T5("title.foot", { version: E5.version }));
+      setText(this.foot, T5("title.foot", { version: VERSION }));
     }
   }
   mark() {
@@ -67393,7 +67497,7 @@ var Title = class {
 // drover/ui/attract.js
 var ATTRACT = { idle: 15, demo: 45, order: ["mail", "showdown", "posse", "bounty"] };
 var Attract = class {
-  /** first: the mode the first demo plays (the edition's own round), then the rest in ATTRACT.order */
+  /** first: the mode the first demo plays (the Story's own round, Bounty Board), then the rest in ATTRACT.order */
   constructor(game2, first) {
     this.game = game2;
     this.idle = 0;
@@ -67776,18 +67880,18 @@ function makeLab(game2, ctx2) {
         if (Lg3.stance && Lg3.downAt && H6.gait) L4.slide[i4] = Math.max(L4.slide[i4], Math.hypot(Lg3.foot[0] - Lg3.downAt[0], Lg3.foot[1] - Lg3.downAt[1], Lg3.foot[2] - Lg3.downAt[2]));
       });
     } else if (b4 && b4.J) {
-      const P7 = L4.proofQ || (L4.proofQ = { touch: [], gait: p4.speed > 0 ? "biped" : 0, was: [null, null], at: [null, null] }), FW = b4.feetW;
+      const P8 = L4.proofQ || (L4.proofQ = { touch: [], gait: p4.speed > 0 ? "biped" : 0, was: [null, null], at: [null, null] }), FW = b4.feetW;
       for (let i4 = 0; i4 < 2; i4++) {
         const f4 = FW && FW[i4] && FW[i4].st ? FW[i4] : null, A4 = b4.J.feet[i4].A;
         if (!f4) {
-          P7.was[i4] = null;
+          P8.was[i4] = null;
           continue;
         }
-        if (P7.was[i4] !== f4) {
-          P7.was[i4] = f4;
-          P7.at[i4] = A4.slice();
-          P7.touch.push({ leg: i4, t: L4.t });
-        } else L4.slide[i4] = Math.max(L4.slide[i4], Math.hypot(A4[0] - P7.at[i4][0], A4[1] - P7.at[i4][1]));
+        if (P8.was[i4] !== f4) {
+          P8.was[i4] = f4;
+          P8.at[i4] = A4.slice();
+          P8.touch.push({ leg: i4, t: L4.t });
+        } else L4.slide[i4] = Math.max(L4.slide[i4], Math.hypot(A4[0] - P8.at[i4][0], A4[1] - P8.at[i4][1]));
       }
     }
   };
@@ -68011,46 +68115,6 @@ function makeLab(game2, ctx2) {
     }
   };
   return { L: L4, scene };
-}
-
-// drover/sim/modes.js
-function bountyPay(price, alive) {
-  return alive ? Math.round(price * 1.5) : price;
-}
-function bountyScore({ bounties = [], pelts = [], fines = 0 }) {
-  return bounties.reduce((s4, b4) => s4 + bountyPay(b4.price, b4.alive), 0) + pelts.reduce((s4, p4) => s4 + p4, 0) - fines;
-}
-function mailScore(posts, legShare) {
-  return posts * 1e3 + Math.floor(999 * Math.min(1, Math.max(0, legShare || 0)));
-}
-function showdownKill(bounty, killer, victim) {
-  const b4 = Object.assign({}, bounty), lead = leaderOf(b4), half = Math.floor((b4[victim] || 0) / 2), worth = 10 + half;
-  b4[killer] = (b4[killer] || 0) + (victim === lead && lead !== null ? worth + 10 : worth);
-  void worth;
-  b4[victim] = (b4[victim] || 0) - half;
-  return b4;
-}
-function leaderOf(bounty) {
-  let best = null, v4 = 0;
-  for (const [id3, n4] of Object.entries(bounty)) if (n4 > v4 || n4 === v4 && n4 > 0 && best !== null && +id3 < best) {
-    best = +id3;
-    v4 = n4;
-  }
-  return v4 > 0 ? best : null;
-}
-function standingsOf(scores, ids) {
-  const list = ids.filter((id3) => scores[id3] !== void 0).map((id3) => [id3, scores[id3]]).sort((a4, b4) => b4[1] - a4[1]);
-  const out = [];
-  for (const [id3, s4] of list) {
-    const last = out[out.length - 1];
-    if (last && scores[last[0]] === s4) last.push(id3);
-    else out.push([id3]);
-  }
-  return out;
-}
-var POSSE = { horses: 12, need: 8, lose: 5, raider: 5, revive: 10, horse: 5, raiders: (seats) => 6 + 3 * seats };
-function posseWon(home, lost) {
-  return home >= POSSE.need ? true : lost >= POSSE.lose ? false : null;
 }
 
 // drover/modes/bounty.js
@@ -68469,10 +68533,166 @@ function far(st3, p4) {
   return Math.min(...st3.riders.filter((r4) => r4.alive).map((r4) => Math.hypot(r4.x - p4[0], r4.y - p4[1])), 1e9);
 }
 
+// drover/sim/moments.js
+var E_2 = 0;
+var W_2 = Math.PI;
+var MOMENTS = {
+  "first-post": { verb: "race", seconds: 25, region: "mail", from: 0, posts: 1 },
+  "two-posts": { verb: "race", seconds: 30, region: "mail", from: 2, posts: 2 },
+  "quick-draw": { verb: "defeat", seconds: 20, region: "showdown", at: [1250, 1040.5, E_2 + 0.6], guns: [[1280, 1040.5, W_2]] },
+  "two-guns": { verb: "defeat", seconds: 40, region: "showdown", at: [1245, 1040.5, E_2 - 0.6], guns: [[1283, 1037, W_2], [1283, 1044, W_2]] },
+  outlast: { verb: "survive", seconds: 30, region: "showdown", at: [1260, 1040.5, E_2], guns: [[1185, 1040.5, E_2], [1335, 1040.5, W_2], [1180, 1044, E_2]], hunt: true }
+};
+var lineOf = (id3) => "moment." + id3.replace(/-/g, "_");
+
+// drover/modes/moment.js
+var P7 = POSTS.map(([m4, n4]) => [m4 * M4, n4 * M4]);
+var SHOT = { range: 45 * M4, cone: 0.4, damage: 50, every: 0.45, gunman: 1.1, draw: 1.2 };
+var HUNT = { range: 30 * M4, damage: 25, gunman: 1.6 };
+var cfg = (st3) => MOMENTS[st3.momentId] || MOMENTS["first-post"];
+var gunmen = (st3) => st3.riders.filter((r4) => r4.data.gunman);
+var aimAt = (r4, o4) => {
+  const a4 = Math.atan2(o4.y - r4.y, o4.x - r4.x) - r4.yaw;
+  return Math.abs(Math.atan2(Math.sin(a4), Math.cos(a4)));
+};
+var moment_default = {
+  id: "moment",
+  kind: "moments",
+  minutes: 1,
+  bots: 0,
+  spawnAt(st3, i4) {
+    const m4 = cfg(st3);
+    if (m4.posts) {
+      const a4 = P7[m4.from], b4 = P7[m4.from + 1];
+      return [a4[0] - 8 * M4 + i4 * 5 * M4, a4[1] + 10 * M4, Math.atan2(b4[1] - a4[1], b4[0] - a4[0])];
+    }
+    return [m4.at[0] * M4, m4.at[1] * M4 + i4 * 3 * M4, m4.at[2]];
+  },
+  setup(st3) {
+    const m4 = cfg(st3);
+    st3.roundMs = m4.seconds * 1e3;
+    st3.next = (m4.from || 0) + 1;
+    st3.won = null;
+    st3.doneMs = null;
+    st3.cd = 0;
+    for (const r4 of st3.riders) {
+      r4.hp = 100;
+      r4.alive = true;
+    }
+    (m4.guns || []).forEach((g4, k4) => {
+      const r4 = new Rider({ id: 100 + k4, slot: 1 + k4, name: T5("mode.bot.name", { n: k4 + 1 }), color: "#7a5a3a", kind: "bot", x: g4[0] * M4, y: g4[1] * M4, yaw: g4[2], look: "hand" });
+      r4.data.gunman = true;
+      r4.data.cd = SHOT.draw + k4 * 0.35;
+      r4.spawn(st3.world);
+      st3.riders.push(r4);
+    });
+  },
+  /** cleared or failed: once, then the report (a session's result(); alone, the results) */
+  end(st3, won) {
+    if (st3.won !== null) return;
+    st3.won = won;
+    st3.doneMs = Math.max(1, Math.round(st3.clock()));
+    st3.report(false);
+  },
+  step(st3, dt3) {
+    const m4 = cfg(st3), me3 = st3.me;
+    if (!me3 || st3.won !== null) return;
+    st3.cd = Math.max(0, st3.cd - dt3);
+    if (!me3.alive) return this.end(st3, false);
+    if (m4.posts) {
+      const p4 = P7[st3.next];
+      if (p4 && Math.hypot(p4[0] - me3.x, p4[1] - me3.y) < 12 * M4 && ++st3.next > m4.from + m4.posts) this.end(st3, true);
+    } else if (gunmen(st3).every((g4) => !g4.alive)) this.end(st3, true);
+  },
+  /** a shot from r: the first rider alive within the cone ahead of it (the Showdown's gunfire) */
+  fire(st3, r4) {
+    if (!r4.alive || st3.won !== null) return;
+    if (r4 === st3.me) {
+      if (st3.cd > 0) return;
+      st3.cd = SHOT.every;
+    }
+    if (st3.sfx) st3.sfx("gun_revolver", r4);
+    const foes = r4 === st3.me ? gunmen(st3) : [st3.me];
+    const hunt = r4 !== st3.me && cfg(st3).hunt, range = hunt ? HUNT.range : SHOT.range;
+    const t4 = foes.filter((o4) => o4 && o4.alive && Math.hypot(o4.x - r4.x, o4.y - r4.y) < range && aimAt(r4, o4) < SHOT.cone).sort((a4, b4) => Math.hypot(a4.x - r4.x, a4.y - r4.y) - Math.hypot(b4.x - r4.x, b4.y - r4.y))[0];
+    if (t4) {
+      t4.hp -= hunt ? HUNT.damage : SHOT.damage;
+      if (t4.hp <= 0) {
+        t4.hp = 0;
+        t4.alive = false;
+      }
+    }
+  },
+  bot(st3, r4, dt3) {
+    const m4 = cfg(st3), me3 = st3.me;
+    if (!r4.alive || st3.won !== null) return { move: [0, 0] };
+    if (r4 === me3) return this.autopilot(st3, r4, m4);
+    if (!me3 || !me3.alive) return { move: [0, 0] };
+    const dx2 = me3.x - r4.x, dy2 = me3.y - r4.y, d4 = Math.hypot(dx2, dy2) || 1;
+    if (d4 < (m4.hunt ? HUNT.range : 40 * M4) && (r4.data.cd -= dt3) <= 0) {
+      r4.data.cd = m4.hunt ? HUNT.gunman : SHOT.gunman;
+      this.fire(st3, r4);
+    }
+    const k4 = m4.hunt ? d4 > 16 * M4 ? 0.8 : 0.15 : d4 > 24 * M4 ? 0.6 : 0.12;
+    return { move: [dx2 / d4 * k4, dy2 / d4 * k4], sprint: false };
+  },
+  /** the local rider played by the game: to the posts at a gallop; at the nearest gunman, the gun up (her shot reaches
+   *  further than a hunter's: she can drop them as they ride in) */
+  autopilot(st3, r4, m4) {
+    if (m4.posts) {
+      const p4 = P7[st3.next];
+      if (!p4) return { move: [0, 0] };
+      const dx3 = p4[0] - r4.x, dy3 = p4[1] - r4.y, d5 = Math.hypot(dx3, dy3) || 1;
+      return { move: [dx3 / d5, dy3 / d5], sprint: true, gait: r4.wind > 30 ? 4 : r4.wind > 8 && r4.data.gal ? 4 : 3 };
+    }
+    const g4 = gunmen(st3).filter((o4) => o4.alive).sort((a4, b4) => Math.hypot(a4.x - r4.x, a4.y - r4.y) - Math.hypot(b4.x - r4.x, b4.y - r4.y))[0];
+    if (!g4) return { move: [0, 0] };
+    const dx2 = g4.x - r4.x, dy2 = g4.y - r4.y, d4 = Math.hypot(dx2, dy2) || 1;
+    if (aimAt(r4, g4) < SHOT.cone * 0.8) this.fire(st3, r4);
+    return { move: [dx2 / d4 * 0.15, dy2 / d4 * 0.15] };
+  },
+  outcome(st3, timeUp) {
+    const m4 = cfg(st3), over = timeUp || st3.clock() >= st3.roundMs;
+    const won = st3.won !== null ? st3.won : over && m4.verb === "survive" && !!(st3.me && st3.me.alive);
+    return { won, time: st3.doneMs || Math.max(1, Math.round(Math.min(st3.clock(), st3.roundMs))) };
+  },
+  scores(st3) {
+    return st3.me ? { [st3.me.id]: st3.won ? 1 : 0 } : {};
+  },
+  progress(st3) {
+    return { score: st3.won ? 1 : 0, label: "" };
+  },
+  /** the HUD's big line: the post, or the gunmen still standing */
+  big(st3) {
+    const m4 = cfg(st3);
+    if (m4.posts) return T5("hud.posts", { post: Math.min(st3.next - m4.from, m4.posts + 1) - 1, total: m4.posts });
+    if (m4.hunt) return "";
+    return T5("moment.guns_left", { count: gunmen(st3).filter((g4) => g4.alive).length });
+  },
+  goal(st3, r4) {
+    const m4 = cfg(st3);
+    if (m4.posts) return P7[st3.next] || null;
+    const g4 = !m4.hunt && gunmen(st3).find((o4) => o4.alive);
+    return g4 ? [g4.x, g4.y] : null;
+  },
+  objective(st3) {
+    return T5(lineOf(st3.momentId in MOMENTS ? st3.momentId : "first-post"));
+  },
+  draw(st3, pen) {
+    const m4 = cfg(st3);
+    if (!m4.posts) return;
+    for (let i4 = m4.from + 1; i4 <= m4.from + m4.posts; i4++) {
+      const p4 = P7[i4], z4 = height(p4[0], p4[1]);
+      pen.at(p4[0], p4[1], z4);
+      pen.tube(0, 0, 0, 0, 0, 30, 1.2, "#6a4a2a").box(0, 0, 31, 6, 2, 5, i4 === st3.next ? "#ffd24a" : i4 < st3.next ? "#7a8a6a" : "#c8b48a", 0);
+    }
+  }
+};
+
 // drover/main.js
 var joined = hub.connect();
-var ROUND = { story: "bounty", mail: "mail", posse: "posse", showdown: "showdown" };
-var MODES = { bounty: bounty_default, mail: mail_default, posse: posse_default, showdown: showdown_default };
+var round = null;
+var MODES = { bounty: bounty_default, mail: mail_default, posse: posse_default, showdown: showdown_default, moment: moment_default };
 var OWN = [
   { key: "aimAssist", label: T5("set.aim_assist"), group: "Game", value: "standard", options: [["off", T5("set.aim_assist.off")], ["light", T5("set.aim_assist.light")], ["standard", T5("set.aim_assist.standard")]], help: T5("set.aim_assist.help") },
   { key: "sprintMode", label: T5("set.sprint"), group: "Game", value: "hold", options: [["hold", T5("set.sprint.hold")], ["toggle", T5("set.sprint.toggle")]], help: T5("set.sprint.help") },
@@ -68540,6 +68760,10 @@ function sound(w4) {
     camp: inStory && near([680, 1250], 45)
   };
   score.step(dt3, c4);
+  {
+    const st3 = stage.st, me3 = inStory ? S4.players[0] : null, rr3 = me3 ? jo4 : active === stage && !st3.demo ? st3.me : null;
+    pad.step(dt3, rr3 ? { hp: Math.max(0, Math.min(1, (rr3.hp || 0) / 100)), wanted: !!(me3 && S4.law.zone()), hush: !!(me3 && me3.hush && me3.hush.on), aiming: !!rr3.ads, weapon: rr3.arms && rr3.arms.cur } : null);
+  }
   const L4 = jo4 || focusOf() || w4.camera.fixed;
   if (L4) beds.step(dt3, L4, c4.hour, inStory ? S4.clock.rain : 0, active !== null);
 }
@@ -68565,7 +68789,8 @@ var buildBounds = (mode) => REGIONS[mode].map((v4) => v4 * 16);
 var stage = makeStage(game, ctx);
 var story = makeStory(game, ctx);
 var lab = makeLab(game, ctx);
-var attract = new Attract(game, ROUND[EDITION] || "mail");
+var pad = new PadExtras(game);
+var attract = new Attract(game, "bounty");
 var devices = new Devices(game);
 var SAVES = game.o.menu.saves;
 if (!SESSION) {
@@ -68581,7 +68806,7 @@ var scenes = {
   start: { enter() {
     const [, sub2, set] = location.hash.match(/^#lab\/(\w+)\/(\w+)/) || [];
     if (sub2 && !SESSION) game.go("lab", { subject: sub2, set }, { fade: 0 });
-    else game.go(SESSION && hub.active ? "stage" : "title", SESSION && hub.active ? { mode: ROUND[EDITION], session: true } : void 0, { fade: 0 });
+    else game.go(SESSION && hub.active ? "stage" : "title", SESSION && hub.active ? round : void 0, { fade: 0 });
   } },
   lab: { ...lab.scene, enter(d4) {
     active = lab.scene;
@@ -68676,9 +68901,9 @@ function pick(id3) {
   else if (id3 === "load") game.saves.show("load");
   else if (id3 === "settings") game.menu("settings");
 }
-var TITLE_VIEW = { story: [680, 1250, -2.3, 60], mail: [1180, 980, 0.35, 40], posse: [1010, 760, 2.55, 70], showdown: [1300, 1090, -2.6, 50] };
+var TITLE_VIEW = [680, 1250, -2.3, 60];
 function titleCam(w4, a4) {
-  const [m4, n4, yaw, r4] = TITLE_VIEW[EDITION] || TITLE_VIEW.story;
+  const [m4, n4, yaw, r4] = TITLE_VIEW;
   const x4 = (m4 + Math.cos(a4) * r4 * 0.5) * 16, y4 = (n4 + Math.sin(a4) * r4 * 0.4) * 16, z4 = w4.ground(x4, y4) + 9 * 16;
   return { x: x4, y: y4, z: z4, yaw: yaw + Math.sin(a4 * 0.7) * 0.25, pitch: -0.07, roll: 0, fov: 58, near: 2 };
 }
@@ -68690,14 +68915,20 @@ var steps = [[T5("boot.engine"), async () => {
   }
 }]];
 if (SESSION) {
-  const mode = ROUND[EDITION];
-  steps.push([T5("boot.stage"), () => {
-    stageWorld = buildWorld(game, { region: mode, tier: "low", onDraw });
-    if (mode === "bounty" || mode === "showdown") withTown(stageWorld);
-  }]);
   steps.push([T5("boot.join"), () => joined.then((info) => {
-    if (!info) ctx.basin();
+    if (!info) {
+      ctx.basin();
+      return;
+    }
+    const mode = roundOf(info), id3 = info.moment in MOMENTS ? info.moment : "first-post";
+    round = { mode, session: true, ...mode === "moment" ? { moment: id3, region: MOMENTS[id3].region } : {} };
   })]);
+  steps.push([T5("boot.stage"), () => {
+    if (!round) return;
+    const region = round.region || round.mode;
+    stageWorld = buildWorld(game, { region, tier: "low", onDraw });
+    if (region === "bounty" || region === "showdown") withTown(stageWorld);
+  }]);
 } else steps.push([T5("boot.basin"), () => ctx.basin()]);
 steps.push([T5("boot.shaders"), () => {
   for (const w4 of W32.worlds) w4.prepare();

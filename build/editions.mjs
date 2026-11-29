@@ -5,7 +5,8 @@
 // EDITIONS keeps its name and shape (a list) for the build and the verify stages; it holds the one game.
 //   mode: hub:session-mode, the round when nothing says which; modes: every online mode, for AIHub.connect();
 //   multiplayer: hub:multiplayer, every way it plays together (Catalogue v1, *Playing together*); per: one mode's own
-//   card and length (hub:session-goal-WORD, -howto-WORD, -minutes-WORD; WORD: ghost, or the shared world's co-op, versus)
+//   card and length (hub:session-goal-WORD, -howto-WORD, -minutes-WORD; WORD: ghost, moments, or the shared world's co-op,
+//   versus). The moments' own hub:moment tags come from drover/sim/moments.js (build/page.mjs).
 // Every head value here is checked by catalogue-check in `npm run verify` (stage catalogue).
 export const COMMON = {
   genre: 'Adventure', model: 'Claude Opus 5.5', effort: 'xhigh', harness: 'Claude Code', session: '1',
@@ -19,14 +20,15 @@ export const COMMON = {
 const HOWTO = 'WASD or left stick to move; click or R2 to fire; E or Triangle to use';
 export const EDITIONS = [
   { id: 'story', suffix: '', name: "Drover's Debt", tagline: "A frontier tale of horses, honor and what's owed",
-    mode: 'parallel', modes: ['parallel', 'ghost', 'shared-world'], seats: [1, 4], players: '1-4',
-    multiplayer: 'parallel 1-4, ghost 1-4, shared-world co-op 1-4, shared-world versus 2-4, split-screen co-op 2',
+    mode: 'parallel', modes: ['parallel', 'ghost', 'shared-world', 'moments'], seats: [1, 4], players: '1-4',
+    multiplayer: 'parallel 1-4, ghost 1-4, moments 1-4, shared-world co-op 1-4, shared-world versus 2-4, split-screen co-op 2',
     tags: ['open world', 'third-person', 'story', 'gamepad', 'co-op'], minutes: 6,
     goal: 'Earn the most dollars for the outfit in six minutes', howto: HOWTO,
     per: {
       ghost: { goal: 'Fastest rider through every mail post wins', howto: 'WASD or left stick to steer; Shift or Cross to spur; Space or Square to jump', minutes: 4 },
       'co-op': { goal: 'Save the horses together; most dollars earned ranks first', minutes: 7 },
-      versus: { goal: 'Highest bounty when the clock runs out wins', minutes: 5 }
+      versus: { goal: 'Highest bounty when the clock runs out wins', minutes: 5 },
+      moments: { goal: 'Clear each moment you are dealt, faster than the rest', minutes: 2 }
     },
     description: "An open-world western. As a cattle outfit's wrangler, ride, hunt, trade and fight across the Coldwater Basin to win back your stolen horses and settle the camp's debt, alone or with friends." }
 ];

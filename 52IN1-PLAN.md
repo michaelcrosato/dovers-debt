@@ -1,8 +1,8 @@
 # 52IN1-PLAN: Drover's Debt to 52in1's current standards
 
 **Status: done** on 2026-11-29 (commits `783cfe2` to `e8cc1eb`): `VERIFY: ALL PASS (11/11)` against 52in1 `68fe5d2`, the
-checker silent. Then section 6's first decision was taken, the same day: the four editions are one game with every
-online mode (`PROGRESS.md`, decision 116). Deploying (section 5) is still the owner's.
+checker silent. Then section 6's first two decisions were taken, the same day: the four editions are one game with every
+online mode, and it plays moments (`PROGRESS.md`, decisions 116 and 117). Deploying (section 5) is still the owner's.
 
 *Written 2026-11-28 from a review of github.com/michaelcrosato/52in1 at commit `37e2d82` (2026-11-28 03:19 UTC) and
 measurements of this repo at `a765316` (engine v0.108.11). A plan: nothing in the game has changed yet.*

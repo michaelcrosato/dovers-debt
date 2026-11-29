@@ -13,7 +13,7 @@ bar shows how Jo is and R2 pushes back like the gun in her hand.
 | Story | one chapter, five missions, two endings, about forty minutes |
 | Couch co-op | two on one screen, a controller each (or the keys and a controller), split at any window shape |
 | Against bots | Bounty Board, Mail Run (a race), Posse (hold Bitter Ford together), Showdown (gunfights in Tallow Springs) |
-| On [52in1](https://52in1.com) | every online mode in one game: parallel, ghost, the shared world co-op and versus |
+| On [52in1](https://52in1.com) | every online mode in one game: parallel, ghost, the shared world co-op and versus, and five moments for its game nights (a race to the mail posts, a quick draw, two guns, outlasting three outlaws) |
 
 ## Building and checking it
 

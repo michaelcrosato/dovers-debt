@@ -27,8 +27,8 @@ export function makeStage(game, ctx) {
 
   function enter(data) {
     st.foley = st.foley || new Foley(game); st.sfx = (name, at) => st.foley.play(name, at && at.x, at && at.y, name.startsWith('gun') ? 320 : 60);   // (the modes' shots and takes heard by distance)
-    const { world, bounds } = ctx.stage(data.mode);   // the world built for this mode's region (main.js)
-    st.world = world; st.bounds = bounds; st.mode = ctx.modes[data.mode]; st.modeId = data.mode;
+    const { world, bounds } = ctx.stage(data.region || data.mode);   // the world built for this mode's region (a moment's own: main.js)
+    st.world = world; st.bounds = bounds; st.mode = ctx.modes[data.mode]; st.modeId = data.mode; st.momentId = data.moment || null;
     st.session = !!data.session; st.shared = st.mode.kind === 'shared-world'; st.phase = 'countdown'; st.ended = false; st.t = 0; st.seq = 0;
     st.demo = !st.session && !!data.demo; st.demoT = 0; st.leaving = false;   // (the attract mode's round: every rider a bot, the cinematic camera, no end of its own)
     st.riders.forEach(r => r.remove(world)); st.riders = []; st.claims = []; st.ackd.clear(); st.hits = []; st.results = null;
@@ -42,7 +42,7 @@ export function makeStage(game, ctx) {
       const ids = hub.info.players.map(p => p.id);
       for (const p of hub.info.players) {
         const mine = p.id === hub.me && !hub.server;
-        const kind = mine ? 'local' : st.mode.kind === 'ghost' ? 'ghost' : st.mode.kind === 'parallel' ? null : 'remote';
+        const kind = mine ? 'local' : st.mode.kind === 'ghost' ? 'ghost' : st.mode.kind === 'parallel' || st.mode.kind === 'moments' ? null : 'remote';   // (parallel and moments: each copy its own player)
         if (!kind) continue;
         const s = st.mode.spawnAt(st, ids.indexOf(p.id), ids.length);
         st.riders.push(new Rider({ id: p.id, slot: ids.indexOf(p.id), name: p.name, color: p.color || COLORS[ids.indexOf(p.id) % 4], kind, x: s[0], y: s[1], yaw: s[2], look: 'jo' }));
@@ -74,7 +74,7 @@ export function makeStage(game, ctx) {
     hub.on('time-up', () => report(true));
     hub.on('end', () => { st.ended = true; st.phase = 'ended'; game.input.clear(); game.audio.music(null); game.audio.mute(true); });
     // the round's reports and sends run on the wall clock (never on frames): progress once a second, the network at 10 Hz
-    if (st.mode.kind !== 'shared-world') hub.every(1000, () => { if (st.clock() >= 0 && st.me) { const p = st.mode.progress(st); hub.progress(p.score, p.label); } });
+    if (st.mode.kind === 'parallel' || st.mode.kind === 'ghost') hub.every(1000, () => { if (st.clock() >= 0 && st.me) { const p = st.mode.progress(st); hub.progress(p.score, p.label); } });
     if (st.mode.kind === 'ghost') hub.every(100, () => { if (st.me && st.clock() > -2000) hub.send(packGhost(st.me, st.mode.area(st, st.me)), { reliable: false }); });
     if (st.shared) hub.every(100, () => netTick());
     hub.every(250, () => { if (!st.ended && !hub.reported && st.clock() >= st.roundMs) report(false); });

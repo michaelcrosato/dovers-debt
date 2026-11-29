@@ -31,5 +31,5 @@ export function standingsOf(scores, ids) {
 export const POSSE = { horses: 12, need: 8, lose: 5, raider: 5, revive: 10, horse: 5, raiders: seats => 6 + 3 * seats };
 export function posseWon(home, lost) { return home >= POSSE.need ? true : lost >= POSSE.lose ? false : null; }
 /** what a session round plays, from the hub's welcome (Session Protocol v1, *Several modes*): parallel the Bounty Board,
- *  ghost the Mail Run, the shared world the Posse played co-op or the Showdown played versus (info.play) */
-export function roundOf(info) { return { parallel: 'bounty', ghost: 'mail' }[info.mode] || (info.play === 'versus' ? 'showdown' : 'posse'); }
+ *  ghost the Mail Run, moments a moment (info.moment: modes/moment.js), the shared world the Posse played co-op or the Showdown played versus (info.play) */
+export function roundOf(info) { return { parallel: 'bounty', ghost: 'mail', moments: 'moment' }[info.mode] || (info.play === 'versus' ? 'showdown' : 'posse'); }

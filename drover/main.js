@@ -22,10 +22,12 @@ import bounty from './modes/bounty.js';
 import mail from './modes/mail.js';
 import posse from './modes/posse.js';
 import showdown from './modes/showdown.js';
+import moment from './modes/moment.js';
+import { MOMENTS } from './sim/moments.js';
 
 const joined = hub.connect();   // (the page's inline script may have called it already: one hello either way)
-let round = null;   // (this session's round, once the welcome is in)
-const MODES = { bounty, mail, posse, showdown };
+let round = null;   // (this session's round, once the welcome is in: { mode, session, and a moment's id and region })
+const MODES = { bounty, mail, posse, showdown, moment };
 // the game's own settings (S15 assists): aim assist, run on foot (hold or toggle), auto-ride, text size, colour-safe markers
 const OWN = [
   { key: 'aimAssist', label: T('set.aim_assist'), group: 'Game', value: 'standard', options: [['off', T('set.aim_assist.off')], ['light', T('set.aim_assist.light')], ['standard', T('set.aim_assist.standard')]], help: T('set.aim_assist.help') },
@@ -90,7 +92,7 @@ const scenes = {
   start: { enter() {
     const [, sub, set] = (location.hash.match(/^#lab\/(\w+)\/(\w+)/) || []);
     if (sub && !SESSION) game.go('lab', { subject: sub, set }, { fade: 0 });   // the animation lab (#lab/horse/gallop)
-    else game.go(SESSION && hub.active ? 'stage' : 'title', SESSION && hub.active ? { mode: round, session: true } : undefined, { fade: 0 });
+    else game.go(SESSION && hub.active ? 'stage' : 'title', SESSION && hub.active ? round : undefined, { fade: 0 });
   } },
   lab: { ...lab.scene, enter(d) { active = lab.scene; lab.scene.enter(d); } },
   title: {
@@ -129,8 +131,8 @@ const steps = [[T('boot.engine'), async () => { await W3.init(game); if (W3.back
 if (SESSION) {
   // the welcome first: it names the round, and the stage is built for that round alone (the hello went out as the page
   // loaded, so the welcome is usually in by the time the engine is)
-  steps.push([T('boot.join'), () => joined.then(info => { if (!info) ctx.basin(); else round = roundOf(info); })]);
-  steps.push([T('boot.stage'), () => { if (!round) return; stageWorld = buildWorld(game, { region: round, tier: 'low', onDraw }); if (round === 'bounty' || round === 'showdown') withTown(stageWorld); }]);
+  steps.push([T('boot.join'), () => joined.then(info => { if (!info) { ctx.basin(); return; } const mode = roundOf(info), id = info.moment in MOMENTS ? info.moment : 'first-post'; round = { mode, session: true, ...(mode === 'moment' ? { moment: id, region: MOMENTS[id].region } : {}) }; })]);
+  steps.push([T('boot.stage'), () => { if (!round) return; const region = round.region || round.mode; stageWorld = buildWorld(game, { region, tier: 'low', onDraw }); if (region === 'bounty' || region === 'showdown') withTown(stageWorld); }]);
 } else steps.push([T('boot.basin'), () => ctx.basin()]);
 steps.push([T('boot.shaders'), () => { for (const w of W3.worlds) w.prepare(); }]);
 game.start({ scenes, scene: 'start', boot: { title: T('title.name'), steps } });

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMMON, EDITIONS } from './editions.mjs';
 import { engineLines, blockHTML } from '../tools/lines.mjs';
+import { MOMENTS, lineOf } from '../drover/sim/moments.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SESSION_SHA = '6ab6be43898e2db069bc21a94757d77d9c3f2a0cb76f01186490d3bd88d8717a';   // lib/hub/session.js 1.4.0 at 723aeb3
@@ -58,6 +59,8 @@ export function pageHTML(ed, { prefix = './', main = './drover/main.js', lines =
     // one mode's own card and length (Session Protocol v1, *Tags*: hub:session-goal-WORD, -howto-WORD, -minutes-WORD)
     ...Object.entries(ed.per || {}).flatMap(([w, o]) => [o.goal && meta('hub:session-goal-' + w, o.goal), o.howto && meta('hub:session-howto-' + w, o.howto),
       o.minutes && meta('hub:session-minutes-' + w, String(o.minutes))].filter(Boolean)),
+    // the moments, one tag each: ID VERB SECONDS GOAL, the goal the English of the line the HUD shows (Session Protocol v1, *Moments*)
+    ...((ed.modes || []).includes('moments') ? Object.entries(MOMENTS).map(([id, m]) => meta('hub:moment', `${id} ${m.verb} ${m.seconds} ${lines.lines[lineOf(id)]}`)) : []),
     blockHTML(lines),
     '<script type="importmap">' + JSON.stringify({ imports: {
       three: prefix + 'vendor/three-0.182.0/three.webgpu.min.js', 'three/webgpu': prefix + 'vendor/three-0.182.0/three.webgpu.min.js',
