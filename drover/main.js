@@ -135,6 +135,6 @@ if (SESSION) {
   steps.push([T('boot.stage'), () => { if (!round) return; const region = round.region || round.mode; stageWorld = buildWorld(game, { region, tier: 'low', onDraw }); if (region === 'bounty' || region === 'showdown') withTown(stageWorld); }]);
 } else steps.push([T('boot.basin'), () => ctx.basin()]);
 steps.push([T('boot.shaders'), () => { for (const w of W3.worlds) w.prepare(); }]);
-game.start({ scenes, scene: 'start', boot: { title: T('title.name'), steps } });
+game.start({ scenes, scene: 'start', boot: { title: T('title.name'), steps, checks: false } });   // (checks: false: the engine's system readout under the boot screen is in English and not in lines; the steps and the quips are)
 globalThis.__drover = { game, hub, stage: stage.st, story: story.S, lab: lab.L, ctx, score, beds };   // for tests and tools
 game.debug = { snapshot: () => ({ scene: game.sceneName, riders: (active === stage ? stage.st.riders : story.S.riders).map(r => [r.id, Math.round(r.x), Math.round(r.y), r.gait]) }) };

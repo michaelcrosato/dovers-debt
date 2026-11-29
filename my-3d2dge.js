@@ -3452,7 +3452,7 @@ class Game {
         ok(); if (live) { requestAnimationFrame(next); return; }   // one step a frame: the screen shows each
       }
       if (live && o.min && now() - t0 < o.min * 1000) { requestAnimationFrame(next); return; }
-      if (live) BOOT._step(n + 1, n + 1, 'Warming up');
+      if (live) BOOT._step(n + 1, n + 1, n ? steps[n - 1][0] : 'Warming up');   // (the last step's own label, a game's line, while the first scene starts: not English the game cannot translate; game change 11)
       this._booting = false; const bg = this._bootGo; this._bootGo = null;
       if (bg && h.scenes && h.scenes[bg.name]) Object.assign(h, { scene: bg.name, data: bg.data }); else if (bg) warn('go:' + bg.name, 'game.go("' + bg.name + '") in a boot step: no such scene. Scenes: ' + Object.keys(h.scenes || {}).join(', '));
       this.start(h); res(this);

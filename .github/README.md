@@ -34,7 +34,7 @@ how to fetch them). There is no build step for the game itself: plain ES modules
 | | |
 |---|---|
 | `drover/` | the game: `main.js` boots it; `story/`, `modes/`, `play/`, `world/`, `ui/`, `audio/`, `sim/` (the pure rules) |
-| `my-3d2dge.js`, `my-3d2dge-3d.js` | the my-3D2dge engine, v0.108.11, with ten changes of the game's own (`ENGINE-CHANGES.md`) |
+| `my-3d2dge.js`, `my-3d2dge-3d.js` | the my-3D2dge engine, v0.108.11, with eleven changes of the game's own (`ENGINE-CHANGES.md`) |
 | `REPORT.md` | how it was built and why, as told when it was first finished |
 | `PROGRESS.md` | the decisions, one numbered row each, and the evidence behind the definition of done |
 | `ENGINE-UPDATE-PLAN.md`, `52IN1-PLAN.md` | the engine update to v0.108.11 and the work to 52in1's standards (both done) |

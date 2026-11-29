@@ -3,7 +3,7 @@
 The ten changes were made on v0.93.0 (commit `4e9e0fb`) and carried onto v0.108.11 (commit `d033d37`) on 2026-11-28 by a
 three-way merge (`ENGINE-UPDATE-PLAN.md`): none of them is in the engine upstream. Nine applied as they were; change 10
 was redone on v0.107.0's tabbed Controls screen. Without them `my-3d2dge.js` and `my-3d2dge-3d.js` are v0.108.11's
-handoff files byte for byte.
+handoff files byte for byte. Change 11 was made on v0.108.11 itself, on 2026-11-29 (decision 118).
 
 Each entry: the file, what changed, why, and where: line numbers in v0.108.11 as carried ("Where in v0.108.11"),
 and at the time of the change in v0.93.0 ("Where").
@@ -81,7 +81,8 @@ engine's own notice ("Controller or keyboard required") over the whole page. The
 lines (a translation never reaches them), and it hides the title and the attract mode's demos, which a phone's visitor
 should still be able to watch. With `needNotice: false` beside `touch: 'never'` the engine leaves the notice to the game:
 Drover's Debt says it on its title, in its demo's banner and over a session round, in its own lines
-(`drover/ui/devices.js`).
+(`drover/ui/devices.js`). Since 0.95.0 (decision 118) the game plays by touch and uses neither option; the change stays in
+the engine, harmless, for a game that does.
 
 ## 10. A key binding chosen by a tap can be cancelled by a tap (`my-3d2dge.js`, the controls screen and `_capStart`)
 
@@ -97,3 +98,14 @@ visitor did not have. Drover's Debt shows a phone its settings and controls (as 
 is connected), so a visitor could reach this. Now a binding chosen by a tap says "(tap it again to cancel)" (new lines
 `engine.controls.press_key_tap`, `engine.controls.press_pad_tap`) and a second tap on it cancels ("Not changed."). A
 click or a key chooses as before, and a key or button still binds.
+
+## 11. The boot screen's last moment keeps the game's own words (`my-3d2dge.js`, the boot's `next`)
+
+Where in v0.108.11: the boot's step loop in `Game.boot`, line 3455.
+
+After its last step the boot screen said "Warming up · 4 / 4" while the first scene started: English written into the
+engine, which no translation reaches, so 52in1's `hub-check --lines` found it plain in its test language (en-XA). Now
+that moment keeps the last step's own label ("Mixing the paint", `boot.shaders`, a line of the game's), the bar at its
+end. A boot with no steps still says "Warming up". With it the game also turns the boot screen's system readout off
+(`boot: { checks: false }` in `drover/main.js`, an option the engine has): the engine's and the browser's names, the
+screen, the canvas, the GPU and the sound, in English and not lines, which the same check found.
