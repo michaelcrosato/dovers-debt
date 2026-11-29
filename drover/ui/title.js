@@ -1,16 +1,16 @@
-// The title (outside a session): the basin at golden hour behind an HTML menu, the same order in every edition, the
-// edition's own mode highlighted and focused (notes/design.md §6). Keys, the d-pad, the stick, a click or a tap move
+// The title (outside a session): the basin at golden hour behind an HTML menu, the Story first and focused
+// (notes/design.md §6). Keys, the d-pad, the stick, a click or a tap move
 // and pick; every word is a line. On a device with touch alone (ui/devices.js) the entries that play are shown but
 // can't be picked, the notice that the game needs a gamepad, or a keyboard and mouse, stands under the name, and
 // "Watch a demo", Settings and Credits are what a tap opens.
-import { E, T, EDITION } from '../core.js';
+import { E, T } from '../core.js';
 import { el, setText } from './hud.js';
 import { Panel } from './panel.js';
 
 const ENTRIES = [
-  { id: 'story', line: 'menu.story', edition: 'story', play: true }, { id: 'load', line: 'menu.load', play: true }, { id: 'couch', line: 'menu.couch', play: true },
-  { id: 'mail', line: 'menu.mail', edition: 'mail', play: true }, { id: 'posse', line: 'menu.posse', edition: 'posse', play: true },
-  { id: 'showdown', line: 'menu.showdown', edition: 'showdown', play: true }, { id: 'demo', line: 'menu.demo' }, { id: 'settings', line: 'menu.settings' }, { id: 'credits', line: 'menu.credits' }
+  { id: 'story', line: 'menu.story', play: true }, { id: 'load', line: 'menu.load', play: true }, { id: 'couch', line: 'menu.couch', play: true },
+  { id: 'mail', line: 'menu.mail', play: true }, { id: 'posse', line: 'menu.posse', play: true },
+  { id: 'showdown', line: 'menu.showdown', play: true }, { id: 'demo', line: 'menu.demo' }, { id: 'settings', line: 'menu.settings' }, { id: 'credits', line: 'menu.credits' }
 ];
 export class Title {
   constructor(game, onPick) {
@@ -25,14 +25,13 @@ export class Title {
     this.items = ENTRIES.map((e, i) => {
       const b = el('button', '', menu); b.type = 'button';
       setText(el('span', '', b), T(e.line));
-      if (e.edition === EDITION) { b.classList.add('ed'); setText(el('span', 'mark', b), T('menu.this_edition')); }
       b.addEventListener('click', () => { if (!this.can(i)) { this.needsFlash(); return; } this.i = i; this.pick(); });
       b.addEventListener('mouseenter', () => { if (this.can(i)) { this.i = i; this.mark(); } });
       return { ...e, b };
     });
     this.req = el('div', 'dd-req', col); setText(this.req, T('title.needs'));   // (said to everyone, small: the game plays with these)
     this.foot = el('div', 'dd-foot', col);
-    this.i = Math.max(0, this.items.findIndex(e => e.edition === EDITION)); this.viewOnly = false;
+    this.i = 0; this.viewOnly = false;
   }
   show(on) { this.el.hidden = !on; if (on) { this.mark(); setText(this.foot, T('title.foot', { version: E.version })); } }
   mark() { this.items.forEach((e, k) => e.b.classList.toggle('on', k === this.i)); }

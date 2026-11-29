@@ -492,7 +492,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drover's Debt — A frontier tale of horses, honor and what's owed</title>
-<meta name="description" content="An open-world western. As a cattle outfit's wrangler, ride, hunt, trade and fight across the Coldwater Basin to win back your stolen horses and settle the camp's debt, alone or with a friend.">
+<meta name="description" content="An open-world western. As a cattle outfit's wrangler, ride, hunt, trade and fight across the Coldwater Basin to win back your stolen horses and settle the camp's debt, alone or with friends.">
 <meta name="theme-color" content="#b5762a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%232a1d14%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2240%22%20r%3D%2217%22%20fill%3D%22%23b5762a%22%2F%3E%3Crect%20y%3D%2240%22%20width%3D%2264%22%20height%3D%2224%22%20fill%3D%22%232a1d14%22%2F%3E%3Cpath%20d%3D%22M18%2046%20C18%2022%2046%2022%2046%2046%22%20fill%3D%22none%22%20stroke%3D%22%23f1e6cf%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%232a1d14%22%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2240%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2227%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2231%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2240%22%20r%3D%221.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="hub:catalogue" content="1">
@@ -506,14 +506,21 @@
 <meta name="hub:session" content="1">
 <meta name="hub:source" content="Red Dead Redemption 2">
 <meta name="hub:series" content="Red Dead Redemption">
-<meta name="hub:players" content="1-2">
-<meta name="hub:multiplayer" content="parallel 1-4, split-screen co-op 2">
+<meta name="hub:players" content="1-4">
+<meta name="hub:multiplayer" content="parallel 1-4, ghost 1-4, shared-world co-op 1-4, shared-world versus 2-4, split-screen co-op 2">
 <meta name="hub:dualsense" content="haptics, touchpad">
 <meta name="hub:session-players" content="1-4">
 <meta name="hub:session-mode" content="parallel">
 <meta name="hub:session-goal" content="Earn the most dollars for the outfit in six minutes">
 <meta name="hub:session-howto" content="WASD or left stick to move; click or R2 to fire; E or Triangle to use">
 <meta name="hub:session-minutes" content="6">
+<meta name="hub:session-goal-ghost" content="Fastest rider through every mail post wins">
+<meta name="hub:session-howto-ghost" content="WASD or left stick to steer; Shift or Cross to spur; Space or Square to jump">
+<meta name="hub:session-minutes-ghost" content="4">
+<meta name="hub:session-goal-co-op" content="Save the horses together; most dollars earned ranks first">
+<meta name="hub:session-minutes-co-op" content="7">
+<meta name="hub:session-goal-versus" content="Highest bounty when the clock runs out wins">
+<meta name="hub:session-minutes-versus" content="5">
 <script type="application/json" id="game-lines">
 {
   "version": 1,
@@ -529,7 +536,6 @@
     "menu.showdown": "Showdown",
     "menu.settings": "Settings",
     "menu.credits": "Credits",
-    "menu.this_edition": "this edition",
     "menu.p2_leave": "Player 2 leaves",
     "boot.engine": "Saddling the engine",
     "boot.basin": "Laying out the Coldwater Basin",
@@ -1420,8 +1426,7 @@
   },
   "max": {
     "mode.bounty.progress": 24,
-    "mode.mail.progress": 24,
-    "menu.this_edition": 20
+    "mode.mail.progress": 24
   },
   "names": ["Drover's Debt","Jo Tallis","Wes Tallis","Coldwater Basin","Juniper","Dun","Ida Beck","Lyle Pruitt","Martha Hollis","Tomas Ruiz","Ade Okafor","Wade Coyle","Nell Sorensen","Doc Hale","Fen Whitlow","Otis Crane","Rosa Delgado","Clara Vance","Cal Fenn","Jesse Ortiz","Old Mick","Danny Hollis","Abel Strand","Sid Vargas","Pete Gale","Mose Amble","Ruth Calder","Amos Calder","Hattie Lund","Three Cottonwoods","Tallow Springs","Bitter Ford","Gallows Notch","Pike's Windmill","The Sentinel","Anvil Butte","Painted Draw","Bone Flats","Cairn Hill","Cyrus Pell","Tom Ferris","Silas Rook","Notch boys"],
   "brief": "Drover's Debt is an original western set in the autumn of 1886, the last season of the open range, in an invented valley called the Coldwater Basin. The player is Jo Tallis, a woman in her late twenties, the wrangler of a small cattle outfit: she looks after its saddle horses. Rustlers have stolen the horses, and the outfit owes a land company $200 by the third sundown. The tone is dry, humane and unhurried; people speak plainly and briefly, never in a cartoon accent. Hush is Jo's own word for the moment she slows the world to aim (a gunfighter's calm); Sign is her word for reading tracks. Mail Run, Posse and Showdown are the names of three ways to play with friends.\n\nLines with ids starting engine. are the engine's own words (its pause menu, settings, controls screen, save slots, notices, key names); keep them short."
@@ -1477,7 +1482,7 @@
 .dd-menu { display: flex; flex-direction: column; gap: 6px; min-width: min(340px, 86vw) }
 .dd-menu button { font: 600 16px Georgia, "Times New Roman", serif; letter-spacing: .03em; text-align: start; color: #f1e6cf; background: rgba(22,15,10,.55); border: 1px solid rgba(241,230,207,.25); border-radius: 4px; padding: 10px 14px; cursor: pointer; min-height: 44px }
 .dd-menu button.on { background: #b5762a; border-color: #e8b46a; color: #1b120b }
-.dd-menu button .mark { font: 11px system-ui, sans-serif; letter-spacing: .08em; opacity: .8; margin-inline-start: 10px }
+
 .dd-menu button:disabled { opacity: .45 }
 .dd-foot { margin-top: 18px; font-size: 12px; opacity: .7 }
 .dd-results { place-items: center; background: rgba(22,15,10,.78) }
@@ -1586,10 +1591,10 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-req { margin-top: 10px } .dd-foot { margin-top: 4px }
 }</style>
 </head>
-<body data-edition="story">
+<body>
 <div id="e3-boot" role="status" style="position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px;background:#160f0a"><span style="display:block;height:4px;max-width:440px;overflow:hidden;background:#ffffff14"><span style="display:block;width:30%;height:100%;background:#b5762a"></span></span></div>
 <div id="stage"><canvas id="view" aria-hidden="true"></canvas><canvas id="screen"></canvas><div id="ui"></div></div>
-<script>(function(){var m="parallel",s=[1,4],p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>
+<script>(function(){var m=["parallel","ghost","shared-world"],s=[1,4],p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>
 <script src="../my-3d2dge.js"></script>
 <script type="module" src="../my-3d2dge-3d.js"></script>
 <script type="module" src="./main.js"></script>

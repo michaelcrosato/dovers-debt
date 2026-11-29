@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// covers.mjs: three screenshots per edition (Catalogue v1), taken big as 52in1's catalogue asks: a 960 × 720 window at
-// device scale 2, a baseline JPEG at quality 90 (1920 × 1440); the hub makes the wall's 640 × 480 copy itself. Each edition's own page from package/, outside a session, in English. 0.jpg the title (the edition's
-// mode highlighted); 1.jpg and 2.jpg play: each edition's shots are scripted below. Writes build/covers.json (sizes).
-//   node build/covers.mjs [edition ...]
+// covers.mjs: the game's three screenshots (Catalogue v1), taken big as 52in1's catalogue asks: a 960 × 720 window at
+// device scale 2, a baseline JPEG at quality 90 (1920 × 1440); the hub makes the wall's 640 × 480 copy itself. The
+// game's page from package/, outside a session, in English: 0.jpg the title; 1.jpg and 2.jpg play, scripted below.
+// Writes build/covers.json (sizes).
+//   node build/covers.mjs
 import { mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,13 +18,7 @@ const only = process.argv.slice(2);
  *  cover is the same picture every time: { go: [scene, data], hour (Story only), place: [m, n, yaw] (Jo, metres),
  *  ride: true (on Juniper), orbit (the camera turned round Jo, radians), hold: [actions], secs (of play) } */
 const SHOTS = {
-  story: [{ go: ['story', {}], hold: [], secs: 1.2 },   // (the opening: the camp at first light, the outfit at the fire)
-    { go: ['story', {}], hour: 18.4, place: [1160, 1040.5, 0], ride: true, hold: ['mvUp'], secs: 1.6, orbit: -.35 }],   // (into Tallow Springs at sundown)
-  mail: [{ go: ['stage', { mode: 'mail', session: false }], hold: ['mvUp', 'sprint'], secs: 2.2 },
-    { go: ['story', {}], hour: 16.9, place: [600, 880, -2.57], ride: true, hold: ['mvUp', 'sprint'], secs: 3, orbit: .7 }],   // (an afternoon ride toward Anvil Butte)
-  posse: [{ go: ['stage', { mode: 'posse', session: false }], hold: ['mvUp'], secs: 2.5 },
-    { go: ['story', {}], hour: 17.8, place: [960, 865, -2.39], ride: true, hold: ['mvUp'], secs: 2.5, orbit: .8 }],   // (Bitter Ford late in the day)
-  showdown: [{ go: ['stage', { mode: 'showdown', session: false }], hold: ['mvUp', 'sprint'], secs: 2.5 },
+  story: [{ go: ['story', {}], hour: 18.4, place: [1160, 1040.5, 0], ride: true, hold: ['mvUp'], secs: 1.6, orbit: -.35 },   // (into Tallow Springs at sundown, on Juniper)
     { go: ['story', {}], hour: 21.2, place: [1262, 1040.5, 3.14], hold: ['mvUp'], secs: 1.2, orbit: .45, drawn: true }]   // (the street at night, the gun out)
 };
 const srv = await serve(PKG);

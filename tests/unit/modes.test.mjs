@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bountyPay, bountyScore, mailScore, showdownKill, leaderOf, standingsOf, posseWon } from '../../drover/sim/modes.js';
+import { bountyPay, bountyScore, mailScore, showdownKill, leaderOf, standingsOf, posseWon, roundOf } from '../../drover/sim/modes.js';
 
 test('Bounty Board pays alive ×1.5 and fines subtract', () => {
   assert.equal(bountyPay(20, true), 30); assert.equal(bountyPay(20, false), 20);
@@ -24,4 +24,12 @@ test('Posse is won at 8 horses home and lost at 5 gone', () => {
 test('Showdown bounties grow linearly: a hundred kills of the leader stay within $10–20 a kill of new money', () => {
   let b = { 0: 0, 1: 0 }; for (let i = 0; i < 100; i++) b = showdownKill(b, i % 2, (i + 1) % 2);
   const total = b[0] + b[1]; assert.ok(total <= 100 * 20, 'total ' + total);
+});
+
+test('a session round plays the mode the welcome from the hub names', () => {
+  assert.equal(roundOf({ mode: 'parallel', play: null }), 'bounty');
+  assert.equal(roundOf({ mode: 'ghost', play: null }), 'mail');
+  assert.equal(roundOf({ mode: 'shared-world', play: 'co-op' }), 'posse');
+  assert.equal(roundOf({ mode: 'shared-world', play: 'versus' }), 'showdown');
+  assert.equal(roundOf({ mode: 'shared-world', play: null }), 'posse');   // (a welcome naming no play: the co-op world)
 });

@@ -1,4 +1,4 @@
-// covers: twelve frames (3 per edition), 1920 × 1440 baseline JPEG q90 (52in1's Catalogue v1, The screenshots: taken
+// covers: three frames for each game in the package (one game: three), 1920 × 1440 baseline JPEG q90 (52in1's Catalogue v1, The screenshots: taken
 // big), none blank, no two alike. The full verify makes
 // them again from the finished build (build/covers.mjs) before checking; quick checks the ones there.
 import { readFileSync, readdirSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
@@ -26,7 +26,7 @@ export default async ({ ROOT, run, quick }) => {
     frames.push({ name: `${e.edition}/${n}`, data: 'data:image/jpeg;base64,' + b.toString('base64'), file: f });
   }
   const covers = readdirSync(path.join(ROOT, 'package/covers'));
-  if (covers.length !== 4) { ok = false; echo.push(`covers/ holds ${covers.length} folders`); }
+  if (covers.length !== eds.length) { ok = false; echo.push(`covers/ holds ${covers.length} folders`); }
   // decode in a browser: each frame's spread of brightness (blank: almost none) and every pair's difference
   const browser = await chromium.launch();
   try {
@@ -44,5 +44,5 @@ export default async ({ ROOT, run, quick }) => {
   // a copy kept with the evidence (package/ is a build output)
   const keep = path.join(ROOT, 'evidence/covers'); mkdirSync(keep, { recursive: true });
   for (const f of frames) copyFileSync(f.file, path.join(keep, f.name.replace('/', '-') + '.jpg'));
-  return { status: ok && frames.length === 12 ? 'PASS' : 'FAIL', detail: `${frames.length} frames, 1920x1440 q90 baseline, none blank, no two alike`, echo };
+  return { status: ok && frames.length === 3 * eds.length ? 'PASS' : 'FAIL', detail: `${frames.length} frames, 1920x1440 q90 baseline, none blank, no two alike`, echo };
 };

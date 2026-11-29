@@ -14,5 +14,5 @@ manifest; the shelf itself is 724 MB). Made with:
   git -C hubkit/ai-hub sparse-checkout set lib/hub scripts assets cloudflare/world data
   mkdir -p hubkit/ai-hub/lib/vendor && git -C hubkit/ai-hub show HEAD:lib/vendor/manifest.json > hubkit/ai-hub/lib/vendor/manifest.json
 
-The verify's catalogue stage runs its lib/hub/catalogue-check.mjs on package/; its sessions stage copies the four
-editions into hubkit/ai-hub/games/ and runs scripts/hub-check.mjs there (52IN1-PLAN.md).
+The verify's catalogue stage runs its lib/hub/catalogue-check.mjs on package/; its sessions stage copies the game
+into hubkit/ai-hub/games/ and runs scripts/hub-check.mjs there (52IN1-PLAN.md).

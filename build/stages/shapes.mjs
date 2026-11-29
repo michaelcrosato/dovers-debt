@@ -65,5 +65,5 @@ export default async ({ ROOT, quick }) => {
       await ctx.close();
     }
   });
-  return { status: ok ? 'PASS' : 'FAIL', detail: `${SHAPES.map(s => s.join('x')).join(', ')}: picture to every edge, the journal whole at each, couch co-op two views at each, ${ok ? 0 : 'some'} console errors${quick ? ' (story edition)' : ' (4 editions)'}; a phone with touch alone shown the game, not handed it`, echo };
+  return { status: ok ? 'PASS' : 'FAIL', detail: `${SHAPES.map(s => s.join('x')).join(', ')}: picture to every edge, the journal whole at each, couch co-op two views at each, ${ok ? 0 : 'some'} console errors; a phone with touch alone shown the game, not handed it`, echo };
 };

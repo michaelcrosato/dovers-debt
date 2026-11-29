@@ -1,4 +1,4 @@
-// lines: Languages v1 on the four editions: the engine's lines --check, lines-scan in en-XA (0 words outside lines),
+// lines: Languages v1 on the game's page: the engine's lines --check, lines-scan in en-XA (0 words outside lines),
 // zh-XC and ar-XB screenshots saved (title and play) with an overflow check on the interface (no text cut off).
 import { readFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -38,5 +38,5 @@ export default async ({ ROOT, run, quick }) => {
       await p.close();
     }
   });
-  return { status: ok ? 'PASS' : 'FAIL', detail: `lines --check on 4 editions; lines-scan en-XA: 0 words outside lines${quick ? ' (story)' : ''}; zh-XC, ar-XB and en-XA shots of the title, play and the journal saved, none cut off (evidence/lines)`, echo };
+  return { status: ok ? 'PASS' : 'FAIL', detail: `lines --check on ${eds.length === 1 ? 'the page' : eds.length + ' pages'}; lines-scan en-XA: 0 words outside lines${quick ? ' (story)' : ''}; zh-XC, ar-XB and en-XA shots of the title, play and the journal saved, none cut off (evidence/lines)`, echo };
 };

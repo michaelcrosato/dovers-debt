@@ -1,7 +1,8 @@
-// Drover's Debt: the boot. One codebase for four editions (data-edition on <body>); the edition decides only what a
-// session round plays. In a session: straight into the round (no title), the stage built light, ready() once it is
-// drawn. Outside one: the basin built, the title, the story and every mode against bots.
-import { E, W3, T, SESSION, EDITION } from './core.js';
+// Drover's Debt: the boot. One page offers every online mode; in a session the hub picks one each round and its
+// welcome says which (info.mode, and info.play for the shared world). In a session: straight into the round (no title),
+// the stage built light once the welcome names it, ready() once it is drawn. Outside one: the basin built, the title, the story and every mode against bots.
+import { E, W3, T, SESSION } from './core.js';
+import { roundOf } from './sim/modes.js';
 import { hub } from './net/hub.js';
 import { KEYS, controlNames } from './input.js';
 import { buildWorld, REGIONS } from './world/build.js';
@@ -22,7 +23,7 @@ import posse from './modes/posse.js';
 import showdown from './modes/showdown.js';
 
 const joined = hub.connect();   // (the page's inline script may have called it already: one hello either way)
-const ROUND = { story: 'bounty', mail: 'mail', posse: 'posse', showdown: 'showdown' };   // what a session round plays
+let round = null;   // (this session's round, once the welcome is in)
 const MODES = { bounty, mail, posse, showdown };
 // the game's own settings (S15 assists): aim assist, run on foot (hold or toggle), auto-ride, text size, colour-safe markers
 const OWN = [
@@ -74,8 +75,8 @@ const ctx = {
 };
 const buildBounds = mode => REGIONS[mode].map(v => v * 16);
 const stage = makeStage(game, ctx), story = makeStory(game, ctx), lab = makeLab(game, ctx);
-// the attract mode (outside a session): 15 s untouched at the title, a demo round of a mode the bots play; the edition's own first
-const attract = new Attract(game, ROUND[EDITION] || 'mail');
+// the attract mode (outside a session): 15 s untouched at the title, a demo round of a mode the bots play; the Bounty Board first
+const attract = new Attract(game, 'bounty');
 // who can play: a device with touch alone is shown the game until a gamepad, a key or a mouse is used (ui/devices.js)
 const devices = new Devices(game), SAVES = game.o.menu.saves;
 // saves: what the Story holds, and a load goes back into it with that (game.saves.show('load') from the title)
@@ -85,7 +86,7 @@ const scenes = {
   start: { enter() {
     const [, sub, set] = (location.hash.match(/^#lab\/(\w+)\/(\w+)/) || []);
     if (sub && !SESSION) game.go('lab', { subject: sub, set }, { fade: 0 });   // the animation lab (#lab/horse/gallop)
-    else game.go(SESSION && hub.active ? 'stage' : 'title', SESSION && hub.active ? { mode: ROUND[EDITION], session: true } : undefined, { fade: 0 });
+    else game.go(SESSION && hub.active ? 'stage' : 'title', SESSION && hub.active ? { mode: round, session: true } : undefined, { fade: 0 });
   } },
   lab: { ...lab.scene, enter(d) { active = lab.scene; lab.scene.enter(d); } },
   title: {
@@ -112,20 +113,20 @@ function pick(id) {
   else if (id === 'load') game.saves.show('load');
   else if (id === 'settings') game.menu('settings');
 }
-/** the title's camera: each edition opens on its own place at golden hour (the camp, the depot road, Bitter Ford, the
- *  street of Tallow Springs), drifting slowly */
-const TITLE_VIEW = { story: [680, 1250, -2.3, 60], mail: [1180, 980, .35, 40], posse: [1010, 760, 2.55, 70], showdown: [1300, 1090, -2.6, 50] };
+/** the title's camera: the outfit's camp at golden hour, drifting slowly */
+const TITLE_VIEW = [680, 1250, -2.3, 60];
 function titleCam(w, a) {
-  const [m, n, yaw, r] = TITLE_VIEW[EDITION] || TITLE_VIEW.story;
+  const [m, n, yaw, r] = TITLE_VIEW;
   const x = (m + Math.cos(a) * r * .5) * 16, y = (n + Math.sin(a) * r * .4) * 16, z = w.ground(x, y) + 9 * 16;
   return { x, y, z, yaw: yaw + Math.sin(a * .7) * .25, pitch: -.07, roll: 0, fov: 58, near: 2 };
 }
 // the boot: in a session only the stage, light; outside, the basin
 const steps = [[T('boot.engine'), async () => { await W3.init(game); if (W3.backend === 'none') { hub.fail('WebGL is not available'); throw new Error(T('boot.no_webgl')); } }]];
 if (SESSION) {
-  const mode = ROUND[EDITION];
-  steps.push([T('boot.stage'), () => { stageWorld = buildWorld(game, { region: mode, tier: 'low', onDraw }); if (mode === 'bounty' || mode === 'showdown') withTown(stageWorld); }]);
-  steps.push([T('boot.join'), () => joined.then(info => { if (!info) ctx.basin(); })]);
+  // the welcome first: it names the round, and the stage is built for that round alone (the hello went out as the page
+  // loaded, so the welcome is usually in by the time the engine is)
+  steps.push([T('boot.join'), () => joined.then(info => { if (!info) ctx.basin(); else round = roundOf(info); })]);
+  steps.push([T('boot.stage'), () => { if (!round) return; stageWorld = buildWorld(game, { region: round, tier: 'low', onDraw }); if (round === 'bounty' || round === 'showdown') withTown(stageWorld); }]);
 } else steps.push([T('boot.basin'), () => ctx.basin()]);
 steps.push([T('boot.shaders'), () => { for (const w of W3.worlds) w.prepare(); }]);
 game.start({ scenes, scene: 'start', boot: { title: T('title.name'), steps } });

@@ -7,14 +7,14 @@ const timers = new Set();
 const handlers = {};
 let sendTokens = 20, sendAt = 0;
 export const hub = {
-  active: SESSION, info: null, me: null, players: [], isHost: false, server: false, mode: null,
+  active: SESSION, info: null, me: null, players: [], isHost: false, server: false, mode: null, play: null,
   started: false, ended: false, timeUp: false, reported: false, endReason: null,
   /** join (the page's inline script may already have): resolves info, or null (then play as outside a session) */
   async connect() {
     if (!SESSION || !globalThis.__hubConnect) return null;
     const info = await globalThis.__hubConnect();
     if (!info) { hub.active = false; return null; }
-    Object.assign(hub, { info, me: info.me, players: info.players.slice(), isHost: !!info.isHost, server: !!info.server, mode: info.mode });
+    Object.assign(hub, { info, me: info.me, players: info.players.slice(), isHost: !!info.isHost, server: !!info.server, mode: info.mode, play: info.play || null });   // (play: a shared world's co-op or versus)
     H.on('start', () => { hub.started = true; emit('start'); });
     H.on('message', (data, from) => emit('message', data, from));
     H.on('leave', e => { hub.players = hub.players.filter(p => p.id !== e.id); emit('leave', e); });

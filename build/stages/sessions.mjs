@@ -1,8 +1,8 @@
-// sessions: the hub's own hub-check on every edition (the four copied into hubkit/ai-hub/games/, never committed there).
-// Full: every run hub-check makes for the edition's mode. Quick: one two-player standard run per edition.
+// sessions: the hub's own hub-check on the game (copied into hubkit/ai-hub/games/, never committed there). Full: every
+// run hub-check makes for every online mode hub:multiplayer names (parallel, ghost, the shared world co-op and versus). Quick: one two-player standard run per edition.
 // Then the player's settings and the controller (52in1's Catalogue v1, Settings and the DualSense): hub-check --settings
-// plays each edition on the wall as players have it, with AIHubSettings and a stand-in controller and DualSense, and
-// finds it in the wall's list, which scripts/scan.mjs makes from the copies (every edition; quick: the Story's).
+// plays the game on the wall as players have it, with AIHubSettings and a stand-in controller and DualSense, and
+// finds it in the wall's list, which scripts/scan.mjs makes from the copy.
 import { cpSync, readFileSync, rmSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 export default async ({ ROOT, run, quick }) => {
@@ -31,5 +31,5 @@ export default async ({ ROOT, run, quick }) => {
     if (r.code === 0 && lines.some(l => /^PASS/.test(l)) && !lines.some(l => /^FAIL/.test(l))) settings++;
     else { all = false; failed.push(`${e.edition} settings${lines.length ? '' : ': hub-check exit ' + r.code}`); }
   }
-  return { status: all ? 'PASS' : 'FAIL', detail: `hub-check: A, B, C, D ${all ? 'every run PASS' : `FAILED: ${failed.length} of the runs (${failed.join('; ')})`} (${runs} runs${quick ? ', quick: 2 players standard' : ': standard at each count, host-leave, server for C and D, on its own'}); settings: ${settings} of ${sEds.length} editions PASS (hub-check --settings: AIHubSettings, the controller, the DualSense)`, echo };
+  return { status: all ? 'PASS' : 'FAIL', detail: `hub-check: every online mode, ${all ? 'every run PASS' : `FAILED: ${failed.length} of the runs (${failed.join('; ')})`} (${runs} runs${quick ? ', quick: 2 players standard' : ': standard at each count, host-leave, server for the shared world, on its own'}); settings: ${settings} of ${sEds.length} PASS (hub-check --settings: AIHubSettings, the controller, the DualSense)`, echo };
 };

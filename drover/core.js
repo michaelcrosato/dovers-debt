@@ -1,4 +1,4 @@
-// Shared basics: the engines, units, small math, the edition and the session flag. Every module imports from here.
+// Shared basics: the engines, units, small math and the session flag. Every module imports from here.
 export const E = globalThis.My3D2dge, W3 = E.World3D;
 export const { clamp, lerp, approach } = E;
 export const TAU = Math.PI * 2, PI = Math.PI, M = 16;   // 16 engine units a metre
@@ -23,8 +23,6 @@ export const angDiff = (a, b) => { let d = (b - a) % TAU; if (d > PI) d -= TAU; 
 export const approachAng = (a, b, k) => { const d = angDiff(a, b); return Math.abs(d) <= k ? b : a + Math.sign(d) * k; };
 export const dist2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 export const wallNow = () => performance.now();
-/** the edition this page is (data-edition on <body>): story, mail, posse or showdown */
-export const EDITION = (typeof document !== 'undefined' && document.body && document.body.dataset.edition) || 'story';
 /** true when the hub opened the page for a session (the client decides this from its first line) */
 export const SESSION = !!(globalThis.AIHub && globalThis.AIHub.active);
 /** a dollar amount as the player's language writes numbers (whole dollars) */

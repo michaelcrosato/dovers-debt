@@ -6,7 +6,7 @@
 export const ATTRACT = { idle: 15, demo: 45, order: ['mail', 'showdown', 'posse', 'bounty'] };
 
 export class Attract {
-  /** first: the mode the first demo plays (the edition's own round), then the rest in ATTRACT.order */
+  /** first: the mode the first demo plays (the Story's own round, Bounty Board), then the rest in ATTRACT.order */
   constructor(game, first) {
     this.game = game; this.idle = 0; this.poked = false; this.mouseT = null; this.stale = new Set();
     this.queue = [first, ...ATTRACT.order.filter(m => m !== first)]; this.k = 0;

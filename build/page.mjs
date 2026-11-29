@@ -55,6 +55,9 @@ export function pageHTML(ed, { prefix = './', main = './drover/main.js', lines =
     ...(sep ? [meta('hub:name', ed.name), meta('hub:tagline', ed.tagline)] : []),
     meta('hub:session-players', ed.seats.join('-')), meta('hub:session-mode', ed.mode), meta('hub:session-goal', ed.goal),
     meta('hub:session-howto', ed.howto), meta('hub:session-minutes', String(ed.minutes)),
+    // one mode's own card and length (Session Protocol v1, *Tags*: hub:session-goal-WORD, -howto-WORD, -minutes-WORD)
+    ...Object.entries(ed.per || {}).flatMap(([w, o]) => [o.goal && meta('hub:session-goal-' + w, o.goal), o.howto && meta('hub:session-howto-' + w, o.howto),
+      o.minutes && meta('hub:session-minutes-' + w, String(o.minutes))].filter(Boolean)),
     blockHTML(lines),
     '<script type="importmap">' + JSON.stringify({ imports: {
       three: prefix + 'vendor/three-0.182.0/three.webgpu.min.js', 'three/webgpu': prefix + 'vendor/three-0.182.0/three.webgpu.min.js',
@@ -63,12 +66,13 @@ export function pageHTML(ed, { prefix = './', main = './drover/main.js', lines =
     '</head>'
   ];
   const body = [
-    `<body data-edition="${ed.id}">`,
+    '<body>',
     // the splash until the engine's boot screen takes it over: no words (nothing is translated before the engine runs)
     '<div id="e3-boot" role="status" style="position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px;background:#160f0a"><span style="display:block;height:4px;max-width:440px;overflow:hidden;background:#ffffff14"><span style="display:block;width:30%;height:100%;background:#b5762a"></span></span></div>',
     '<div id="stage"><canvas id="view" aria-hidden="true"></canvas><canvas id="screen"></canvas><div id="ui"></div></div>',
-    // connect early (plan §6.2): when the game's module starts, or 6 s after load, whichever comes first
-    `<script>(function(){var m=${JSON.stringify(ed.mode)},s=${JSON.stringify(ed.seats)},p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>`,
+    // connect early (plan §6.2): when the game's module starts, or 6 s after load, whichever comes first; naming every online
+    // mode it offers (Session Protocol v1, *Joining*)
+    `<script>(function(){var m=${JSON.stringify(ed.modes || ed.mode)},s=${JSON.stringify(ed.seats)},p=null;window.__hubConnect=function(){if(!p)p=window.AIHub&&AIHub.active?AIHub.connect({mode:m,seats:s}):Promise.resolve(null);return p;};if(window.AIHub&&AIHub.active)setTimeout(window.__hubConnect,6000);})();</script>`,
     `<script src="${prefix}my-3d2dge.js"></script>`,
     `<script type="module" src="${prefix}my-3d2dge-3d.js"></script>`,
     `<script type="module" src="${main}"></script>`,

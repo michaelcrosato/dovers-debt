@@ -10,7 +10,6 @@
     "menu.showdown": "Showdown",
     "menu.settings": "Settings",
     "menu.credits": "Credits",
-    "menu.this_edition": "this edition",
     "menu.p2_leave": "Player 2 leaves",
     "boot.engine": "Saddling the engine",
     "boot.basin": "Laying out the Coldwater Basin",
@@ -624,8 +623,7 @@
   },
   "max": {
     "mode.bounty.progress": 24,
-    "mode.mail.progress": 24,
-    "menu.this_edition": 20
+    "mode.mail.progress": 24
   },
   "names": [
     "Drover's Debt",
