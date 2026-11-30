@@ -132,7 +132,24 @@ export class Hud {
   /** the name over whoever is in focus (at [x, y] in this HUD's CSS pixels), or none */
   focusTag(text, at) { if (!this.ft) this.ft = el('div', 'dd-focustag', this.el); const on = !!(text && at); this.ft.hidden = !on; if (!on) return; setText(this.ft, text); this.ft.style.left = Math.round(at[0]) + 'px'; this.ft.style.top = Math.round(at[1]) + 'px'; }
   /** the names over the people the objective is about: [{ text, at }] (CSS pixels), up to four */
-  markTags(list) { this.mts = this.mts || []; while (this.mts.length < Math.min(4, list.length)) this.mts.push(el('div', 'dd-focustag dd-marktag', this.el)); this.mts.forEach((d, i) => { const m = list[i]; d.hidden = !m; if (m) { setText(d, m.text); d.style.left = Math.round(m.at[0]) + 'px'; d.style.top = Math.round(m.at[1]) + 'px'; } }); }
+  markTags(list) { this.mts = this.mts || []; while (this.mts.length < Math.min(4, list.length)) this.mts.push(el('div', 'dd-focustag dd-marktag', this.el)); this.mts.forEach((d, i) => { const m = list[i]; d.hidden = !m; if (m) { setText(d, m.text); d.style.left = Math.round(m.at[0]) + 'px'; d.style.top = Math.round(m.at[1]) + 'px'; } }); this.unstackTags(); }
+  /** names that would cover each other stand one above the other: the one in focus keeps its place, then the nearer to the
+   *  screen's foot (the nearer person); a lifted name loses its pointer. Widths are measured when a name's text changes */
+  unstackTags() {
+    const tags = [this.ft, ...(this.mts || [])].filter(d => d && !d.hidden), placed = [];
+    for (const d of tags) { if (d._t !== d.textContent) { d._t = d.textContent; d._w = d.offsetWidth; d._h = d.offsetHeight; } d._y = parseFloat(d.style.top) || 0; }
+    const order = tags.slice(0, this.ft && !this.ft.hidden ? 1 : 0).concat(tags.filter(d => d !== this.ft).sort((a, b) => b._y - a._y));
+    let boxes = null;   // (the HUD's corners and the pills, measured only when there is a mark to place: a name never covers them)
+    for (const d of order) {
+      const x = parseFloat(d.style.left) || 0, w = d._w + 4, h = d._h + 2; let y = d._y;
+      for (let n = 0; n < 6; n++) { const o = placed.find(q => Math.abs(q.x - x) < (q.w + w) / 2 && y > q.y - q.h && y - h < q.y); if (!o) break; y = o.y - o.h; }   // (a name's box: [x ± w/2, y - h, y])
+      if (d !== this.ft) {   // (an objective's name over the HUD or a pill waits: the focus tag alone keeps its place)
+        if (!boxes) { const B = this.el.getBoundingClientRect(); boxes = [...this.el.querySelectorAll(':scope > .dd-tl, :scope > .dd-tr, :scope > .dd-bl'), ...document.querySelectorAll('#dd-touch .dd-pill:not([hidden])')].map(e => e.getBoundingClientRect()).filter(q => q.width > 0).map(q => ({ x0: q.left - B.left, y0: q.top - B.top, x1: q.right - B.left, y1: q.bottom - B.top })); }
+        if (boxes.some(b => x - w / 2 < b.x1 && x + w / 2 > b.x0 && y - h < b.y1 && y > b.y0)) { d.hidden = true; continue; }
+      }
+      placed.push({ x, y, w, h }); const lift = y < d._y - .5; if (lift) d.style.top = Math.round(y) + 'px'; d.classList.toggle('lift', lift);
+    }
+  }
   /** "Saved", small in the corner for 2 s (an autosave) */
   saved() { const e = this.sv || (this.sv = el('div', 'dd-saved', this.el)); setText(e, T('hud.saved')); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); }
   /** a hit marker on the reticle: a white cross, red for a kill */

@@ -59,6 +59,7 @@ html, body { margin: 0; height: 100%; background: #160f0a; overflow: hidden; -we
 .dd-focustag { position: absolute; transform: translate(-50%, -100%); font: 600 13px system-ui, sans-serif; color: #ffe9b8; background: rgba(20,14,9,.62); border: 1px solid rgba(255,217,138,.45); padding: 2px 8px; border-radius: 4px; white-space: nowrap; pointer-events: none }
 .dd-marktag { font-size: 11px; color: #ffd98a; background: rgba(20,14,9,.45); border-color: rgba(255,210,74,.5) }
 .dd-focustag::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -5px; border: 5px solid transparent; border-top-color: rgba(255,217,138,.6); border-bottom: 0 }
+.dd-focustag.lift::after { display: none }   /* (a name lifted over another's: no pointer at the wrong head) */
 .dd-ring b svg { width: 72%; height: 72%; display: block; filter: drop-shadow(0 .5px .5px rgba(0,0,0,.5)) }
 .dd-hrings { opacity: .92 } .dd-bond { color: #e8b46a; font-size: 11px; text-align: center; letter-spacing: 1px; text-shadow: 0 1px 2px #000 }
 .dd-weap { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 6px; background: rgba(20,14,9,.62); font-size: calc(13px * var(--ts)); color: #e8dcc4 } .dd-weap .ammo { font: 700 calc(19px * var(--ts)) Georgia, serif; color: #fff1d0 }
@@ -211,6 +212,10 @@ body.dd-touch .dd-hud.small .dd-tr .sub { font-size: calc(11.5px * var(--ts)); t
 body.dd-touch .dd-wheel { pointer-events: auto; touch-action: none }
 body.dd-touch .dd-panel { display: flex; flex-direction: column; overflow: hidden; touch-action: pan-y }   /* (its rows scroll under a finger, the hints stay below them; a flick sideways is the panel's own: it closes it) */
 body.dd-touch .dd-panel-cols { flex: 1 1 auto; min-height: 0; overflow-y: auto; touch-action: pan-y }
+.dd-panel-cols.fade-b { -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent) }   /* (more rows below: the edge fades, not a hard cut) */
+.dd-panel-cols.fade-t { -webkit-mask-image: linear-gradient(transparent, #000 26px); mask-image: linear-gradient(transparent, #000 26px) }
+.dd-panel-cols.fade-t.fade-b { -webkit-mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(transparent, #000 26px, #000 calc(100% - 26px), transparent) }
+@media (max-height: 420px) { body.dd-touch .dd-panel { max-height: calc(100vh - 16px) } }   /* (a phone on its side: the panel takes the height, its rows the room) */
 body.dd-touch .dd-panel-foot { position: static; flex: none; margin: 8px 0 0; padding: 0 }
 body.dd-touch .dd-results .act { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #8a6a40; border-radius: 22px; background: rgba(181,118,42,.18); pointer-events: auto }
 body.dd-touch .dd-panel-row { min-height: 44px; box-sizing: border-box; align-items: center; padding: 6px 10px }

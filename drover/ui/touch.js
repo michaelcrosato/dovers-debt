@@ -63,10 +63,11 @@ export class TouchSurface {
     // as the screen where they stand wholly above the stick's zone (a small phone upright: one line each, clear of the radar)
     const zoneTop = up ? .5 * H : .45 * H, full = y0 - 10 <= zoneTop, small = up ? full : H < 380, pw = Math.round(full ? W - 2 * m - ins.l - ins.r : up ? W / 2 - m - 4 - side : Math.min(W * (small ? .4 : .36), 300));   // (small: the smallest phones, upright or on their side)
     const pb = full ? Math.max(H - zoneTop, H - y0 + 6) : H - y0 + 10;   // (full width: their foot on the stick's line, as near the buttons as it allows)
-    Object.assign(this.pills.style, { width: pw + 'px', bottom: Math.round(pb) + 'px', left: left ? Math.round(ins.l + m) + 'px' : '', right: left ? '' : Math.round(ins.r + m) + 'px', alignItems: left ? 'flex-start' : 'flex-end' });
+    const bw = !up && small ? Math.max(pw, Math.round(W / 2 - m - side - 4)) : pw;   // (on its side, the smallest phones fit one row only: it may reach the middle, so a verb's pair fits beside it; the words said keep pw's room, and a pill over them gives way)
+    Object.assign(this.pills.style, { width: bw + 'px', bottom: Math.round(pb) + 'px', left: left ? Math.round(ins.l + m) + 'px' : '', right: left ? '' : Math.round(ins.r + m) + 'px', alignItems: left ? 'flex-start' : 'flex-end' });
     this.root.style.opacity = clamp(+S.touchOpacity || .8, .3, 1);
     this.root.classList.toggle('tall', up); this.root.classList.toggle('lefty', left); this.root.classList.toggle('small', small);   // (small: compact pills, two to a row where they fit)
-    this.L = { W, H, up, left, small, u, cluster: { x0, y0, x1, y1 }, pills: { w: pw, bottom: pb } };
+    this.L = { W, H, up, left, small, u, cluster: { x0, y0, x1, y1 }, pills: { w: pw, box: bw, bottom: pb } };
     return this.L;
   }
   /** each step (the Story's and a round's): s = { show: { action: true }, labels: { action: word } (an action with no

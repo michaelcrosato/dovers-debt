@@ -13,6 +13,7 @@ export class Panel {
     // by touch a flick across it closes it (down too, where it has nothing to scroll), and a press that strayed 12 px is no tap
     input.swipeOn(r, dir => { const b = this.body; if (dir === 'left' || dir === 'right' || (dir === 'down' && r.scrollTop <= 0 && b.scrollTop <= 0 && b.scrollHeight <= b.clientHeight + 2 && r.scrollHeight <= r.clientHeight + 2)) this.close(); });
     r.addEventListener('pointerdown', e => { this._p0 = [e.clientX, e.clientY]; this._moved = false; }, true); r.addEventListener('pointermove', e => { if (this._p0 && Math.hypot(e.clientX - this._p0[0], e.clientY - this._p0[1]) > 12) this._moved = true; }, true);
+    this.body.addEventListener('scroll', () => this.edges(), { passive: true });
     this.fill(o);
   }
   /** (re)fill from o (keeps the cursor where it can) */
@@ -29,7 +30,18 @@ export class Panel {
     this.clampCursor(); this.mark();
   }
   clampCursor() { const n = this.o.cols.length; this.col = Math.max(0, Math.min(n - 1, this.col)); for (let k = 0; k < n && !this.o.cols[this.col].rows.length; k++) this.col = (this.col + 1) % n; const rows = this.o.cols[this.col].rows; this.row = Math.max(0, Math.min(rows.length - 1, this.row)); }
-  mark() { this.rowEls.forEach((els, ci) => els.forEach((e, ri) => e.classList.toggle('on', ci === this.col && ri === this.row))); }
+  mark() { this.rowEls.forEach((els, ci) => els.forEach((e, ri) => e.classList.toggle('on', ci === this.col && ri === this.row))); this.follow(); }
+  /** the cursor's row kept in view where the list scrolls (by touch its rows; on a short desktop the panel, under its foot) */
+  follow() {
+    const on = this.rowEls[this.col] && this.rowEls[this.col][this.row], b = this.body, sc = b.scrollHeight > b.clientHeight + 1 ? b : this.el;
+    if (on && sc.scrollHeight > sc.clientHeight + 1) {
+      const a = on.getBoundingClientRect(), v = sc.getBoundingClientRect(), f = sc === this.el && getComputedStyle(this.foot).position === 'sticky' ? this.foot.getBoundingClientRect().top : v.bottom, top = sc === b ? v.top : this.head.getBoundingClientRect().bottom, pad = 6;
+      if (a.top < top + pad && a.bottom - a.top < f - top) sc.scrollTop -= top + pad - a.top; else if (a.bottom > f - pad) sc.scrollTop += a.bottom - (f - pad);
+    }
+    this.edges();
+  }
+  /** the rows' edges fade where more of the list scrolls past them, so a row cut at the edge reads as more to come */
+  edges() { const b = this.body, more = b.scrollHeight > b.clientHeight + 1; b.classList.toggle('fade-t', more && b.scrollTop > 1); b.classList.toggle('fade-b', more && b.scrollTop + b.clientHeight < b.scrollHeight - 1); }
   /** a message under the columns for a moment (not enough money, full) */
   say(line, vals) { setText(this.msg, line ? T(line, vals) : ''); this.msgT = 2.5; }
   act() { const rw = this.o.cols[this.col] && this.o.cols[this.col].rows[this.row]; if (rw && rw.act) rw.act(); }
@@ -38,6 +50,7 @@ export class Panel {
     if (!this.open) return false; const I = this.I;
     if (!this.live) { this.live = true; return true; }   // (the press that opened it is not read again: the satchel key would shut it, d-pad left would move it)
     if (this.msgT > 0 && (this.msgT -= dt) <= 0) setText(this.msg, '');
+    this.edges();   // (its rows may grow after it opens: a journal's words laid out late)
     const A = this.game.audio, mv = () => A && A.sfx('select');   // (the cursor and the choice heard: the engine's own interface sounds)
     if (I.pressed('up')) { this.row--; this.clampCursor(); this.mark(); mv(); }
     if (I.pressed('down')) { this.row++; this.clampCursor(); this.mark(); mv(); }
