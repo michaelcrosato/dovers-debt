@@ -615,7 +615,16 @@
     "action.wheel": "Weapon",
     "action.whistle": "Whistle",
     "action.sign": "Sign",
-    "action.camera": "Camera"
+    "action.camera": "Camera",
+    "touch.care": "Care",
+    "m1.obj.greet.touch": "Greet Hattie, Sid and Amos Calder: walk up to each and tap Greet ({n} of 3)",
+    "m1.obj.tend.touch": "Brush Juniper and feed her (tap her, or Care beside her)",
+    "m1.obj.tend_feed.touch": "Juniper is brushed: now feed her (tap her, then Feed)",
+    "m1.obj.tend_brush.touch": "Juniper is fed: now brush her (tap her, then Brush)",
+    "m3.obj.sid.touch": "Back at camp: greet Sid (walk up to him and tap Greet)",
+    "m2.hattie.hush.touch": "Breathe out. Tap {key:hush} while you aim and the world slows. Tap each of them, then {key:hush} again.",
+    "m3.hattie.hush.touch": "Hush again, but slower. Tap each one yourself to mark him. Then tap {key:hush} again.",
+    "mode.results.back.touch": "Tap here, or flick the card away, to return to the title"
   },
   "notes": {
     "title.foot": "{version} is the game's version number, such as 0.94.0.",
@@ -647,7 +656,16 @@
     "action.wheel": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It opens the weapon wheel to choose a gun, the bow or the knife.",
     "action.whistle": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It whistles for Jo's horse.",
     "action.sign": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. Held, Sign reads tracks (Jo's own word): the prints brighten and the trail is pointed.",
-    "action.camera": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. In the saddle, it switches to the cinematic camera (and rides on to the waypoint by itself)."
+    "action.camera": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. In the saddle, it switches to the cinematic camera (and rides on to the waypoint by itself).",
+    "touch.care": "On a phone or tablet, a button beside Jo's horse that opens the horse's own actions (pat, brush, feed, follow): one short word.",
+    "m1.obj.greet.touch": "The objective on a phone or tablet, where Jo greets people by walking up to them and tapping the 'Greet' button that appears (no aiming). Greet is the word on that button.",
+    "m1.obj.tend.touch": "The objective on a phone or tablet: a tap on the horse, or the 'Care' button beside her, shows her actions.",
+    "m1.obj.tend_feed.touch": "The objective on a phone or tablet: a tap on the horse shows her actions; Feed is one of them.",
+    "m1.obj.tend_brush.touch": "The objective on a phone or tablet: a tap on the horse shows her actions; Brush is one of them.",
+    "m3.obj.sid.touch": "The objective on a phone or tablet, where Jo greets people by walking up to them and tapping the 'Greet' button that appears.",
+    "m2.hattie.hush.touch": "Hattie teaches Hush on a phone or tablet: Jo taps the Hush button while aiming (time slows), taps each outlaw on the screen to mark him, then taps Hush again and every marked one is shot. {key:hush} is that button's word.",
+    "m3.hattie.hush.touch": "Hattie on a phone or tablet: in Hush Jo taps each outlaw on the screen herself to mark him, then taps the Hush button again to fire.",
+    "mode.results.back.touch": "On a phone or tablet, the button under a round's results: a tap on it, or a flick of the results card, goes back to the title menu."
   },
   "max": {
     "mode.bounty.progress": 24,
@@ -664,7 +682,8 @@
     "action.wheel": 8,
     "action.whistle": 8,
     "action.sign": 8,
-    "action.camera": 8
+    "action.camera": 8,
+    "touch.care": 16
   },
   "names": [
     "Drover's Debt",

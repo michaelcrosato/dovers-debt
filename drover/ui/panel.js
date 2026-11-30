@@ -10,6 +10,9 @@ export class Panel {
     this.game = game; this.I = input; this.o = o; this.col = 0; this.row = 0; this.open = true;
     const r = this.el = el('div', 'dd-panel', document.getElementById('ui')); r.dir = E.lang.dir || 'ltr';
     this.head = el('div', 'dd-panel-title', r); this.body = el('div', 'dd-panel-cols', r); this.foot = el('div', 'dd-panel-foot', r); this.msg = el('div', 'dd-panel-msg', r);
+    // by touch a flick across it closes it (down too, where it has nothing to scroll), and a press that strayed 12 px is no tap
+    input.swipeOn(r, dir => { const b = this.body; if (dir === 'left' || dir === 'right' || (dir === 'down' && r.scrollTop <= 0 && b.scrollTop <= 0 && b.scrollHeight <= b.clientHeight + 2 && r.scrollHeight <= r.clientHeight + 2)) this.close(); });
+    r.addEventListener('pointerdown', e => { this._p0 = [e.clientX, e.clientY]; this._moved = false; }, true); r.addEventListener('pointermove', e => { if (this._p0 && Math.hypot(e.clientX - this._p0[0], e.clientY - this._p0[1]) > 12) this._moved = true; }, true);
     this.fill(o);
   }
   /** (re)fill from o (keeps the cursor where it can) */
@@ -18,11 +21,11 @@ export class Panel {
     o.cols.forEach((c, ci) => {
       const col = el('div', 'dd-panel-col', this.body); setText(el('div', 'dd-panel-head', col), c.head); const els = [];
       if (!c.rows.length) setText(el('div', 'dd-panel-empty', col), T('panel.empty'));
-      c.rows.forEach((rw, ri) => { const e = el('div', 'dd-panel-row' + (rw.off ? ' off' : ''), col); setText(el('span', '', e), rw.label); setText(el('b', '', e), rw.note || ''); e.addEventListener('click', () => { this.col = ci; this.row = ri; this.act(); }); els.push(e); });
+      c.rows.forEach((rw, ri) => { const e = el('div', 'dd-panel-row' + (rw.off ? ' off' : ''), col); setText(el('span', '', e), rw.label); setText(el('b', '', e), rw.note || ''); e.addEventListener('click', () => { if (this._moved) return; this.col = ci; this.row = ri; this.act(); }); els.push(e); });
       this.rowEls.push(els);
     });
     this.foot.textContent = ''; for (const [a, line] of o.foot || []) { const f = el('span', 'act', this.foot); setText(el('kbd', '', f), this.I.label(a)); setText(el('span', '', f), T(line));
-      f.setAttribute('role', 'button'); f.addEventListener('click', () => { if (a === 'confirm') this.act(); else this.close(); }); }   // (a click or a tap on a hint does what its key does: the panel closes by touch and mouse too)
+      f.setAttribute('role', 'button'); f.addEventListener('click', () => { if (this._moved) return; if (a === 'confirm') this.act(); else this.close(); }); }   // (a click or a tap on a hint does what its key does: the panel closes by touch and mouse too)
     this.clampCursor(); this.mark();
   }
   clampCursor() { const n = this.o.cols.length; this.col = Math.max(0, Math.min(n - 1, this.col)); for (let k = 0; k < n && !this.o.cols[this.col].rows.length; k++) this.col = (this.col + 1) % n; const rows = this.o.cols[this.col].rows; this.row = Math.max(0, Math.min(rows.length - 1, this.row)); }

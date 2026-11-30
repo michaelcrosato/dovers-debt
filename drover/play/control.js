@@ -17,18 +17,19 @@ export class Control {
     if (ctx.look !== false) this.cam.look(mouse, I.padAim, ctx.realDt ?? dt, this.sense);   // (the view turns in real time: slow motion never slows the hand)
     const mv = live ? this.cam.ground(moveOf(I)) : [0, 0];
     // aim: held; by touch a tap on AIM toggles it, so the thumb that pressed it is free to turn the view and fire
-    const tapAim = I === this.game.input && I.lastDevice === 'touch';
+    const tapAim = I === this.game.input && I.lastDevice === 'touch', touch = tapAim;
     if (!tapAim || !live || !r.alive) this.aimOn = false; else if (I.pressed('aim')) this.aimOn = !this.aimOn;
     const aim = live && (tapAim ? !!this.aimOn : I.down('aim'));
     // run on foot: held, or (Settings, an assist) toggled by a press until she stops or aims
     const st = this.game.settings || {}, toggle = st.sprintMode === 'toggle' && !r.riding;
     if (!toggle || !live || aim || Math.hypot(mv[0], mv[1]) < .2) this.runOn = false; else if (I.pressed('sprint')) this.runOn = !this.runOn;
-    const rim = I.assist && !r.riding && !aim && Math.hypot(mv[0], mv[1]) > .95;   // (the touch assists: on foot the stick pushed to its rim runs)
-    const c = { move: mv, sprint: live && (rim || (toggle ? !!this.runOn : I.down('sprint'))), spur: live && I.pressed('sprint'), jump: live && I.pressed('jump'), crouch: live && !r.riding && I.pressed('crouch'),
+    const rim = I.assist && !aim && Math.hypot(mv[0], mv[1]) > .95;   // (the touch assists: the stick pushed to its rim runs on foot, holds the spur in the saddle: a canter)
+    const c = { gait: rim && r.riding && r.horse && (r.horse.want || 0) < 3 ? 3 : undefined,   // (in the saddle the rim asks for a canter outright: holding the spur only keeps a pace)
+      move: mv, sprint: live && (rim || (toggle ? !!this.runOn : I.down('sprint'))), spur: live && I.pressed('sprint'), jump: live && I.pressed('jump'), crouch: live && !r.riding && I.pressed('crouch'),
       walk: live && I.pressed('walk'), rear: live && r.riding && I.pressed('crouch'), drift: live && r.riding && I.down('crouch'), aim, aimYaw: this.cam.yaw, fire: live && I.pressed('fire'), fireHeld: live && I.down('fire'),
       reload: false, melee: false, use: false, whistle: false, mouseD: mouse };
-    this.prompts = [];
-    if (!live) return c;
+    this.prompts = []; this.touchVerbs = []; this.touchWho = null;
+    if (!live) { this.touchTalk = null; return c; }
     const h = r.horse, nearHorse = h && !r.riding && Math.hypot(h.x - r.x, h.y - r.y) < 3.2 * M;
     // focus: aiming at the horse within 12 m with no gun drawn (its verbs take the context keys)
     const V0 = this.cam.pose || { x: r.x, y: r.y, yaw: this.cam.yaw };
@@ -37,7 +38,11 @@ export class Control {
     const hd = h ? Math.hypot(h.x - r.x, h.y - r.y) : 1e9, ha = h ? ang(h) : 9;
     // (the horse only if no one is nearer the reticle: aiming at Sid beside her is aiming at Sid; with her and someone
     //  both on it, whichever of them is nearer Jo, as a line of sight would meet first)
-    this.focus = aim && !r.drawn && h && !r.riding && hd < 12 * M && ha < .35 && (ha < pa - .08 || (ha <= pa + .08 && hd < pd)) ? h : null;
+    // by touch (TOUCH-PLAN.md §4.2) no aim is needed: a tap on someone or on Juniper (play/player.js tapPick) picks them for
+    // 6 s while they are within 12 m, and her Care pill (or a tap on her) opens her verbs while she is beside Jo
+    if (touch) { const tt = this.tapTarget; if (tt && (this.game.time - tt.t > 6 || tt.who.alive === false || r.riding || Math.hypot(tt.who.x - r.x, tt.who.y - r.y) > 12 * M)) this.tapTarget = null; if (this.careOpen && (!h || r.riding || hd > 3.2 * M)) this.careOpen = false; } else { this.tapTarget = null; this.careOpen = false; }
+    const tgt = touch && !aim && this.tapTarget ? this.tapTarget.who : null;
+    this.focus = aim && !r.drawn && h && !r.riding && hd < 12 * M && ha < .35 && (ha < pa - .08 || (ha <= pa + .08 && hd < pd)) ? h : touch && !aim && h && !r.riding && (tgt === h || this.careOpen) ? h : null;
     if (this.focus) {
       this.focusP = null;   // (no one else is in focus meanwhile)
       // frightened, she wants calming: hold use (0.8 s) instead of a pat
@@ -104,6 +109,24 @@ export class Control {
     } else this.holdT = 0;
     if (!r.riding && h && I.pressed('whistle')) c.whistle = true;
     c.reload = I.pressed('reload'); c.melee = !r.drawn && (I.pressed('melee'));
+    // by touch, someone tapped, or the nearest person close in front: their verbs as pills of their own beside what the
+    // place offers (the pills' taps: touchTalk, read on the next step)
+    if (touch && !aim && !r.riding && ctx.people) { const q = tgt && tgt !== h ? tgt : this.nearPerson(r, ctx.people); if (q) { this.touchWho = q; this.touchVerbs = this.personVerbs(q, r); } }
+    if (this.touchTalk) { if (touch && !r.riding) c.talk = this.touchTalk; this.touchTalk = null; }
     return c;
+  }
+  /** by touch: the nearest person within 3 m and 60° of Jo's facing (none on a horse) */
+  nearPerson(r, people) {
+    let best = null, bd = 3 * M;
+    for (const q of people) { if (!q || q === r || q.alive === false) continue; const d = Math.hypot(q.x - r.x, q.y - r.y); if (d >= bd || Math.abs(E.angDiff(r.yaw, Math.atan2(q.y - r.y, q.x - r.x))) > 1.05) continue; bd = d; best = q; }
+    return best;
+  }
+  /** a person's verbs as the touch pills offer them: [{ line, vals, talk }] (as aiming at them offers: an encounter's own
+   *  two; else greet, or talk down one squared up, antagonize, and rob with a gun drawn on one unarmed or surrendered) */
+  personVerbs(q, r) {
+    const vals = { name: T(q.name || 'npc.stranger') };
+    if (q.enc) { const V = q.enc.verbs(q, r) || {}; return [V.help && { line: V.help, vals, talk: { verb: 'help', who: q } }, V.exploit && { line: V.exploit, vals, talk: { verb: 'exploit', who: q } }].filter(Boolean); }
+    const T0 = q.townie, hostile = T0 && T0.fight > 0, robbable = r.drawn && (q.surrendered || (T0 && !T0.armed));
+    return [{ line: hostile ? 'prompt.defuse' : 'prompt.greet', vals, talk: { verb: hostile ? 'defuse' : 'greet', who: q } }, { line: 'prompt.antagonize', vals, talk: { verb: 'antagonize', who: q } }, robbable && { line: 'prompt.rob', vals, talk: { verb: 'rob', who: q } }].filter(Boolean);
   }
 }

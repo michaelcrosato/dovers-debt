@@ -17,6 +17,10 @@ export default {
   tallyOf(st, r) { return st.tally[r.id] || (st.tally[r.id] = { bounties: [], pelts: [], fines: 0 }); },
   take(st, r, m, alive) { if (st.sfx) st.sfx(alive ? 'rope' : 'body_fall', m); m.by = r.id; m.alive = alive; this.tallyOf(st, r).bounties.push({ price: m.price, alive }); },
   use(st, r) { const m = st.marks.find(m => !m.by && Math.hypot(m.x - r.x, m.y - r.y) < 6 * M); if (m) this.take(st, r, m, true); },
+  /** is there a mark to take alive here (a touch screen's USE pill shows only then) */
+  canUse(st, r) { return st.marks.some(m => !m.by && Math.hypot(m.x - r.x, m.y - r.y) < 6 * M); },
+  /** what a shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st) { return st.marks.filter(m => !m.by); },
   fire(st, r) {
     if (st.sfx) st.sfx('gun_revolver', r); const m = st.marks.filter(m => !m.by).map(m => ({ m, d: Math.hypot(m.x - r.x, m.y - r.y), a: Math.abs(Math.atan2(m.y - r.y, m.x - r.x) - r.yaw) })).filter(o => o.d < 35 * M && (o.a < .5 || o.a > 5.78)).sort((a, b) => a.d - b.d)[0];
     if (m) this.take(st, r, m.m, false);

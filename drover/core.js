@@ -2,7 +2,9 @@
 export const E = globalThis.My3D2dge, W3 = E.World3D;
 export const { clamp, lerp, approach } = E;
 export const TAU = Math.PI * 2, PI = Math.PI, M = 16;   // 16 engine units a metre
-export const T = (id, v) => E.t(id, v);
+/** a line in the language played (by touch a line's own .touch sibling where it has one: the tutorial's words for a
+ *  phone, which taps and walks up where the keys and the pad aim, TOUCH-PLAN.md §4.2) */
+export const T = (id, v) => { const g = E.current; return E.t(g && g.input && g.input.lastDevice === 'touch' && E.lang.has(id + '.touch') ? id + '.touch' : id, v); };
 /** the game's own version, the one package.json holds (tests/unit/version.test.mjs keeps them the same); the engine's is
  *  E.version */
 export const VERSION = '0.95.0';

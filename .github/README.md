@@ -6,8 +6,10 @@ your mare Juniper across the Coldwater Basin, hunt, trade, fight, keep the camp'
 
 **Play:** open [`drovers-debt.html`](../drovers-debt.html), the whole game in one file, from disk; no server, no
 install. Keyboard and mouse, a controller (PlayStation buttons by default; Xbox's in Settings), or a phone or tablet by
-touch: a thumb on the left walks or rides, one on the right turns the view, buttons in the corner for the rest and a tap
-on a prompt for what it says. On a DualSense the light bar shows how Jo is and R2 pushes back like the gun in her hand.
+touch, upright or on its side: a thumb on the left walks or rides, one on the right turns the view (or slides off FIRE
+while shooting), buttons in fixed places round FIRE, and pills by the thumb for what is close (mount, greet, buy); a tap
+on someone or on Juniper acts on them, and whatever is temporary flicks away (`TOUCH-PLAN.md`). On a DualSense the light
+bar shows how Jo is and R2 pushes back like the gun in her hand.
 
 | | |
 |---|---|
@@ -21,7 +23,7 @@ on a prompt for what it says. On a DualSense the light bar shows how Jo is and R
 ```bash
 npm ci                 # Playwright, for the browser checks
 npm test               # the rules, in Node (a second)
-npm run verify         # every check: eleven stages, about 80 minutes
+npm run verify         # every check: twelve stages, about 100 minutes
 npm run single         # drovers-debt.html, from the source
 npm run package        # package/: the game as 52in1 takes it (AI Hub Catalogue v1)
 ```
@@ -37,7 +39,7 @@ how to fetch them). There is no build step for the game itself: plain ES modules
 | `my-3d2dge.js`, `my-3d2dge-3d.js` | the my-3D2dge engine, v0.108.11, with eleven changes of the game's own (`ENGINE-CHANGES.md`) |
 | `REPORT.md` | how it was built and why, as told when it was first finished |
 | `PROGRESS.md` | the decisions, one numbered row each, and the evidence behind the definition of done |
-| `ENGINE-UPDATE-PLAN.md`, `52IN1-PLAN.md` | the engine update to v0.108.11 and the work to 52in1's standards (both done) |
+| `ENGINE-UPDATE-PLAN.md`, `52IN1-PLAN.md`, `TOUCH-PLAN.md` | the engine update to v0.108.11, the work to 52in1's standards and the touch controls (all done) |
 | `README.md`, `API.md`, `AI_GUIDE.md`, `kits/`, `docs/`, `tools/` | the engine's handoff kit: its manuals, genre kits and tools |
 
 `LICENSE` is the my-3D2dge engine's MIT licence; three.js (MIT) and Rapier (Apache-2.0) are in `vendor/` with theirs.

@@ -7,7 +7,7 @@ import { ChaseCam, CineCam } from './camera.js';
 import { moveOf } from '../input.js';
 import { Control } from './control.js';
 import { Arms } from './arms.js';
-import { Hush } from './hush.js';
+import { Hush, HUSH } from './hush.js';
 import { WEAPONS } from './combat.js';
 import { Hud } from '../ui/hud.js';
 import { Wheel } from '../ui/wheel.js';
@@ -19,7 +19,7 @@ export class Player {
     this.game = game; this.input = input; this.rider = rider; this.cam = new ChaseCam({ yaw: rider.yaw }); this.cine = new CineCam(); this.cineOn = false;
     this.ctl = new Control(game, input, rider, this.cam); this.hud = o.hud || new Hud(game); this.hud.show(true);
     this.arms = rider.arms || (rider.arms = new Arms(rider, o.arms)); this.hush = new Hush(rider, o.hushRank ?? 1);
-    this.wheel = new Wheel(this.hud.el); this.slow = { hush: 1, wheel: 1 }; this.aimHit = null; this.note = null; this.noteT = 0; this.mp = !!o.mp;
+    this.wheel = new Wheel(this.hud.el); this.wheel.flicks(input); this.slow = { hush: 1, wheel: 1 }; this.aimHit = null; this.note = null; this.noteT = 0; this.mp = !!o.mp;
   }
   /** one step: ctx = { world, combat, live, mouse (true: this player owns the mouse), mp, hour } */
   step(dt, ctx) {
@@ -33,6 +33,9 @@ export class Player {
     if (wheelHeld && !this.wheel.isOpen) this.wheel.open(this.arms.carried().map(id => ({ id, name: T('weapon.' + id), sub: WEAPONS[id].ammo ? T('hud.ammo', { mag: this.arms.mag[id] ?? 0, more: this.arms.ammo[WEAPONS[id].ammo] ?? 0 }) : '' })), this.arms.cur);
     if (!wheelHeld && this.wheel.isOpen) { const id = this.wheel.close(); if (id) this.arms.equip(id); }
     this.slow.wheel = this.wheel.isOpen && !this.mp ? .3 : 1;
+    // by touch a tap picks what it lands on (TOUCH-PLAN.md §4.2): in Hush a foe to paint, else a person or Juniper to act on
+    const touch = I === g.input && I.lastDevice === 'touch', tp = touch && ctx.live !== false && r.alive && I.clicked && I.clicked();
+    if (tp && !this.wheel.isOpen) this.tapPick(tp, ctx, w);
     const c = this.ctl.read(dt, { realDt, people: ctx.people, world: w, live: ctx.live !== false && r.alive, mouse: ctx.mouse, look: !this.wheel.isOpen, interact: ctx.interact });
     if (c.interact) { const v = c.interact.verb; if (v === 'stow' || v === 'unstow') { r.act2 = 'stow'; r.act2T = 0; } else if (v === 'carry') { r.act2 = 'loot'; r.act2T = .6; }
       const n = act(r, c.interact, { ...ctx.interact, world: w }); if (n) { this.note = n.line || n; this.noteVals = n.vals; this.noteT = 2.2; } if (c.interact.verb === 'dismount') c.dismount = true; if (c.interact.verb === 'mount') c.mount = false; }
@@ -51,6 +54,7 @@ export class Player {
     const eye = [pose.x, pose.y, pose.z];
     this.aimHit = ctx.combat ? ctx.combat.trace(eye, dir, 160 * M, r) : null;
     this.assist(dt, ctx);
+    this.touchAssists(c, ctx);
     const aimP = this.aimHit ? this.aimHit.p : [eye[0] + dir[0] * 160 * M, eye[1] + dir[1] * 160 * M, eye[2] + dir[2] * 160 * M];
     const gunAt = this.gunOrigin(), gd = norm([aimP[0] - gunAt[0], aimP[1] - gunAt[1], aimP[2] - gunAt[2]]);
     r.aimYaw = Math.atan2(gd[1], gd[0]); r.aimPitch = Math.asin(clamp(gd[2], -1, 1));
@@ -88,6 +92,8 @@ export class Player {
     this.cam.kick(K[0]); if (this.input.rumble) this.input.rumble(K[1], K[2]); if (weapon === 'shotgun') g.shake(1.2);
     const hit = hits && hits.find(h => h.who && h.who !== this.rider), kill = hits && hits.some(h => h.who && h.who !== this.rider && h.who.alive === false);
     if (hit) { this.hud.hitMark(kill); g.audio.sfx(kill ? 'kill_mark' : 'tick'); } if (kill && !this.mp) g.freeze(.06);   // (the marker heard as well as seen)
+    // a phone buzzes where a pad rumbles, by Settings, Controller, Vibration (where the browser can: TOUCH-PLAN.md §6.5)
+    const I = this.input; if (I === g.input && I.lastDevice === 'touch' && I.rumbleScale > 0 && typeof navigator !== 'undefined' && navigator.vibrate) try { navigator.vibrate(Math.round((kill ? 45 : hit ? 25 : 10) * Math.min(1, I.rumbleScale / .6))); } catch (e) { /* not allowed */ }
   }
   /** aim assist on a gamepad (the setting): slow over a target; standard nudges toward one within 3°. By touch the
    *  engine's Touch assists (Settings, Touch) give the standard one */
@@ -98,6 +104,36 @@ export class Player {
     let best = null, bd = .052;
     for (const b of ctx.combat.o.bodies()) { if (b === this.rider || !b.alive || b.team === 'player') continue; const a = Math.atan2(b.y - this.rider.y, b.x - this.rider.x), d = Math.abs(angDiff(this.cam.yaw, a)); if (d < bd && Math.hypot(b.x - this.rider.x, b.y - this.rider.y) < 60 * M) { bd = d; best = a; } }
     if (best !== null) this.cam.yaw += angDiff(this.cam.yaw, best) * Math.min(1, dt * 4);
+  }
+  /** a tap on the screen (by touch): the foe nearest it to paint while Hush is on (up to its six), else the person or the
+   *  horse nearest it within 12 m to act on (Control.tapTarget; Juniper's verbs open), else nothing (a tap on open
+   *  ground lets go of the last). Measured on the screen: within 48 CSS px of the body, the head or the name over it */
+  tapPick(tp, ctx, w) {
+    const g = this.game, r = this.rider, cv = g.screen && g.screen.canvas, k = cv && cv.clientWidth ? (g.W || 1) / cv.clientWidth : 1, reach = 48 * k;
+    if (!w || !w.project) return;
+    const near = (list, zs, far) => { let best = null, bd = reach; for (const q of list) { if (!q || q === r || q.alive === false) continue; if (Math.hypot(q.x - r.x, q.y - r.y) > far) continue; for (const z of zs) { const a = w.project(q.x, q.y, (q.z || 0) + z); if (!a) continue; const d = Math.hypot(a[0] - tp[0], a[1] - tp[1]); if (d < bd) { bd = d; best = q; } } } return best; };
+    if (this.hush.on) {
+      const foes = ctx.combat ? ctx.combat.o.bodies().filter(b => b !== r && b.team !== 'player' && b.alive !== false) : [], q = near(foes, [12, 22, 30], 120 * M);
+      if (q && this.hush.paints.length < HUSH.max && !this.hush.paints.some(p => p.who === q)) this.hush.paints.push({ who: q, zone: this.hush.rank >= 3 ? 'head' : 'chest', dz: 17 });
+      return;
+    }
+    const q = near([...(ctx.people || []), r.horse && !r.riding ? r.horse : null], [14, 28, 44], 12 * M);
+    this.ctl.tapTarget = q ? { who: q, t: g.time } : null;
+  }
+  /** the touch assists (TOUCH-PLAN.md §4.5), each only while input.assist (touch, and Settings' Touch assists on): a gun
+   *  aimed with a gunman fighting Jo under the sights fires by itself at its own rate; an empty gun reloads; in a fight
+   *  with her fists out of a holster a man squared up within reach in front takes the punch. Never anyone else */
+  touchAssists(c, ctx) {
+    const I = this.input, r = this.rider, A = this.arms, W = WEAPONS[A.cur] || {}; if (!I.assist || !r.alive || !ctx.combat) return;
+    const gun = !W.melee && A.cur !== 'bow', hostile = q => !!q && q.alive !== false && !!q.brain && q.brain.state === 'combat' && !q.surrendered && !q.tied && q.team !== 'player';
+    const h = this.aimHit;
+    if (gun && c.aim && r.drawn && !this.hush.on && !this.hush.queue && (A.mag[A.cur] || 0) > 0 && h && hostile(h.who) && Math.hypot(h.who.x - r.x, h.who.y - r.y) < (W.range || 50 * M)) c.fire = c.fireHeld = true;
+    if (gun && (A.mag[A.cur] || 0) === 0 && (A.ammo[W.ammo] || 0) > 0 && !A.reloading && !c.fire && !this.hush.on) c.reload = true;
+    if (!r.riding && !r.drawn && !c.aim && !A.reloading) {
+      const reach = (WEAPONS[A.cur] && WEAPONS[A.cur].reach) || 1.6 * M, front = q => Math.hypot(q.x - r.x, q.y - r.y) < reach + .3 * M && Math.abs(angDiff(r.yaw, Math.atan2(q.y - r.y, q.x - r.x))) < .8;
+      const foe = (ctx.people || []).find(q => q && q !== r && q.alive !== false && q.townie && q.townie.fight > 0 && front(q)) || ctx.combat.o.bodies().find(q => q !== r && hostile(q) && front(q));
+      if (foe) c.melee = true;
+    }
   }
   /** the game's time scale for this player: the slowest of Hush and the wheel (single player only) */
   get timeScale() { return Math.min(this.slow.hush, this.slow.wheel); }

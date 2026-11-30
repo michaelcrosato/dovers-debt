@@ -10,7 +10,7 @@ import { Rider } from '../play/rider.js';
 import { ChaseCam, CineCam } from '../play/camera.js';
 import { drawRider, drawHorse } from '../actors/draw.js';
 import { moveOf } from '../input.js';
-import { TOUCH, TouchPad, stageTouch, touchLook } from '../ui/touch.js';
+import { surface, stageTouch, touchLook } from '../ui/touch.js';
 import { packMe, unpackMe, packSnapshot, unpackSnapshot, packGhost, unpackGhost } from '../sim/codec.js';
 import { Hud } from '../ui/hud.js';
 import { Foley } from '../audio/foley.js';
@@ -25,7 +25,6 @@ export function makeStage(game, ctx) {
   st.clock = () => st.session ? hub.time() : st.gameMs;
   st.local = () => st.riders.filter(r => r.kind === 'local');
   st.byId = id => st.riders.find(r => r.id === id);
-  const pad = new TouchPad(game, TOUCH.stage);   // (a touch screen's buttons: ui/touch.js)
 
   function enter(data) {
     st.foley = st.foley || new Foley(game); st.sfx = (name, at) => st.foley.play(name, at && at.x, at && at.y, name.startsWith('gun') ? 320 : 60);   // (the modes' shots and takes heard by distance)
@@ -67,7 +66,7 @@ export function makeStage(game, ctx) {
     st.hud = st.hud || new Hud(game);
     st.hud.place(null); st.hud.show(true);   // (the whole screen: unplaced, the HUD's box was 0 × 0 and every word in it clipped away)
     st.gameMs = st.demo ? 0 : -3000;   // (a demo starts riding at once)
-    pad.reset(); stageTouch(pad, st);
+    stageTouch(st);
     if (st.session) wireSession();
   }
 
@@ -120,7 +119,7 @@ export function makeStage(game, ctx) {
 
   function update(dt) {
     const world = st.world; if (!world) return;
-    stageTouch(pad, st);
+    stageTouch(st); st.touchL = surface(game).L;
     if (!st.session && st.phase !== 'results') st.gameMs += dt * 1000;
     const ms = st.clock();
     if (st.phase === 'countdown' && ms >= 0) st.phase = 'play';
@@ -132,7 +131,7 @@ export function makeStage(game, ctx) {
         cam.look(mouse, I.padAim, dt);
         const mv = live ? cam.ground(moveOf(I)) : [0, 0];
         r.step(dt, { move: mv, sprint: live && I.down('sprint'), spur: live && I.pressed('sprint'), jump: live && I.pressed('jump') }, st.bounds);
-        if (live && I.pressed('fire')) st.mode.fire && st.mode.fire(st, r);
+        if (live && I.pressed('fire') && st.mode.fire) { if (I.assist && st.mode.targets) aimHelp(st, r); st.mode.fire(st, r); }
         if (live && I.pressed('use')) st.mode.use && st.mode.use(st, r);
       } else if (r.kind === 'bot') r.step(dt, live ? st.mode.bot(st, r, dt) : { move: [0, 0] }, st.bounds);
       else r.interpolate();
@@ -141,7 +140,7 @@ export function makeStage(game, ctx) {
     streamSolids(world, st.riders ? st.riders.filter(r => r.kind === 'local' || r.kind === 'bot') : []);   // (the trunks round the riders: from the game's own positions)
     world.step(dt);
     for (const r of st.riders) r.sync();
-    if (st.cams[0] && st.me) { world.camera.fixed = st.cams[0].follow(st.me, world, dt); world.camera.target = st.me; }   // (the sun's shadows and the fog are centred on the camera's target)
+    if (st.cams[0] && st.me) { world.camera.fixed = st.cams[0].follow(st.me, world, dt, { aspect: (game.W || 16) / (game.H || 9) }); world.camera.target = st.me; }   // (the sun's shadows and the fog are centred on the camera's target)
     else if (st.demo) {   // the attract mode: the cinematic camera's shots on one rider, the next every 13 s (or when it falls)
       st.demoT += dt; st.viewT += dt;
       if (st.viewT >= 13 || !st.view || st.view.alive === false || st.view.left) { const live = st.riders.filter(r => r.alive !== false && !r.left), k = live.indexOf(st.view); st.view = live[(k + 1) % live.length] || st.riders[0]; st.viewT = 0; st.cine.start(st.view); st.chase = null; st.chaseT = 0; }
@@ -157,6 +156,13 @@ export function makeStage(game, ctx) {
     else if (!st.me) world.camera.fixed = overview(st, dt);   // a server host: no rider of its own, a slow overview
     if (!st.session && !st.demo && st.phase === 'play' && ms >= st.roundMs) report(false);
     if (!st.session && !st.demo && st.phase === 'results' && game.input.pressed('confirm')) ctx.toTitle();
+  }
+  /** the touch assists' aim help in a round (TOUCH-PLAN.md §4.5): the rider turns onto the nearest live target within 35°
+   *  and 60 m before the shot; the shot's own cone and range are the mode's. Nothing in a round shoots by itself */
+  function aimHelp(st, r) {
+    let best = null, bd = 60 * M;
+    for (const o of st.mode.targets(st, r) || []) { const d = Math.hypot(o.x - r.x, o.y - r.y), a = Math.abs(E.angDiff(r.yaw, Math.atan2(o.y - r.y, o.x - r.x))); if (d < bd && a < .61) { bd = d; best = o; } }
+    if (best) { const a = Math.atan2(best.y - r.y, best.x - r.x); r.yaw = a; if (r.horse && r.riding) r.horse.yaw = a; }
   }
   function overview(st, dt) {
     const b = st.bounds, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, a = (st.ovA = (st.ovA || 0) + dt * .05), d = (b[2] - b[0]) * .45;

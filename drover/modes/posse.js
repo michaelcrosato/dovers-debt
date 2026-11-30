@@ -39,6 +39,8 @@ export default {
     if (st.won === null) { st.won = posseWon(st.home, st.lost); if (st.won !== null && !st.reported) st.report(false); }
   },
   step(st, dt) {},
+  /** what a shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st) { return (st.host ? st.raiders : st.seenRaiders || []).filter(e => e.state === 0); },
   /** fire: the nearest raider ahead within 40 m is hit (the host's own shot at once; a client's as a claim) */
   fire(st, r) {
     if (st.sfx) st.sfx('gun_repeater', r); const list = st.host ? st.raiders : st.seenRaiders || [];

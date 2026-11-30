@@ -34,41 +34,63 @@ export class Hud {
     this.show(false);
   }
   text(e, s) { setText(e, s); }
-  /** the prompts: [{ key, text, act }] (the player's own key or button, then the verb; by touch the prompt is a button
-   *  for its action, and its key shows only where the action has a touch button of its own) */
+  /** the prompts: [{ key, text }] (the player's own key or button, then the verb). By touch they give way to the touch
+   *  surface's pills (ui/touch.js; hidden here by ui/page.css) */
   setPrompts(list = []) {
-    const I = this.tapIn, touch = !!I && this.el.classList.contains('touch');
-    const key = touch + ';' + list.map(p => p.key + '|' + p.text + '|' + p.act + '|' + (p.hold === undefined ? '' : Math.round(p.hold * 20))).join(';'); if (key === this._pk) return; this._pk = key;
-    this.prompts.replaceChildren(...list.map(p => { const d = el('div', 'dd-prompt'); if (p.act) d.dataset.act = p.act; if (!touch || !p.act || I.bound(p.act, 'touch')) setText(el('kbd', '', d), p.key); setText(el('span', '', d), p.text); if (p.hold !== undefined) { const bar = el('i', 'hold', d); bar.style.width = Math.round(p.hold * 100) + '%'; } if (this._taps && [...this._taps.values()].includes(p.act)) d.classList.add('on'); return d; }));
+    const key = list.map(p => p.key + '|' + p.text + '|' + (p.hold === undefined ? '' : Math.round(p.hold * 20))).join(';'); if (key === this._pk) return; this._pk = key;
+    this.prompts.replaceChildren(...list.map(p => { const d = el('div', 'dd-prompt'); setText(el('kbd', '', d), p.key); setText(el('span', '', d), p.text); if (p.hold !== undefined) { const bar = el('i', 'hold', d); bar.style.width = Math.round(p.hold * 100) + '%'; } return d; }));
   }
-  /** a touch screen (input: the player whose screen it is, or null in a split screen): the prompts become buttons (a
-   *  finger on one holds its action down until it lifts: a tap, or a hold for what fills a bar), and the pieces at the
-   *  bottom stand clear of the touch buttons: above them on a screen held on its side, beside them upright (where the
-   *  buttons stand in two tall columns), the words someone says above the prompts. Reads input.touchArea() */
-  touchFit(input) {
-    const on = !!input && input.lastDevice === 'touch'; if (!on && !this._fitted) return; this._fitted = on; this.el.classList.toggle('touch', on);
-    if (on && !this._taps) this.tapsFor(input);
-    const g = this.game, W = this.el.clientWidth, H = this.el.clientHeight, k = W / (g.W || 1), ta = on && W ? input.touchArea() : null;
-    const tall = !!ta && H > W, P = this.prompts.style, top = ta ? Math.round(H - ta.y0 * k) : 0;   // (top: how high the buttons reach, from the bottom)
-    this.el.classList.toggle('tall', tall);
-    const pb = !ta ? '' : tall ? Math.round(14 + (this.bl.hidden ? 0 : this.bl.offsetHeight) + 10) + 'px' : top + 10 + 'px';
-    const fit = (st, k2, v) => { if (st[k2] !== v) st[k2] = v; };
-    fit(P, 'bottom', pb); fit(P, 'right', tall ? Math.round(W - ta.x0 * k + 10) + 'px' : ''); fit(P, 'maxWidth', tall ? Math.max(120, Math.round(ta.x0 * k - 24)) + 'px' : '');
-    const ph = this.prompts.childElementCount ? this.prompts.offsetHeight + 8 : 0;
-    if (this.sub2) fit(this.sub2.style, 'bottom', !ta ? '' : Math.round(Math.max(parseInt(pb) + ph, tall ? top + 10 : 0)) + 'px');
-    if (this.sv) fit(this.sv.style, 'bottom', ta ? top + 8 + 'px' : '');
+  /** a short-lived note (a whistle unheard, a waypoint set; Sign's reading while held): under the objective, or by touch
+   *  a toast of its own that a flick takes away (TOUCH-PLAN.md §4.3) */
+  noteText(text) {
+    const touch = document.body.classList.contains('dd-touch');
+    if (!this.toastEl) { this.toastEl = el('div', 'dd-tnote', this.el); this.toastEl.hidden = true; }
+    setText(this.sub, touch ? '' : text); setText(this.toastEl, touch ? text : ''); this.toastEl.hidden = !(touch && text);
   }
-  // the prompts' taps (touchFit): each finger's press is its prompt's action, let go as it lifts (or is cancelled),
-  // whatever the prompts became meanwhile (a hold's bar redraws them)
-  tapsFor(input) {
-    const taps = this._taps = new Map(), P = this.prompts; this.tapIn = input;
-    const mark = () => { for (const d of P.children) d.classList.toggle('on', [...taps.values()].includes(d.dataset.act)); };
-    P.addEventListener('pointerdown', e => {
-      if (!this.el.classList.contains('touch')) return; const d = e.target.closest && e.target.closest('.dd-prompt'), a = d && d.dataset.act; if (!a) return;
-      e.preventDefault(); e.stopPropagation(); taps.set(e.pointerId, a); input.press('Act:' + a); mark();
-    });
-    const up = e => { const a = taps.get(e.pointerId); if (a === undefined) return; taps.delete(e.pointerId); if (![...taps.values()].includes(a)) input.release('Act:' + a); mark(); };
-    addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+  /** by touch: what a flick or a tap does here (TOUCH-PLAN.md §4.3, §4.7): o = { input, say(), note() (a flick takes them
+   *  away), map(), journal() (a tap on the radar, on the objective) } */
+  touchWire(o) {
+    if (this._wired) { this._wire = o; return; } this._wired = true; this._wire = o;
+    const I = o.input, w = () => this._wire;
+    this.subtitle('', ''); this.noteText('');
+    I.swipeOn(this.sub2, () => { if (w().say) w().say(); }); I.swipeOn(this.toastEl, () => { if (w().note) w().note(); });
+    this.radar.dataset.tap = 'map'; this.tl.dataset.tap = 'journal';
+    const tap = (e2, k) => { let at = null; e2.addEventListener('pointerdown', e => { at = e.pointerType === 'mouse' ? null : [e.clientX, e.clientY]; }); e2.addEventListener('pointerup', e => { if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) < 12 && document.body.classList.contains('dd-touch') && w()[k]) w()[k](); at = null; }); };
+    tap(this.radar, 'map'); tap(this.tl, 'journal');
+  }
+  /** by touch: the HUD laid out round the touch surface (L: its layout, or null without its buttons). Upright a band at the
+   *  top (the objective, the money under it, the radar at the right under them) and what is said below it; on its side
+   *  the objective and the radar at the top left, the money at the top right, what is said between them and the pills.
+   *  Off touch nothing is set (the desktop's HUD stands as it always has) */
+  touchLayout(L) {
+    const on = document.body.classList.contains('dd-touch'); this.el.classList.toggle('touch', on);
+    for (const e of [this.radar, this.tl]) e.classList.toggle('dd-tap', on);
+    const props = ['top', 'left', 'right', 'bottom', 'maxWidth', 'transform'], set = (e, o) => { if (!e) return; for (const k of props) { const v = o[k] === undefined ? '' : typeof o[k] === 'number' ? Math.round(o[k]) + 'px' : o[k]; if (e.style[k] !== v) e.style[k] = v; } };
+    const els = [this.tl, this.tr, this.bl, this.sub2, this.toastEl];
+    if (!on || this.el.hidden) { if (this._laid) { this._laid = false; for (const e of els) set(e, {}); } return; }
+    this._laid = true;
+    const B = this.el.getBoundingClientRect(), W = B.width, H = B.height, up = H > W, left = !!(L && L.left), m = 14;
+    const R = e => { if (!e || e.hidden || !e.offsetParent) return null; const q = e.getBoundingClientRect(); return { x0: q.left - B.left, y0: q.top - B.top, x1: q.right - B.left, y1: q.bottom - B.top, w: q.width, h: q.height }; };
+    const ca = this.game.cornerArea && this.game.cornerArea(), cw = ca ? Math.max(52, W - ca.x0 * W / (this.game.W || W)) : 52;   // (the corner's buttons: the menu, and full screen when it shows)
+    set(this.tl, up ? { right: cw + 8 } : {});
+    const tl = R(this.tl) || { y1: 8, x1: m };
+    if (up) {
+      set(this.tr, { top: tl.y1 + 6, right: m, left: 'auto' });
+      const tr = R(this.tr) || { y1: tl.y1 };
+      set(this.bl, { top: tr.y1 + 8, right: m, left: 'auto', bottom: 'auto' });
+      const bl = R(this.bl) || { x0: W - m, y1: tr.y1 }, top = Math.max(tl.y1, tr.y1) + 8, right = W - bl.x0 + 10;
+      set(this.sub2, { top, left: m, right, bottom: 'auto', transform: 'none' });
+      const sy = R(this.sub2);
+      set(this.toastEl, { top: sy ? sy.y1 + 6 : top, left: m, right, bottom: 'auto', transform: 'none' });
+    } else {
+      set(this.tr, { top: 8, right: cw + 8, left: 'auto' });
+      set(this.bl, left ? { top: 66, right: m, left: 'auto', bottom: 'auto' } : { top: 66, left: m, right: 'auto', bottom: 'auto' });
+      const bl = R(this.bl) || { x1: m, x0: W - m }, pw = L ? L.pills.w : 0;
+      const x0 = left ? m + pw + 12 : bl.x1 + 12, x1 = left ? bl.x0 - 12 : W - m - pw - 12, top = Math.max(66, tl.y1 + 8);
+      set(this.sub2, { top, left: (x0 + x1) / 2, transform: 'translateX(-50%)', maxWidth: Math.max(140, x1 - x0), bottom: 'auto', right: 'auto' });
+      const sy = R(this.sub2);
+      set(this.toastEl, { top: sy ? sy.y1 + 6 : top, left: (x0 + x1) / 2, transform: 'translateX(-50%)', maxWidth: Math.max(140, x1 - x0), bottom: 'auto', right: 'auto' });
+    }
   }
   /** the horse's own rings beside the rider's (health and wind) and its bond level, or none */
   horse(h) {
@@ -131,7 +153,7 @@ export class Hud {
     // the attract mode's round: letterboxed under the cinematic camera, the mode's name and how to play instead of the HUD
     const demo = !!st.demo; this.el.classList.toggle('cine', demo); this.bars.classList.toggle('on', demo); this.demo.hidden = !demo;
     if (demo) { setText(this.demoName, T(MODE_NAME[st.modeId] || 'menu.mail')); setText(this.demoTag, T('demo.tag')); setText(this.demoPress, T(this.game.input.lastDevice === 'touch' ? 'demo.tap' : 'demo.press')); }
-    this.touchFit(this.game.input);   // (a touch screen: the HUD clear of the buttons)
+    this.touchLayout(st.touchL || null);   // (a touch screen: the HUD round the touch surface)
     setText(this.obj, st.mode.objective(st));
     const scores = st.host ? st.mode.scores(st) : st.netScores || st.mode.scores(st);
     const mine = me ? scores[me.id] || 0 : 0;
@@ -158,6 +180,7 @@ export class Hud {
     const fin = r => (st.mode.kind === 'ghost' && st.done && st.done[r.id] != null ? st.done[r.id] : Infinity);   // (a race by its finishing times, the riders still out last)
     for (const r of st.riders.slice().sort((a, b) => st.mode.kind === 'ghost' ? (fin(a) - fin(b)) || 0 : (sc[b.id] || 0) - (sc[a.id] || 0))) { const tr = el('tr', '', tb); setText(el('td', '', tr), r.name); setText(el('td', '', tr), st.mode.kind === 'ghost' ? (st.done && st.done[r.id] !== null ? clock(st.done[r.id]) : T('mode.mail.unfinished')) : T('hud.money', { dollars: dollars(sc[r.id] || 0) })); }
     if (o.won !== undefined) setText(el('p', '', card), o.won ? T('mode.posse.won') : T('mode.posse.lost'));
+    { const t0 = performance.now(); this.game.input.swipeOn(wrap, () => { if (this.game.sceneName === 'stage' && !st.session && performance.now() - t0 > 400) this.game.go('title'); }); }   // (by touch a flick takes the card away, after a moment: TOUCH-PLAN.md §4.3)
     const back = el('p', 'dd-foot act', card); setText(back, T('mode.results.back')); back.setAttribute('role', 'button'); back.addEventListener('click', () => { if (this.game.sceneName === 'stage') this.game.go('title'); });   // (a click does what Enter does)
   }
 }

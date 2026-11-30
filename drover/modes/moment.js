@@ -43,6 +43,8 @@ export default {
       if (p && Math.hypot(p[0] - me.x, p[1] - me.y) < 12 * M && ++st.next > m.from + m.posts) this.end(st, true);
     } else if (gunmen(st).every(g => !g.alive)) this.end(st, true);   // (outlast too: none left to hunt her)
   },
+  /** what Jo's shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st) { return gunmen(st).filter(g => g && g.alive); },
   /** a shot from r: the first rider alive within the cone ahead of it (the Showdown's gunfire) */
   fire(st, r) {
     if (!r.alive || st.won !== null) return;

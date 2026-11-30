@@ -28,20 +28,20 @@ try {
       const R = e => { const q = e.getBoundingClientRect(); return { x0: Math.round(q.left), y0: Math.round(q.top), x1: Math.round(q.right), y1: Math.round(q.bottom) }; };
       const vis = e => { const q = e.getBoundingClientRect(); const s = getComputedStyle(e); return q.width > 0 && q.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > .05 && !e.closest('[hidden]'); };
       const boxes = {};
-      for (const [k, sel] of Object.entries({ objective: '.dd-hud:not([hidden]) .dd-tl', money: '.dd-hud:not([hidden]) .dd-tr', radar: '.dd-hud:not([hidden]) .dd-bl', prompts: '.dd-hud:not([hidden]) .dd-prompts', say: '.dd-hud:not([hidden]) .dd-say', panel: '.dd-panel', wheel: '.dd-wheel', touchbox: '[data-sys=touch]', menu: '[aria-label=Menu]', focus: '.dd-focustag' })) { const e = document.querySelector(sel); if (e && vis(e) && (e.childElementCount || e.textContent.trim() || k === 'touchbox' || k === 'menu')) boxes[k] = R(e); }
-      const btns = [...document.querySelectorAll('[data-sys=touch] button, .dd-prompt, .dd-panel-row, .dd-panel-foot .act, .dd-wedge, [aria-label=Menu], .dd-menu button')].filter(vis).map(e => ({ k: e.dataset.act || e.className.split(' ')[0] || e.tagName, t: e.textContent.trim().slice(0, 18), ...R(e) }));
+      for (const [k, sel] of Object.entries({ objective: '.dd-hud:not([hidden]) .dd-tl', money: '.dd-hud:not([hidden]) .dd-tr', radar: '.dd-hud:not([hidden]) .dd-bl', prompts: '.dd-hud:not([hidden]) .dd-prompts', say: '.dd-hud:not([hidden]) .dd-say', panel: '.dd-panel', wheel: '.dd-wheel', touchbox: '#dd-touch .dd-tbox', menu: '[aria-label=Menu]', focus: '.dd-focustag' })) { const e = document.querySelector(sel); if (e && vis(e) && (e.childElementCount || e.textContent.trim() || k === 'touchbox' || k === 'menu')) boxes[k] = R(e); }
+      const btns = [...document.querySelectorAll('#dd-touch [data-act], #dd-touch .dd-pill, .dd-tap, .dd-panel-row, .dd-panel-foot .act, .dd-wedge, [aria-label=Menu], .dd-menu button')].filter(vis).map(e => ({ k: e.dataset.act || e.className.split(' ')[0] || e.tagName, t: e.textContent.trim().slice(0, 18), ...R(e) }));
       const small = btns.filter(b => b.x1 - b.x0 < 44 || b.y1 - b.y0 < 44).map(b => `${b.k} "${b.t}" ${b.x1 - b.x0}x${b.y1 - b.y0}`);
       const ov = (a, b) => a.x0 < b.x1 - 1 && a.x1 > b.x0 + 1 && a.y0 < b.y1 - 1 && a.y1 > b.y0 + 1;
       const overlaps = []; const ks = Object.keys(boxes).filter(k => !['panel', 'wheel', 'focus'].includes(k));
       for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) if (ov(boxes[ks[i]], boxes[ks[j]])) overlaps.push(ks[i] + '×' + ks[j]);
-      const tb = btns.filter(b => b.k && document.querySelector('[data-sys=touch] button[data-act="' + b.k + '"]'));
+      const tb = btns.filter(b => b.k && document.querySelector('#dd-touch [data-act="' + b.k + '"]'));
       for (const b of tb) for (const k of ['objective', 'money', 'radar', 'prompts', 'say']) if (boxes[k] && ov(b, boxes[k])) overlaps.push(b.k + '×' + k);
       const W = innerWidth, H = innerHeight, cam = __drover.game && globalThis.My3D2dge ? null : null;
       const w = (__drover.story.world || (__drover.stage && __drover.stage.world)); const pose = w && w.camera && w.camera.fixed;
       const vfov = pose && pose.fov ? pose.fov : null, hfov = vfov ? Math.round(2 * Math.atan(Math.tan(vfov * Math.PI / 360) * W / H) * 180 / Math.PI) : null;
       const leftHalf = tb.filter(b => b.x0 < W / 2).map(b => b.k);
       const tops = tb.length ? Math.min(...tb.map(b => b.y0)) : null;
-      return { state: n, scene: __drover.game.sceneName, W, H, vfov, hfov, buttons: tb.map(b => b.t || b.k).join(' '), nButtons: tb.length, buttonsTop: tops, buttonsInLeftHalf: leftHalf, prompts: btns.filter(b => b.k === 'dd-prompt').map(b => b.t), small: small.slice(0, 8), overlaps: [...new Set(overlaps)], boxes };
+      return { state: n, scene: __drover.game.sceneName, W, H, vfov, hfov, buttons: tb.map(b => b.t || b.k).join(' '), nButtons: tb.length, buttonsTop: tops, buttonsInLeftHalf: leftHalf, prompts: btns.filter(b => b.k === 'dd-pill').map(b => b.t), small: small.slice(0, 8), overlaps: [...new Set(overlaps)], boxes };
     }, name);
     const shot = async name => { await tab.screenshot({ path: OUT + `${tag}-${name}.png` }); const m = await measure(name); m.phone = tag; report.push(m); };
     await shot('title');
@@ -52,7 +52,7 @@ try {
     await tab.evaluate(() => { const S = __drover.story, r = S.players[0].rider, q = S.camp.folk.find(f => /hattie/i.test(f.name || '')) || S.camp.folk[0]; r.place(q.x - 2.2 * 16, q.y, 0); S.players[0].cam.orbit = 0; S.players[0].cam.base = 0; S.players[0].cam.yaw = 0; });
     await wait(1500); await shot('near-person');
     // AIM toggled at that person (focus): the verbs
-    { const a = await tab.evaluate(() => { const b = document.querySelector('[data-sys=touch] button[data-act=aim]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; }); if (a) { await tap(a[0], a[1]); await wait(900); await shot('focus-person'); await tap(a[0], a[1]); await wait(500); } }
+    { const a = await tab.evaluate(() => { const b = document.querySelector('#dd-touch [data-act=aim]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; }); if (a) { await tap(a[0], a[1]); await wait(900); await shot('focus-person'); await tap(a[0], a[1]); await wait(500); } }
     // something said and a note at once
     await tab.evaluate(() => { const p = __drover.story.players[0]; p.say = { name: 'npc.hattie', line: 'talk.bump', t: 6 }; p.note = 'note.whistle_far'; p.noteT = 6; });
     await wait(600); await shot('say-note');
@@ -63,17 +63,17 @@ try {
     await tab.evaluate(() => { const S = __drover.story; if (S.mapPanel) S.mapPanel.close(); S.want = 'journal'; }); await wait(900); await shot('journal');
     await tab.evaluate(() => { const S = __drover.story; if (S.journal) S.journal.close(); }); await wait(300);
     // the wheel
-    { const w = await tab.evaluate(() => { const b = document.querySelector('[data-sys=touch] button[data-act=wheel]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; }); if (w) { await tap(w[0], w[1]); await wait(700); await shot('wheel'); await tap(w[0], w[1]); await wait(500); } }
+    { const w = await tab.evaluate(() => { const b = document.querySelector('#dd-touch [data-act=wheel]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; }); if (w) { await tap(w[0], w[1]); await wait(700); await shot('wheel'); await tap(w[0], w[1]); await wait(500); } }
     // in the saddle, a waypoint far off, riding
     await tab.evaluate(() => { const S = __drover.story, p = S.players[0], r = p.rider; r.horse.place(r.x + 1.4 * 16, r.y, r.yaw); r.mount(S.world); p.waypoint = [r.x + 400 * 16, r.y - 300 * 16]; });
     await wait(1500);
     { const sx = vp.width * .2, sy = vp.height * .7; await touch('touchStart', [[sx, sy, 1]]); for (let k = 1; k <= 6; k++) { await touch('touchMove', [[sx, sy - k * 10, 1]]); await wait(30); }
-      const sp = await tab.evaluate(() => { const b = document.querySelector('[data-sys=touch] button[data-act=sprint]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; });
+      const sp = await tab.evaluate(() => { const b = document.querySelector('#dd-touch [data-act=sprint]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; });
       for (let k = 0; k < 3 && sp; k++) { await touch('touchStart', [[sx, sy - 60, 1], [sp[0], sp[1], 3]]); await wait(70); await touch('touchEnd', [[sp[0], sp[1], 3]]); await wait(500); }
       await wait(1500); await shot('riding'); await touch('touchEnd', [[sx, sy - 60, 1]]); }
     // aiming from the saddle at range
     await tab.evaluate(() => { const S = __drover.story, r = S.players[0].rider; r.dismount(S.world); }); await wait(1200);
-    { const a = await tab.evaluate(() => { const b = document.querySelector('[data-sys=touch] button[data-act=aim]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; }); if (a) { await tab.evaluate(() => { __drover.story.players[0].cam.orbit += Math.PI; }); await wait(400); await tap(a[0], a[1]); await wait(900); await shot('aiming'); await tap(a[0], a[1]); await wait(400); } }
+    { const a = await tab.evaluate(() => { const b = document.querySelector('#dd-touch [data-act=aim]'); const q = b && b.getBoundingClientRect(); return q ? [q.x + q.width / 2, q.y + q.height / 2] : null; }); if (a) { await tab.evaluate(() => { __drover.story.players[0].cam.orbit += Math.PI; }); await wait(400); await tap(a[0], a[1]); await wait(900); await shot('aiming'); await tap(a[0], a[1]); await wait(400); } }
     // the rounds: a Mail Run and a quick draw
     await tab.evaluate(() => __drover.game.go('stage', { mode: 'mail', session: false })); await tab.waitForFunction(() => __drover.stage.phase === 'play', null, { timeout: 30000 }).catch(() => {}); await wait(800); await shot('mail');
     await tab.evaluate(() => __drover.game.go('stage', { mode: 'moment', session: false, moment: 'quick-draw', region: 'showdown' })); await tab.waitForFunction(() => __drover.stage.phase === 'play', null, { timeout: 30000 }).catch(() => {}); await wait(800); await shot('quickdraw');

@@ -3,7 +3,7 @@
 //   node build/verify.mjs            all stages
 //   node build/verify.mjs --quick    the cheap stages, and one two-player harness run per edition
 //   node build/verify.mjs --only a,b only those stages (for working on one)
-// A stage that cannot run prints [SKIP] with its reason; only "VERIFY: ALL PASS (11/11)" counts.
+// A stage that cannot run prints [SKIP] with its reason; only "VERIFY: ALL PASS (12/12)" counts.
 import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const quick = argv.includes('--quick');
 const onlyAt = argv.indexOf('--only'), only = onlyAt >= 0 ? argv[onlyAt + 1].split(',') : null;
-const STAGES = ['unit', 'systems', 'story', 'modes', 'perf', 'lines', 'shapes', 'ip', 'catalogue', 'sessions', 'covers'];
+const STAGES = ['unit', 'systems', 'story', 'modes', 'perf', 'lines', 'shapes', 'touch', 'ip', 'catalogue', 'sessions', 'covers'];
 
 /** run a node script, streaming nothing; returns { code, out } */
 export function run(cmd, args, opts = {}) {

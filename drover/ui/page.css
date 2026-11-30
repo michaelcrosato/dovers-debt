@@ -144,10 +144,54 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-menu button { min-height: 40px; padding: 7px 14px }
   .dd-foot { margin-top: 10px }
 }
-/* a touch screen (ui/touch.js, ui/hud.js touchFit): the prompts are buttons a thumb's height, above the touch buttons
-   (on its side) or beside them (upright); a weapon on the wheel is tapped */
-.dd-hud.touch .dd-prompt { pointer-events: auto; min-height: 44px; display: flex; align-items: center; white-space: normal; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-color: rgba(255,217,138,.55) }
-.dd-hud.touch .dd-prompt.on { background: rgba(255,255,255,.28) }
-.dd-hud.touch.tall .dd-prompts { left: auto; transform: none; flex-direction: column; align-items: flex-end }
-.dd-wedge { pointer-events: auto; min-height: 44px; cursor: pointer }
 @media (pointer: coarse) { .dd-menu button { min-height: 44px } }   /* (the title's entries a thumb's height on a phone, held either way) */
+/* ---- a touch screen (TOUCH-PLAN.md; ui/touch.js, ui/hud.js touchLayout): every rule under body.dd-touch or #dd-touch, so
+   a desktop's, a TV's and a pad's HUD stand as they always have ---- */
+#dd-touch { position: absolute; inset: 0; z-index: 9; pointer-events: none; touch-action: none; -webkit-user-select: none; user-select: none }
+#dd-touch[hidden], #dd-touch [hidden] { display: none !important }
+#dd-touch .dd-tbox { position: absolute; inset: 0; pointer-events: none }
+#dd-touch .dd-tb { position: absolute; pointer-events: auto; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(241,230,207,.5); background: rgba(22,15,10,.58); color: #f4ead6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; margin: 0; touch-action: none; -webkit-tap-highlight-color: transparent; font: 700 11px system-ui, -apple-system, sans-serif; letter-spacing: .03em; transition: transform .06s, background .1s; cursor: pointer }
+#dd-touch .dd-tb svg { width: 46%; height: 46%; flex: none }
+#dd-touch .dd-tb.sm { letter-spacing: 0 } #dd-touch .dd-tb.sm svg { width: 42%; height: 42% }
+#dd-touch .dd-tb span { max-width: 88%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; text-shadow: 0 1px 2px #000 }
+#dd-touch .dd-tb.on { background: rgba(255,255,255,.34); border-color: #fff; transform: scale(.94) }
+#dd-touch .dd-tb.lit { background: rgba(181,118,42,.88); border-color: #ffd98a }
+#dd-touch .dd-tb[data-slot=F] { background: rgba(120,36,22,.66); border-color: rgba(255,206,170,.75) }
+#dd-touch .dd-tb[data-slot=F].on { background: rgba(255,150,120,.5) }
+#dd-touch .dd-pills { position: absolute; display: flex; flex-direction: column-reverse; gap: 8px; pointer-events: none }
+#dd-touch .dd-pill { pointer-events: auto; position: relative; overflow: hidden; box-sizing: border-box; min-height: 46px; max-width: 100%; display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 24px; border: 1px solid rgba(255,217,138,.6); background: rgba(22,15,10,.82); color: #f1e6cf; font: 600 15px system-ui, -apple-system, sans-serif; line-height: 1.2; text-align: start; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer }
+#dd-touch .dd-pill.main { min-height: 54px; font-size: 16px; background: rgba(66,42,20,.9); border-color: #e8b46a }
+#dd-touch .dd-pill kbd { flex: none; font: 700 11px system-ui, sans-serif; border: 1px solid #e8b46a; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: #ffd98a }
+#dd-touch .dd-pill.on { background: rgba(255,255,255,.3) }
+#dd-touch .dd-pill i { position: absolute; left: 0; bottom: 0; height: 4px; background: #e8b46a }
+body.dd-touch .dd-hud .dd-prompts { display: none }
+body.dd-touch .dd-hud .dd-tl { max-width: min(42%, 420px); min-height: 44px; box-sizing: border-box; pointer-events: auto; cursor: pointer }
+body.dd-touch .dd-hud .dd-tl .obj { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(15px * var(--ts)) }
+body.dd-touch .dd-hud .dd-tr { padding: 3px 9px 4px }
+body.dd-touch .dd-hud .dd-tr .big { font-size: calc(16px * var(--ts)) }
+body.dd-touch .dd-hud .dd-tr .sub { font-size: calc(12px * var(--ts)) }
+body.dd-touch .dd-hud .dd-bl { gap: 6px; align-items: flex-start }
+body.dd-touch .dd-hud .dd-radar { width: 72px; height: 72px; pointer-events: auto; cursor: pointer }
+body.dd-touch .dd-hud .dd-rings { transform: scale(.8); transform-origin: top left }
+body.dd-touch .dd-hud .dd-say { font-size: calc(14px * var(--ts)); pointer-events: auto; touch-action: none }
+body.dd-touch .dd-hud .dd-tnote { position: absolute; padding: 5px 12px; border-radius: 6px; background: rgba(16,11,7,.7); color: #f1e6cf; font-size: calc(14px * var(--ts)); text-align: center; text-shadow: 0 1px 2px #000; pointer-events: auto; touch-action: none }
+body.dd-touch .dd-hud .dd-saved { top: 60px; right: 14px; bottom: auto }
+body.dd-touch .dd-focustag { font-size: 12px }
+@media (orientation: portrait) {
+  body.dd-touch .dd-hud .dd-tl { max-width: none }
+  body.dd-touch .dd-hud .dd-tr { right: 14px; text-align: end }
+  body.dd-touch .dd-hud .dd-radar { width: 64px; height: 64px }
+  body.dd-touch .dd-hud .dd-bl { flex-direction: row-reverse }
+  body.dd-touch .dd-hud .dd-rings { transform-origin: top right }
+}
+.dd-tnote:empty { display: none }
+body.dd-touch .dd-wheel { pointer-events: auto; touch-action: none }
+body.dd-touch .dd-panel { display: flex; flex-direction: column; overflow: hidden; touch-action: pan-y }   /* (its rows scroll under a finger, the hints stay below them; a flick sideways is the panel's own: it closes it) */
+body.dd-touch .dd-panel-cols { flex: 1 1 auto; min-height: 0; overflow-y: auto; touch-action: pan-y }
+body.dd-touch .dd-panel-foot { position: static; flex: none; margin: 8px 0 0; padding: 0 }
+body.dd-touch .dd-results .act { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #8a6a40; border-radius: 22px; background: rgba(181,118,42,.18); pointer-events: auto }
+body.dd-touch .dd-panel-row { min-height: 44px; box-sizing: border-box; align-items: center; padding: 6px 10px }
+body.dd-touch .dd-panel-foot { gap: 10px }
+body.dd-touch .dd-panel-foot .act { min-height: 44px; min-width: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid rgba(232,196,138,.55); border-radius: 22px; background: rgba(66,42,20,.6) }
+body.dd-touch .dd-panel-foot .act kbd { display: none }
+body.dd-touch .dd-wedge { pointer-events: auto; min-height: 48px; min-width: 88px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; cursor: pointer }

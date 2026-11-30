@@ -10,9 +10,11 @@ export class Wheel {
   open(entries, cur) {
     this.el.hidden = false; this.entries = entries; this.acc = [0, 0]; this.tapped = false;
     this.sel = Math.max(0, entries.findIndex(e => e.id === cur));
-    this.el.replaceChildren(...entries.map((e, i) => { const a = (i / entries.length) * Math.PI * 2 - Math.PI / 2, d = el('div', 'dd-wedge'); d.style.left = (50 + Math.cos(a) * 36) + '%'; d.style.top = (50 + Math.sin(a) * 36) + '%'; setText(el('b', '', d), e.name); setText(el('small', '', d), e.sub || ''); d.addEventListener('click', () => { this.sel = i; this.mark(); this.tapped = true; }); return d; }));   // (a tap or a click on a weapon takes it: play/player.js)
+    this.el.replaceChildren(...entries.map((e, i) => { const a = (i / entries.length) * Math.PI * 2 - Math.PI / 2, d = el('div', 'dd-wedge'); d.style.left = (50 + Math.cos(a) * 36) + '%'; d.style.top = (50 + Math.sin(a) * 36) + '%'; setText(el('b', '', d), e.name); setText(el('small', '', d), e.sub || ''); let at = null; d.addEventListener('pointerdown', ev => { at = [ev.clientX, ev.clientY]; }); d.addEventListener('pointerup', ev => { if (at && Math.hypot(ev.clientX - at[0], ev.clientY - at[1]) < 12) { this.sel = i; this.mark(); this.tapped = true; } at = null; }); return d; }));   // (a tap or a click on a weapon takes it, as it lifts where it pressed: play/player.js)
     this.mark();
   }
+  /** by touch a flick across the open wheel takes the weapon that way (input.swipeOn: a finger's, never the mouse's) */
+  flicks(I) { if (this._fl) return; this._fl = true; I.swipeOn(this.el, dir => { if (!this.entries) return; this.point(null, { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[dir]); this.tapped = true; }); }
   /** point: a mouse move [dx, dy] or a stick [x, y] (pushed past a third) */
   point(mouse, stick) {
     if (!this.entries) return;

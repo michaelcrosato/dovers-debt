@@ -1,0 +1,82 @@
+{
+ "title": {
+  "tl": null,
+  "tr": null,
+  "bl": null,
+  "prompts": null,
+  "panel": null,
+  "menu": [
+   77,
+   206
+  ],
+  "touchLayer": false,
+  "touchClass": false,
+  "prompt": null
+ },
+ "start": {
+  "tl": [
+   14,
+   12
+  ],
+  "tr": [
+   1266,
+   64
+  ],
+  "bl": [
+   14,
+   706
+  ],
+  "prompts": null,
+  "panel": null,
+  "menu": null,
+  "touchLayer": false,
+  "touchClass": false,
+  "prompt": null
+ },
+ "horse": {
+  "tl": [
+   14,
+   12
+  ],
+  "tr": [
+   1266,
+   64
+  ],
+  "bl": [
+   14,
+   706
+  ],
+  "prompts": [
+   640,
+   704
+  ],
+  "panel": null,
+  "menu": null,
+  "touchLayer": false,
+  "touchClass": false,
+  "prompt": "E"
+ },
+ "satchel": {
+  "tl": [
+   14,
+   12
+  ],
+  "tr": [
+   1266,
+   64
+  ],
+  "bl": [
+   14,
+   706
+  ],
+  "prompts": null,
+  "panel": [
+   640,
+   360
+  ],
+  "menu": null,
+  "touchLayer": false,
+  "touchClass": false,
+  "prompt": null
+ }
+}

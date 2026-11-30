@@ -22,6 +22,8 @@ export default {
   },
   step(st, dt) {},
   onReliable(st, m) { if (m.t === 'rs' && st.me && m.id === st.me.id) { st.me.place(m.x, m.y); st.me.alive = true; } },
+  /** what a shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st, r) { return st.riders.filter(o => o !== r && o.alive && !o.left); },
   fire(st, r) {
     if (!r.alive) return; if (st.sfx) st.sfx('gun_revolver', r);
     const tgt = st.riders.filter(o => o !== r && o.alive && !o.left).map(o => ({ o, d: Math.hypot(o.x - r.x, o.y - r.y), a: Math.abs(((Math.atan2(o.y - r.y, o.x - r.x) - r.yaw + 9.42) % 6.283) - 3.14) })).filter(q => q.d < 45 * M && q.a < .4).sort((a, b) => a.d - b.d)[0];

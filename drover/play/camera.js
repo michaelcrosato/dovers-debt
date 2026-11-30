@@ -30,9 +30,12 @@ export class ChaseCam {
       if (this.base === undefined) this.base = this.yaw - this.orbit;
       this.yaw += angDiff(this.yaw, this.base + this.orbit) * Math.min(1, dt * 14);
     }
-    const sp = Math.min(1, r.speed / 200), K = this.k, A = this.aimK;
-    const dist = lerp(lerp(3.7, 6.0 * (1 + sp * .18), K), lerp(2.9, 5.0, K), A) * M;   // (in the saddle close enough that the horse's gait reads)
-    const narrow = Math.max(.25, Math.min(1, (o.aspect || 16 / 9) / (4 / 3)));   // (a phone held upright: over the shoulder is off the screen, so the view comes in behind her)
+    const sp = Math.min(1, r.speed / 200), K = this.k, A = this.aimK, asp = o.aspect || 16 / 9;
+    // upright (a phone held so, TOUCH-PLAN.md §4.6): the vertical field opens until the view across is near 48° (it was 33° on
+    // a phone), at most 88°, and the camera stands a little further back; on its side and on a desktop nothing changes
+    const fov0 = asp < 1 ? Math.max(this.fov, Math.min(88, 2 * Math.atan(Math.tan(24 * Math.PI / 180) / asp) * 180 / Math.PI)) : this.fov, back = asp < 1 ? 1.15 : 1;
+    const dist = lerp(lerp(3.7, 6.0 * (1 + sp * .18), K), lerp(2.9, 5.0, K), A) * M * back;   // (in the saddle close enough that the horse's gait reads)
+    const narrow = Math.max(.25, Math.min(1, asp / (4 / 3)));   // (a phone held upright: over the shoulder is off the screen, so the view comes in behind her)
     const height = lerp(lerp(1.75, 2.55, K), lerp(1.72, 3.1, K), A) * M, side = lerp(lerp(.62, .35, K), lerp(1.05, 1.35, K), A) * M * narrow;   // (aiming in the saddle further out to the right: the gun hand clear of her head)
     const cp = Math.cos(this.pitch), f = [Math.cos(this.yaw) * cp, Math.sin(this.yaw) * cp, Math.sin(this.pitch)], rt = [-Math.sin(this.yaw), Math.cos(this.yaw), 0];
     const pv = [r.x + rt[0] * side, r.y + rt[1] * side, r.z + height];
@@ -41,7 +44,7 @@ export class ChaseCam {
     let x = pv[0] - f[0] * d, y = pv[1] - f[1] * d, z = pv[2] - f[2] * d;
     const g = world.ground(x, y) + .9 * M; if (z < g) z = g;
     this.kickV = (this.kickV - 260 * this.kickX * dt) / (1 + 22 * dt + 260 * dt * dt); this.kickX += this.kickV * dt;
-    this.pose = { x, y, z, yaw: this.yaw, pitch: this.pitch - .04 + this.kickX, roll: 0, fov: lerp(this.fov + sp * 8 * K, 48, A), near: 1.2 };
+    this.pose = { x, y, z, yaw: this.yaw, pitch: this.pitch - .04 + this.kickX, roll: 0, fov: lerp(fov0 + sp * 8 * K, 48 * fov0 / this.fov, A), near: 1.2 };
     return this.pose;
   }
   /** the world direction of a stick push [x, y] (x right, y down the screen) seen from this camera */
