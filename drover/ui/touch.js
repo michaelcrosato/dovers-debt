@@ -61,11 +61,12 @@ export class TouchSurface {
     }
     // the pills: a column above the block, at the thumb's side, within its half (upright) or a third of the width; as wide
     // as the screen where they stand wholly above the stick's zone (a small phone upright: one line each, clear of the radar)
-    const zoneTop = up ? .5 * H : .45 * H, pw = Math.round(y0 - 10 <= zoneTop ? W - 2 * m - ins.l - ins.r : up ? W / 2 - m - 4 - side : Math.min(W * .36, 300));
-    Object.assign(this.pills.style, { width: pw + 'px', bottom: Math.round(H - y0 + 10) + 'px', left: left ? Math.round(ins.l + m) + 'px' : '', right: left ? '' : Math.round(ins.r + m) + 'px', alignItems: left ? 'flex-start' : 'flex-end' });
+    const zoneTop = up ? .5 * H : .45 * H, full = y0 - 10 <= zoneTop, small = up ? full : H < 380, pw = Math.round(full ? W - 2 * m - ins.l - ins.r : up ? W / 2 - m - 4 - side : Math.min(W * (small ? .4 : .36), 300));   // (small: the smallest phones, upright or on their side)
+    const pb = full ? Math.max(H - zoneTop, H - y0 + 6) : H - y0 + 10;   // (full width: their foot on the stick's line, as near the buttons as it allows)
+    Object.assign(this.pills.style, { width: pw + 'px', bottom: Math.round(pb) + 'px', left: left ? Math.round(ins.l + m) + 'px' : '', right: left ? '' : Math.round(ins.r + m) + 'px', alignItems: left ? 'flex-start' : 'flex-end' });
     this.root.style.opacity = clamp(+S.touchOpacity || .8, .3, 1);
-    this.root.classList.toggle('tall', up); this.root.classList.toggle('lefty', left);
-    this.L = { W, H, up, left, u, cluster: { x0, y0, x1, y1 }, pills: { w: pw, bottom: H - y0 + 10 } };
+    this.root.classList.toggle('tall', up); this.root.classList.toggle('lefty', left); this.root.classList.toggle('small', small);   // (small: compact pills, two to a row where they fit)
+    this.L = { W, H, up, left, small, u, cluster: { x0, y0, x1, y1 }, pills: { w: pw, bottom: pb } };
     return this.L;
   }
   /** each step (the Story's and a round's): s = { show: { action: true }, labels: { action: word } (an action with no
@@ -113,8 +114,10 @@ export class TouchSurface {
     });
     // a pill that would stand over the HUD (a short screen) gives way, the last first; the main one stays (P3: none moves)
     if (list.length > 1) {
-      const boxes = [...document.querySelectorAll('.dd-hud:not([hidden]) .dd-tr, .dd-hud:not([hidden]) .dd-bl, .dd-hud:not([hidden]) .dd-tl, .dd-hud:not([hidden]) .dd-say, .dd-hud:not([hidden]) .dd-tnote')].map(e => e.getBoundingClientRect()).filter(q => q.width > 0 && q.height > 0);
-      for (let i = list.length - 1; i >= 1; i--) { const el = this.pillEls[i], q = el.getBoundingClientRect(); if (boxes.some(b => q.left < b.right - 1 && q.right > b.left + 1 && q.top < b.bottom - 1 && q.bottom > b.top + 1)) { el.hidden = true; this.dropPill(el); } }
+      const boxes = [...document.querySelectorAll('.dd-hud:not([hidden]) .dd-tr, .dd-hud:not([hidden]) .dd-bl, .dd-hud:not([hidden]) .dd-tl, .dd-hud:not([hidden]) .dd-say, .dd-hud:not([hidden]) .dd-tnote')].filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect()).filter(q => q.width > 0 && q.height > 0);   // (a note waiting for room is no box)
+      const c = this.game._corner; if (c && c.isConnected && c.style.display !== 'none') { const q = c.getBoundingClientRect(); if (q.width) boxes.push(q); }   // (the menu's corner: a pill climbing to it on its side gives way too)
+      const hits = el => { const q = el.getBoundingClientRect(); return boxes.some(b => q.left < b.right - 1 && q.right > b.left + 1 && q.top < b.bottom - 1 && q.bottom > b.top + 1); }, rest = this.pillEls.slice(1, list.length);
+      for (let i = list.length - 1; i >= 1 && rest.some(e => !e.hidden && hits(e)); i--) { const el = this.pillEls[i]; if (!el.hidden) { el.hidden = true; this.dropPill(el); } }   // (measured again after each: the others close up)
     }
   }
   makePill() {
@@ -171,7 +174,7 @@ export function storyTouch(p, S, ui) {
   const verbs = (p.ctl.touchVerbs || []).map(v => ({ id: 'v' + v.talk.verb, text: T(v.line, v.vals), fn: () => { p.ctl.touchTalk = v.talk; } }));   // (someone close in front, or tapped)
   if (p.ctl.tapTarget && p.ctl.tapTarget.who === p.ctl.touchWho) pills.unshift(...verbs); else pills.push(...verbs);   // (one tapped is what the player asked for: their verbs first)
   s.onCancel = act => { if (act === 'use') { p.ctl.holdT = 0; p.ctl.calmT = 0; } };   // (a hold's finger strayed: nothing done)
-  if (play && !riding && h && h.alive !== false && hd < 3.2 * M && !p.ctl.focus && !p.ctl.focusP) pills.push({ id: 'care', text: T('touch.care'), fn: () => { p.ctl.careOpen = true; } });   // (Juniper's own verbs, a tap away)
+  if (play && !riding && h && h.alive !== false && hd < 3.2 * M && !p.ctl.focus && !p.ctl.focusP) pills.splice(1, 0, { id: 'care', text: T('touch.care'), fn: () => { p.ctl.careOpen = true; } });   // (Juniper's own verbs, a tap away: beside her Mount, the main pill, where a small phone has room for it)
   s.frame(ui || !alive ? null : {
     show: { fire: play, aim: play, jump: play, sprint: play, wheel: !ui && alive && A.carried().length > 1, reload: play && out && short, melee: play && !out && !riding && gun, hush: ys === 'hush', camera: ys === 'camera', sign: ys === 'sign', whistle: play && !riding && !!h && h.alive !== false && hd >= 3.2 * M },
     labels: { sprint: riding ? caps('touch.spur') : null, mvUp: stick, mvDown: stick, mvLeft: stick, mvRight: stick, verb: caps(f && f === h ? 'prompt.brush' : 'prompt.antagonize') },

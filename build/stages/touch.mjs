@@ -1,5 +1,5 @@
 // touch: the game on phones, by touch (TOUCH-PLAN.md §7). Four phones (320 x 568, 375 x 667, 390 x 844, 412 x 915), each
-// upright and on its side, real touches through CDP. In every state the layout's invariants (I1-I6); the flows F1-F14,
+// upright and on its side, real touches through CDP. In every state the layout's invariants (I1-I7); the flows F1-F14,
 // each with its outcome; and touch is an add-on (A2: the desktop HUD's places as the baseline recorded before the touch
 // work, no touch layer without touch; A3: with the keys the prompts come back, in the keys' words).
 //   (verify)                          on package/, every phone both ways (--quick: 390 x 844 both ways)
@@ -36,10 +36,13 @@ function measure() {
   for (const e of inter) for (const h of hud) if (!h.contains(e) && !e.contains(h) && ov(V(e), R(h))) overlaps.push(nm(e) + ' x ' + String(h.className).split(' ')[0]);
   for (let i = 0; i < hud.length; i++) for (let j = i + 1; j < hud.length; j++) if (!hud[i].contains(hud[j]) && !hud[j].contains(hud[i]) && ov(R(hud[i]), R(hud[j]))) overlaps.push(String(hud[i].className).split(' ')[0] + ' x ' + String(hud[j].className).split(' ')[0]);
   for (const h of hud) { const r = R(h); if (r.x0 < -1 || r.y0 < -1 || r.x1 > W + 1 || r.y1 > H + 1) outside.push(String(h.className).split(' ')[0]); }
+  for (const h of hud) if (play && /dd-say|dd-tnote/.test(h.className) && getComputedStyle(h).pointerEvents !== 'none' && zone(R(h))) inZone.push(String(h.className).split(' ')[0]);   // (words a flick takes away take a touch: not where the stick's thumb rests)
+  // I7: the objective whole (not cut short by its line limit) and in view, in play
+  const ob = document.querySelector('.dd-hud:not([hidden]) .dd-tl .obj'), objective = !play || !ob || !ob.textContent.trim() ? 'n/a' : !vis(ob) ? 'hidden' : ob.scrollHeight > ob.clientHeight + 1 ? 'cut short' : 'whole';
   const core = {}; for (const a of ['fire', 'aim', 'jump', 'sprint', 'wheel']) { const e = document.querySelector(`#dd-touch [data-act=${a}]`) || document.querySelector(`[data-sys=touch] button[data-act=${a}]`); if (e && vis(e)) core[a] = R(e); }
   const w = g.sceneName === 'stage' ? __drover.stage.world : __drover.story.world, pose = w && w.camera && w.camera.fixed;
   const hfov = pose && pose.fov ? Math.round(2 * Math.atan(Math.tan(pose.fov * Math.PI / 360) * W / H) * 180 / Math.PI) : null, vfov = pose && pose.fov ? Math.round(pose.fov) : null;
-  return { vfov, W, H, up, play, small, overlaps: [...new Set(overlaps)], outside, inZone, core, hfov, n: inter.length, acts: inter.map(nm) };
+  return { vfov, W, H, up, play, small, overlaps: [...new Set(overlaps)], outside, inZone, objective, core, hfov, n: inter.length, acts: inter.map(nm) };
 }
 
 /* ---- the desktop HUD's places (A2): anchored edges, so text that grows (the clock) moves nothing it shouldn't ---- */
@@ -99,6 +102,7 @@ async function stage({ ROOT, quick, phones: only, dev }) {
         if (m.small.length) bad.push(`I1 ${state}: under 44 px: ${m.small.slice(0, 4).join('; ')}`);
         if (m.overlaps.length || m.outside.length) bad.push(`I2 ${state}: ${m.overlaps.slice(0, 4).join('; ')}${m.outside.length ? ' outside: ' + m.outside.slice(0, 3).join('; ') : ''}`);
         if (m.inZone.length) bad.push(`I3 ${state}: in the stick's zone: ${m.inZone.slice(0, 4).join('; ')}`);
+        if (m.objective === 'hidden' || m.objective === 'cut short') bad.push(`I7 ${state}: the objective ${m.objective}`);
         return m; };
       const stick = async (dx, dy, ms, id = 1, x0 = vp.width * .2, y0 = vp.height * .78) => { await touch('touchStart', [[x0, y0, id]]); for (let k = 1; k <= 6; k++) { await touch('touchMove', [[x0 + dx * k / 6, y0 + dy * k / 6, id]]); await wait(25); } await wait(ms); return async () => touch('touchEnd', [[x0 + dx, y0 + dy, id]]); };
       let fx = upright ? vp.width * .75 : vp.width * .7, fy = upright ? vp.height * .3 : vp.height * .35;   // (a place on the look side clear of the buttons and the HUD: lookAt finds one)
@@ -218,12 +222,12 @@ async function stage({ ROOT, quick, phones: only, dev }) {
       if (errors.length) bad.push('I6 ' + errors.slice(0, 2).join(' | '));
       await tab.screenshot({ path: path.join(out, `phone-${tag}.png`) }).catch(() => {});
       const hf = seen.start && seen.start.hfov;
-      echo.push(`${tag}${upright ? ' upright' : ' on its side'}: ${bad.length ? 'FAIL ' + [...new Set(bad)].slice(0, 12).join(' | ') : `PASS (I1-I6 in ${Object.keys(seen).filter(k => seen[k] && seen[k].W).length} states; the view ${hf}° across; ${[seen.F2, seen.F5, seen.F13].filter(Boolean).join('; ')})`}`);
+      echo.push(`${tag}${upright ? ' upright' : ' on its side'}: ${bad.length ? 'FAIL ' + [...new Set(bad)].slice(0, 12).join(' | ') : `PASS (I1-I7 in ${Object.keys(seen).filter(k => seen[k] && seen[k].W).length} states; the view ${hf}° across; ${[seen.F2, seen.F5, seen.F13].filter(Boolean).join('; ')})`}`);
       if (bad.length) fails.push(tag);
       await ctx.close();
     }
   });
-  return { status: fails.length ? 'FAIL' : 'PASS', detail: `${phones.length * 2} phone cases (${phones.map(p => p.join('x')).join(', ')}, upright and on its side), real touches: ${fails.length ? fails.length + ' failing' : 'I1-I6 in every state, F1-F14, A2 and A3'}`, echo };
+  return { status: fails.length ? 'FAIL' : 'PASS', detail: `${phones.length * 2} phone cases (${phones.map(p => p.join('x')).join(', ')}, upright and on its side), real touches: ${fails.length ? fails.length + ' failing' : 'I1-I7 in every state, F1-F14, A2 and A3'}`, echo };
 }
 export default stage;
 

@@ -207,7 +207,7 @@ export function makeStory(game, ctx) {
         // the everyday actions play out on the body (actors/human.js HANDS): a search while the button is held, then the rest
         if (c.holding && !r.riding && (c.holding.verb === 'loot' || c.holding.verb === 'tie' || c.holding.verb === 'skin')) { r.act2 = c.holding.verb === 'skin' ? 'skin' : 'loot'; r.act2T = .3 + c.holding.t % .55; const T0 = c.holding.target; if (T0) r.yaw = Math.atan2(T0.y - r.y, T0.x - r.x); }
         else if (ACT_LEN[r.act2]) { r.act2T += dt; if (r.act2T > ACT_LEN[r.act2]) r.act2 = null; }
-        p.noteT = Math.max(0, (p.noteT || 0) - dt);
+        if (!p.hud.noteWaits) p.noteT = Math.max(0, (p.noteT || 0) - dt);   // (by touch on the smallest phones a note can wait for room: its seconds wait with it)
         r.reserves.tick(dt, dt / 50);
         if (!r.alive && !p.deadT) p.deadT = 3.2; if (p.deadT && (p.deadT -= dt) <= 0) { p.deadT = 0; if (i === 0) S.retry(); else r.revive(); }   // (Jo: back to the checkpoint; Wes gets up)
         if (i === 0) storyTouch(p, S, ui || !!(S.trade.panel || S.camp.panel || S.mapPanel || S.journal || (S.chapter && S.chapter.panel)));   // (the buttons that do something now; none over a panel)

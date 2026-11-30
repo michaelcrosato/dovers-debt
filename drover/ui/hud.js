@@ -68,39 +68,47 @@ export class Hud {
     const props = ['top', 'left', 'right', 'bottom', 'maxWidth', 'transform'], set = (e, o) => { if (!e) return; for (const k of props) { const v = o[k] === undefined ? '' : typeof o[k] === 'number' ? Math.round(o[k]) + 'px' : o[k]; if (e.style[k] !== v) e.style[k] = v; } };
     const els = [this.tl, this.tr, this.bl, this.sub2, this.toastEl];
     const vis = (e, show) => { if (e && e.style.visibility !== (show ? '' : 'hidden')) e.style.visibility = show ? '' : 'hidden'; };
-    if (!on || this.el.hidden) { if (this._laid) { this._laid = false; for (const e of els) { set(e, {}); vis(e, true); } } return; }
+    const pe = (e, take) => { if (e && e.style.pointerEvents !== (take ? '' : 'none')) e.style.pointerEvents = take ? '' : 'none'; };
+    if (!on || this.el.hidden) { this.noteWaits = false; if (this._laid) { this._laid = false; this.el.classList.remove('small'); for (const e of els) if (e) { set(e, {}); vis(e, true); pe(e, true); e.classList.remove('joined'); } } return; }
     this._laid = true;
     // the weapon wheel open: the words said and the note wait under it (on its side they stand where its top weapon is)
-    const wheel = !!this.el.querySelector(':scope > .dd-wheel:not([hidden])'); vis(this.sub2, !wheel); vis(this.toastEl, !wheel);
+    const wheel = !!this.el.querySelector(':scope > .dd-wheel:not([hidden])'); vis(this.sub2, !wheel);
     const B = this.el.getBoundingClientRect(), W = B.width, H = B.height, up = H > W, left = !!(L && L.left), m = 14;
+    this.el.classList.toggle('small', !!(L && L.small));   // (the smallest phones, either way: a compact radar block, ui/page.css)
+    vis(this.tl, true);
     const R = e => { if (!e || e.hidden || !e.offsetParent) return null; const q = e.getBoundingClientRect(); return { x0: q.left - B.left, y0: q.top - B.top, x1: q.right - B.left, y1: q.bottom - B.top, w: q.width, h: q.height }; };
     const ca = this.game.cornerArea && this.game.cornerArea(), cw = ca ? Math.max(52, W - ca.x0 * W / (this.game.W || W)) : 52;   // (the corner's buttons: the menu, and full screen when it shows)
     set(this.tl, up ? { right: cw + 8 } : {});
     const tl = R(this.tl) || { y1: 8, x1: m };
+    let x0, x1, top;   // (where the words said and a note stand)
     if (up) {   // (the money at the right under the objective, the radar at the left: a drawn gun's rounds lengthen the money's box, never the radar's place)
       set(this.bl, { top: tl.y1 + 6, left: m, right: 'auto', bottom: 'auto' });
       const bl0 = R(this.bl) || { x1: m };
       set(this.tr, { top: tl.y1 + 6, right: m, left: 'auto', maxWidth: Math.max(120, W - m - bl0.x1 - 10) });   // (beside the radar, wrapping in the room it leaves)
-      const tr = R(this.tr) || { y1: tl.y1 }, bl = R(this.bl) || { y1: tl.y1 }, top = Math.max(tl.y1, tr.y1, bl.y1) + 8;
-      set(this.sub2, { top, left: m, right: m, bottom: 'auto', transform: 'none' });
-      const sy = R(this.sub2);
-      set(this.toastEl, { top: sy ? sy.y1 + 6 : top, left: m, right: m, bottom: 'auto', transform: 'none' });
-      // no room for the note between the band and the main pill (the smallest phones, someone speaking): it stands in the
-      // objective's place for its seconds, and the objective comes back after
-      const mp = document.querySelector('#dd-touch .dd-pill.main:not([hidden])'), mq = mp && mp.getBoundingClientRect(), t = R(this.toastEl);
-      const high = !!(t && mq && mq.width && t.y1 > mq.top - B.top - 6);
-      if (high) set(this.toastEl, { top: tl.y0 === undefined ? 8 : tl.y0, left: m, right: cw + 8, bottom: 'auto', transform: 'none' });
-      vis(this.tl, !high);
-    } else {
-      vis(this.tl, true);
+      const tr = R(this.tr) || { y1: tl.y1 }, bl = R(this.bl) || { y1: tl.y1 };
+      x0 = m; x1 = W - m; top = Math.max(tl.y1, tr.y1, bl.y1) + 8;
+    } else {   // (the objective and the radar under it at the left, the money at the right; the words said between the radar and the pills)
       set(this.tr, { top: 8, right: cw + 8, left: 'auto' });
-      set(this.bl, left ? { top: 66, right: m, left: 'auto', bottom: 'auto' } : { top: 66, left: m, right: 'auto', bottom: 'auto' });
+      const bt = Math.max(66, tl.y1 + 6);   // (under the objective: its third line on the smallest phones moves it down, still in the top 45%)
+      set(this.bl, left ? { top: bt, right: m, left: 'auto', bottom: 'auto' } : { top: bt, left: m, right: 'auto', bottom: 'auto' });
       const bl = R(this.bl) || { x1: m, x0: W - m }, pw = L ? L.pills.w : 0;
-      const x0 = left ? m + pw + 12 : bl.x1 + 12, x1 = left ? bl.x0 - 12 : W - m - pw - 12, top = Math.max(66, tl.y1 + 8);
-      set(this.sub2, { top, left: (x0 + x1) / 2, transform: 'translateX(-50%)', maxWidth: Math.max(140, x1 - x0), bottom: 'auto', right: 'auto' });
-      const sy = R(this.sub2);
-      set(this.toastEl, { top: sy ? sy.y1 + 6 : top, left: (x0 + x1) / 2, transform: 'translateX(-50%)', maxWidth: Math.max(140, x1 - x0), bottom: 'auto', right: 'auto' });
+      x0 = left ? m + pw + 12 : bl.x1 + 12; x1 = left ? bl.x0 - 12 : W - m - pw - 12; top = Math.max(66, tl.y1 + 8);
     }
+    // the words said, and a note under them as one box with them, or in their place; on its side a box alone keeps to its words' width
+    const note = !!(this.toastEl && !this.toastEl.hidden && this.toastEl.textContent), join = note && !!this.sub2 && !this.sub2.hidden;
+    const span = o => up || join ? { left: x0, right: W - x1, transform: 'none', maxWidth: 'none', bottom: 'auto', ...o } : { left: (x0 + x1) / 2, right: 'auto', transform: 'translateX(-50%)', maxWidth: Math.max(140, x1 - x0), bottom: 'auto', ...o };
+    set(this.sub2, span({ top }));
+    const sy = R(this.sub2);
+    set(this.toastEl, span({ top: sy ? sy.y1 + (join ? 0 : 6) : top }));
+    // a note with no room waits, its seconds with it (the scene reads noteWaits), and shows when the words said go: no room
+    // is over the main pill, or in the stick's half, where a resting thumb would flick it (the smallest phones, someone speaking)
+    const zone = up ? .5 * H : .45 * H, inZone = r => !!r && r.y1 > zone + 1 && (left ? r.x1 > W / 2 + 1 : r.x0 < W / 2 - 1);
+    const mp = document.querySelector('#dd-touch .dd-pill.main:not([hidden])'), mq = mp && mp.getBoundingClientRect(), t = R(this.toastEl);
+    const over = !!(t && mq && mq.width && t.x0 < mq.right - B.left && t.x1 > mq.left - B.left && t.y1 > mq.top - B.top - 6);   // (above the main pill and too low for it)
+    const wait = note && !!t && (over || inZone(t));
+    for (const e of [this.sub2, this.toastEl]) if (e) e.classList.toggle('joined', join && !wait);
+    pe(this.sub2, !inZone(sy));   // (words said long enough to reach the stick's half let the thumb through there; they go with their time)
+    this.noteWaits = wait && !wheel; vis(this.toastEl, !wheel && !wait);
   }
   /** the horse's own rings beside the rider's (health and wind) and its bond level, or none */
   horse(h) {

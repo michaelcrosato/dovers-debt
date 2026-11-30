@@ -1685,7 +1685,30 @@ body.dd-touch .dd-focustag { font-size: 12px }
   body.dd-touch .dd-hud .dd-tl { max-width: none }
   body.dd-touch .dd-hud .dd-tr { right: 14px; text-align: end; white-space: normal }
   body.dd-touch .dd-hud .dd-radar { width: 64px; height: 64px }
+  body.dd-touch .dd-hud .dd-tl .obj { -webkit-line-clamp: 4 }   /* (upright the objective has the room: four lines hold the longest whole) */
 }
+/* the words said and a note under them, one box */
+body.dd-touch .dd-hud .dd-say.joined { border-bottom-left-radius: 0; border-bottom-right-radius: 0 }
+body.dd-touch .dd-hud .dd-tnote.joined { border-top-left-radius: 0; border-top-right-radius: 0; background: rgba(16,11,7,.66); padding-top: 0 }
+/* the smallest phones upright (320 x 568, the buttons up to the middle): the radar block no taller than the money beside
+   it (its rings sized, not scaled: a scaled box keeps its room), the objective a size smaller, pills two to a row */
+body.dd-touch .dd-hud.small .dd-radar { width: 56px; height: 56px }
+body.dd-touch .dd-hud.small .dd-bl { gap: 4px }
+body.dd-touch .dd-hud.small .dd-rings { transform: none; gap: 1px }
+body.dd-touch .dd-hud.small .dd-ring { width: 18px; height: 18px; font-size: 8px } body.dd-touch .dd-hud.small .dd-ring b { width: 14px; height: 14px }
+body.dd-touch .dd-hud.small .dd-ring.small { width: 16px; height: 16px } body.dd-touch .dd-hud.small .dd-ring.small b { width: 12px; height: 12px }
+body.dd-touch .dd-hud.small .dd-bond { font-size: 9px; line-height: 1.1 }
+body.dd-touch .dd-hud.small .dd-tl .obj { font-size: calc(14px * var(--ts)) }
+body.dd-touch .dd-hud.small .dd-tr .big { font-size: calc(15px * var(--ts)) }
+body.dd-touch .dd-hud.small .dd-tr .sub { font-size: calc(11.5px * var(--ts)); text-wrap: balance }
+#dd-touch.small .dd-pills { gap: 5px 6px }
+#dd-touch.small .dd-pill { min-height: 44px; max-width: 70%; padding: 4px 13px; font-size: 14px }   /* (a long one in two lines leaves room beside it) */
+#dd-touch.small .dd-pill.main { min-height: 48px; font-size: 15px }
+#dd-touch.small .dd-pill kbd { display: none }   /* (the pill is the action: its key chip's room goes to its words) */
+@media (orientation: landscape) {   /* (on its side the third line moves the radar down, still clear of the stick's half; the objective has half the width, the money wraps in the rest) */
+  body.dd-touch .dd-hud.small .dd-tl { max-width: 50% } body.dd-touch .dd-hud.small .dd-tl .obj { -webkit-line-clamp: 3 }
+  body.dd-touch .dd-hud.small .dd-tr { max-width: 36%; white-space: normal }
+}   /* (on its side the third line moves the radar down, still clear of the stick's half) */
 .dd-tnote:empty { display: none }
 body.dd-touch .dd-wheel { pointer-events: auto; touch-action: none }
 body.dd-touch .dd-panel { display: flex; flex-direction: column; overflow: hidden; touch-action: pan-y }   /* (its rows scroll under a finger, the hints stay below them; a flick sideways is the panel's own: it closes it) */

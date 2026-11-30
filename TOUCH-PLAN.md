@@ -1,6 +1,7 @@
 # TOUCH-PLAN: touch controls done right (Drover's Debt 0.96.0)
 
-**Done in 0.96.0** (`PROGRESS.md` decision 119): §10 says what was built and how it measures.
+**Done in 0.96.0** (`PROGRESS.md` decision 119), the smallest phones finished in 0.96.1 (decision 120): §10 says what
+was built and how it measures.
 
 The plan to bring Drover's Debt up to the brief below on phones. 0.95.0 (decision 118) made the game playable by
 touch on top of the engine's stock touch buttons. This plan rebuilds that layer from the ground up. It keeps the
@@ -324,6 +325,7 @@ saddle, aiming, Hush, the wheel, satchel, map, journal, a subtitle with a note, 
 - **I5.** Upright, the horizontal field of view on foot is at least 45°. On its side the camera is as before (62° up and
   down).
 - **I6.** No console errors.
+- **I7.** The objective shows whole, never cut short by its line limit nor covered (added in 0.96.1).
 
 **Flows, each with its outcome asserted:**
 - **F1.** The title by a tap.
@@ -415,11 +417,15 @@ What was built, where it departs from §4, and how it measures. `PROGRESS.md` de
 
 **Pills** (§4.2, departing in their shape):
 - A row that wraps from the corner upward (the main pill nearest the thumb), at most four, above the cluster and in
-  its half. Where they stand wholly above the stick's zone (a small phone upright) they may use the full width.
+  its half. Where they stand wholly above the stick's zone (a small phone upright) they may use the full width, their
+  foot on the stick's line.
+- On the smallest phones (upright where the buttons reach the middle, on their side under 380 px tall) they are
+  compact: 44 px (the main 48), their key chip dropped, at most 70% of the row, so two share a row; Juniper's Care
+  stands next to her Mount (0.96.1).
 - A pill acts as the finger lifts; a hold pill (searching, calming) presses on touch and fills; a finger that strays
   more than 12 px cancels.
-- A pill that would stand over a HUD box hides, the last first. The main pill never hides; the HUD gives way to it
-  (below).
+- A pill that would stand over a HUD box or the menu's corner hides, the last first, the rest measured again after
+  each (they close up). The main pill never hides; the HUD gives way to it (below).
 
 **The HUD on touch** (§4.7, departing upright):
 - On its side: the objective top-left with the radar and rings under it, money top-right beside the menu, subtitles
@@ -427,8 +433,12 @@ What was built, where it departs from §4, and how it measures. `PROGRESS.md` de
 - Upright: the objective in the top row with the menu; the radar and rings under it **at the left** (not the right:
   at 320 px the right column is the pills' and the cluster's); the money beside the radar, wrapping in what room is
   left; subtitles, then notes, full width under them.
-- On the smallest phones, with someone speaking and a pill showing, a note has no room under the band: it stands in
-  the objective's place for its seconds, and the objective comes back after.
+- A note stands under the words said as one box with them, or in their place. Where it has no room, over the main
+  pill or in the stick's half, it waits with its seconds and shows when the words said go (0.96.1; 0.96.0 put it in
+  the objective's place). Words said long enough to reach the stick's half let the thumb through there.
+- The objective takes four lines upright and three on its side on the smallest phones, so the longest (113
+  characters) shows whole; the radar block there is compact (a 56 px radar, its rings sized rather than scaled, since
+  a scaled box keeps its room), and on its side the radar moves down under a third line, still above the stick's half.
 - A tap on the radar opens the map, on the objective the journal; both act on lift.
 
 **Contact, swipes, assists, multitouch:** as §4.2–§4.5. Close to someone is 3 m within 60° of Jo's facing; a tapped
@@ -456,5 +466,6 @@ is touch.
   side (words said and notes now wait under the wheel).
 
 **Left open:**
-- On the smallest phone upright, two pills fit above the cluster at once; a third waits (it hides, the last first).
+- On the smallest phone on its side (568 × 320) one row of pills fits under the money and the menu: two short ones
+  share it (Mount and Care), and a verb whose pair is too long waits (beside Hattie, Antagonize next to Greet).
 - Long panel rows clip at the panel's edge as they scroll, as on a desktop.
