@@ -52,7 +52,7 @@ export class Hud {
   touchWire(o) {
     if (this._wired) { this._wire = o; return; } this._wired = true; this._wire = o;
     const I = o.input, w = () => this._wire;
-    this.subtitle('', ''); this.noteText('');
+    if (!this.sub2) this.subtitle('', ''); if (!this.toastEl) this.noteText('');   // (the boxes a flick takes away, made if this frame has not: never emptied, the frame's words are in them)
     I.swipeOn(this.sub2, () => { if (w().say) w().say(); }); I.swipeOn(this.toastEl, () => { if (w().note) w().note(); });
     this.radar.dataset.tap = 'map'; this.tl.dataset.tap = 'journal';
     const tap = (e2, k) => { let at = null; e2.addEventListener('pointerdown', e => { at = e.pointerType === 'mouse' ? null : [e.clientX, e.clientY]; }); e2.addEventListener('pointerup', e => { if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) < 12 && document.body.classList.contains('dd-touch') && w()[k]) w()[k](); at = null; }); };

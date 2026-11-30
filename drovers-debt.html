@@ -61693,8 +61693,8 @@ var Hud = class {
     this._wired = true;
     this._wire = o4;
     const I4 = o4.input, w4 = () => this._wire;
-    this.subtitle("", "");
-    this.noteText("");
+    if (!this.sub2) this.subtitle("", "");
+    if (!this.toastEl) this.noteText("");
     I4.swipeOn(this.sub2, () => {
       if (w4().say) w4().say();
     });
