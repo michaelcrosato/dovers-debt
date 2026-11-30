@@ -1685,7 +1685,30 @@ body.dd-touch .dd-focustag { font-size: 12px }
   body.dd-touch .dd-hud .dd-tl { max-width: none }
   body.dd-touch .dd-hud .dd-tr { right: 14px; text-align: end; white-space: normal }
   body.dd-touch .dd-hud .dd-radar { width: 64px; height: 64px }
+  body.dd-touch .dd-hud .dd-tl .obj { -webkit-line-clamp: 4 }   /* (upright the objective has the room: four lines hold the longest whole) */
 }
+/* the words said and a note under them, one box */
+body.dd-touch .dd-hud .dd-say.joined { border-bottom-left-radius: 0; border-bottom-right-radius: 0 }
+body.dd-touch .dd-hud .dd-tnote.joined { border-top-left-radius: 0; border-top-right-radius: 0; background: rgba(16,11,7,.66); padding-top: 0 }
+/* the smallest phones upright (320 x 568, the buttons up to the middle): the radar block no taller than the money beside
+   it (its rings sized, not scaled: a scaled box keeps its room), the objective a size smaller, pills two to a row */
+body.dd-touch .dd-hud.small .dd-radar { width: 56px; height: 56px }
+body.dd-touch .dd-hud.small .dd-bl { gap: 4px }
+body.dd-touch .dd-hud.small .dd-rings { transform: none; gap: 1px }
+body.dd-touch .dd-hud.small .dd-ring { width: 18px; height: 18px; font-size: 8px } body.dd-touch .dd-hud.small .dd-ring b { width: 14px; height: 14px }
+body.dd-touch .dd-hud.small .dd-ring.small { width: 16px; height: 16px } body.dd-touch .dd-hud.small .dd-ring.small b { width: 12px; height: 12px }
+body.dd-touch .dd-hud.small .dd-bond { font-size: 9px; line-height: 1.1 }
+body.dd-touch .dd-hud.small .dd-tl .obj { font-size: calc(14px * var(--ts)) }
+body.dd-touch .dd-hud.small .dd-tr .big { font-size: calc(15px * var(--ts)) }
+body.dd-touch .dd-hud.small .dd-tr .sub { font-size: calc(11.5px * var(--ts)); text-wrap: balance }
+#dd-touch.small .dd-pills { gap: 5px 6px }
+#dd-touch.small .dd-pill { min-height: 44px; max-width: 70%; padding: 4px 13px; font-size: 14px }   /* (a long one in two lines leaves room beside it) */
+#dd-touch.small .dd-pill.main { min-height: 48px; font-size: 15px }
+#dd-touch.small .dd-pill kbd { display: none }   /* (the pill is the action: its key chip's room goes to its words) */
+@media (orientation: landscape) {   /* (on its side the third line moves the radar down, still clear of the stick's half; the objective has half the width, the money wraps in the rest) */
+  body.dd-touch .dd-hud.small .dd-tl { max-width: 50% } body.dd-touch .dd-hud.small .dd-tl .obj { -webkit-line-clamp: 3 }
+  body.dd-touch .dd-hud.small .dd-tr { max-width: 36%; white-space: normal }
+}   /* (on its side the third line moves the radar down, still clear of the stick's half) */
 .dd-tnote:empty { display: none }
 body.dd-touch .dd-wheel { pointer-events: auto; touch-action: none }
 body.dd-touch .dd-panel { display: flex; flex-direction: column; overflow: hidden; touch-action: pan-y }   /* (its rows scroll under a finger, the hints stay below them; a flick sideways is the panel's own: it closes it) */
@@ -56589,7 +56612,7 @@ var T5 = (id3, v4) => {
   const g4 = E5.current;
   return E5.t(g4 && g4.input && g4.input.lastDevice === "touch" && E5.lang.has(id3 + ".touch") ? id3 + ".touch" : id3, v4);
 };
-var VERSION = "0.96.0";
+var VERSION = "0.96.1";
 var MOVES = /* @__PURE__ */ new Set(["mvUp", "mvDown", "mvLeft", "mvRight"]);
 var engineControl = E5.lang.control.bind(E5.lang);
 var keysOf = null;
@@ -61240,12 +61263,14 @@ var TouchSurface = class {
       x1 = Math.max(x1, l4 + s4);
       y1 = Math.max(y1, t4 + s4);
     }
-    const zoneTop = up2 ? 0.5 * H6 : 0.45 * H6, pw2 = Math.round(y0 - 10 <= zoneTop ? W4 - 2 * m4 - ins.l - ins.r : up2 ? W4 / 2 - m4 - 4 - side : Math.min(W4 * 0.36, 300));
-    Object.assign(this.pills.style, { width: pw2 + "px", bottom: Math.round(H6 - y0 + 10) + "px", left: left ? Math.round(ins.l + m4) + "px" : "", right: left ? "" : Math.round(ins.r + m4) + "px", alignItems: left ? "flex-start" : "flex-end" });
+    const zoneTop = up2 ? 0.5 * H6 : 0.45 * H6, full = y0 - 10 <= zoneTop, small = up2 ? full : H6 < 380, pw2 = Math.round(full ? W4 - 2 * m4 - ins.l - ins.r : up2 ? W4 / 2 - m4 - 4 - side : Math.min(W4 * (small ? 0.4 : 0.36), 300));
+    const pb2 = full ? Math.max(H6 - zoneTop, H6 - y0 + 6) : H6 - y0 + 10;
+    Object.assign(this.pills.style, { width: pw2 + "px", bottom: Math.round(pb2) + "px", left: left ? Math.round(ins.l + m4) + "px" : "", right: left ? "" : Math.round(ins.r + m4) + "px", alignItems: left ? "flex-start" : "flex-end" });
     this.root.style.opacity = clamp6(+S4.touchOpacity || 0.8, 0.3, 1);
     this.root.classList.toggle("tall", up2);
     this.root.classList.toggle("lefty", left);
-    this.L = { W: W4, H: H6, up: up2, left, u: u4, cluster: { x0, y0, x1, y1 }, pills: { w: pw2, bottom: H6 - y0 + 10 } };
+    this.root.classList.toggle("small", small);
+    this.L = { W: W4, H: H6, up: up2, left, small, u: u4, cluster: { x0, y0, x1, y1 }, pills: { w: pw2, bottom: pb2 } };
     return this.L;
   }
   /** each step (the Story's and a round's): s = { show: { action: true }, labels: { action: word } (an action with no
@@ -61350,10 +61375,19 @@ var TouchSurface = class {
       }
     });
     if (list.length > 1) {
-      const boxes = [...document.querySelectorAll(".dd-hud:not([hidden]) .dd-tr, .dd-hud:not([hidden]) .dd-bl, .dd-hud:not([hidden]) .dd-tl, .dd-hud:not([hidden]) .dd-say, .dd-hud:not([hidden]) .dd-tnote")].map((e3) => e3.getBoundingClientRect()).filter((q4) => q4.width > 0 && q4.height > 0);
-      for (let i4 = list.length - 1; i4 >= 1; i4--) {
-        const el5 = this.pillEls[i4], q4 = el5.getBoundingClientRect();
-        if (boxes.some((b4) => q4.left < b4.right - 1 && q4.right > b4.left + 1 && q4.top < b4.bottom - 1 && q4.bottom > b4.top + 1)) {
+      const boxes = [...document.querySelectorAll(".dd-hud:not([hidden]) .dd-tr, .dd-hud:not([hidden]) .dd-bl, .dd-hud:not([hidden]) .dd-tl, .dd-hud:not([hidden]) .dd-say, .dd-hud:not([hidden]) .dd-tnote")].filter((e3) => e3.style.visibility !== "hidden").map((e3) => e3.getBoundingClientRect()).filter((q4) => q4.width > 0 && q4.height > 0);
+      const c4 = this.game._corner;
+      if (c4 && c4.isConnected && c4.style.display !== "none") {
+        const q4 = c4.getBoundingClientRect();
+        if (q4.width) boxes.push(q4);
+      }
+      const hits = (el5) => {
+        const q4 = el5.getBoundingClientRect();
+        return boxes.some((b4) => q4.left < b4.right - 1 && q4.right > b4.left + 1 && q4.top < b4.bottom - 1 && q4.bottom > b4.top + 1);
+      }, rest = this.pillEls.slice(1, list.length);
+      for (let i4 = list.length - 1; i4 >= 1 && rest.some((e3) => !e3.hidden && hits(e3)); i4--) {
+        const el5 = this.pillEls[i4];
+        if (!el5.hidden) {
           el5.hidden = true;
           this.dropPill(el5);
         }
@@ -61482,7 +61516,7 @@ function storyTouch(p4, S4, ui4) {
       p4.ctl.calmT = 0;
     }
   };
-  if (play && !riding && h4 && h4.alive !== false && hd3 < 3.2 * M4 && !p4.ctl.focus && !p4.ctl.focusP) pills.push({ id: "care", text: T5("touch.care"), fn: () => {
+  if (play && !riding && h4 && h4.alive !== false && hd3 < 3.2 * M4 && !p4.ctl.focus && !p4.ctl.focusP) pills.splice(1, 0, { id: "care", text: T5("touch.care"), fn: () => {
     p4.ctl.careOpen = true;
   } });
   s4.frame(ui4 || !alive ? null : {
@@ -61735,12 +61769,19 @@ var Hud = class {
     const vis = (e3, show) => {
       if (e3 && e3.style.visibility !== (show ? "" : "hidden")) e3.style.visibility = show ? "" : "hidden";
     };
+    const pe3 = (e3, take) => {
+      if (e3 && e3.style.pointerEvents !== (take ? "" : "none")) e3.style.pointerEvents = take ? "" : "none";
+    };
     if (!on4 || this.el.hidden) {
+      this.noteWaits = false;
       if (this._laid) {
         this._laid = false;
-        for (const e3 of els) {
+        this.el.classList.remove("small");
+        for (const e3 of els) if (e3) {
           set(e3, {});
           vis(e3, true);
+          pe3(e3, true);
+          e3.classList.remove("joined");
         }
       }
       return;
@@ -61748,8 +61789,9 @@ var Hud = class {
     this._laid = true;
     const wheel = !!this.el.querySelector(":scope > .dd-wheel:not([hidden])");
     vis(this.sub2, !wheel);
-    vis(this.toastEl, !wheel);
     const B4 = this.el.getBoundingClientRect(), W4 = B4.width, H6 = B4.height, up2 = H6 > W4, left = !!(L4 && L4.left), m4 = 14;
+    this.el.classList.toggle("small", !!(L4 && L4.small));
+    vis(this.tl, true);
     const R4 = (e3) => {
       if (!e3 || e3.hidden || !e3.offsetParent) return null;
       const q4 = e3.getBoundingClientRect();
@@ -61758,28 +61800,37 @@ var Hud = class {
     const ca4 = this.game.cornerArea && this.game.cornerArea(), cw2 = ca4 ? Math.max(52, W4 - ca4.x0 * W4 / (this.game.W || W4)) : 52;
     set(this.tl, up2 ? { right: cw2 + 8 } : {});
     const tl4 = R4(this.tl) || { y1: 8, x1: m4 };
+    let x0, x1, top;
     if (up2) {
       set(this.bl, { top: tl4.y1 + 6, left: m4, right: "auto", bottom: "auto" });
       const bl0 = R4(this.bl) || { x1: m4 };
       set(this.tr, { top: tl4.y1 + 6, right: m4, left: "auto", maxWidth: Math.max(120, W4 - m4 - bl0.x1 - 10) });
-      const tr3 = R4(this.tr) || { y1: tl4.y1 }, bl4 = R4(this.bl) || { y1: tl4.y1 }, top = Math.max(tl4.y1, tr3.y1, bl4.y1) + 8;
-      set(this.sub2, { top, left: m4, right: m4, bottom: "auto", transform: "none" });
-      const sy2 = R4(this.sub2);
-      set(this.toastEl, { top: sy2 ? sy2.y1 + 6 : top, left: m4, right: m4, bottom: "auto", transform: "none" });
-      const mp2 = document.querySelector("#dd-touch .dd-pill.main:not([hidden])"), mq = mp2 && mp2.getBoundingClientRect(), t4 = R4(this.toastEl);
-      const high = !!(t4 && mq && mq.width && t4.y1 > mq.top - B4.top - 6);
-      if (high) set(this.toastEl, { top: tl4.y0 === void 0 ? 8 : tl4.y0, left: m4, right: cw2 + 8, bottom: "auto", transform: "none" });
-      vis(this.tl, !high);
+      const tr3 = R4(this.tr) || { y1: tl4.y1 }, bl4 = R4(this.bl) || { y1: tl4.y1 };
+      x0 = m4;
+      x1 = W4 - m4;
+      top = Math.max(tl4.y1, tr3.y1, bl4.y1) + 8;
     } else {
-      vis(this.tl, true);
       set(this.tr, { top: 8, right: cw2 + 8, left: "auto" });
-      set(this.bl, left ? { top: 66, right: m4, left: "auto", bottom: "auto" } : { top: 66, left: m4, right: "auto", bottom: "auto" });
+      const bt3 = Math.max(66, tl4.y1 + 6);
+      set(this.bl, left ? { top: bt3, right: m4, left: "auto", bottom: "auto" } : { top: bt3, left: m4, right: "auto", bottom: "auto" });
       const bl4 = R4(this.bl) || { x1: m4, x0: W4 - m4 }, pw2 = L4 ? L4.pills.w : 0;
-      const x0 = left ? m4 + pw2 + 12 : bl4.x1 + 12, x1 = left ? bl4.x0 - 12 : W4 - m4 - pw2 - 12, top = Math.max(66, tl4.y1 + 8);
-      set(this.sub2, { top, left: (x0 + x1) / 2, transform: "translateX(-50%)", maxWidth: Math.max(140, x1 - x0), bottom: "auto", right: "auto" });
-      const sy2 = R4(this.sub2);
-      set(this.toastEl, { top: sy2 ? sy2.y1 + 6 : top, left: (x0 + x1) / 2, transform: "translateX(-50%)", maxWidth: Math.max(140, x1 - x0), bottom: "auto", right: "auto" });
+      x0 = left ? m4 + pw2 + 12 : bl4.x1 + 12;
+      x1 = left ? bl4.x0 - 12 : W4 - m4 - pw2 - 12;
+      top = Math.max(66, tl4.y1 + 8);
     }
+    const note = !!(this.toastEl && !this.toastEl.hidden && this.toastEl.textContent), join = note && !!this.sub2 && !this.sub2.hidden;
+    const span = (o4) => up2 || join ? { left: x0, right: W4 - x1, transform: "none", maxWidth: "none", bottom: "auto", ...o4 } : { left: (x0 + x1) / 2, right: "auto", transform: "translateX(-50%)", maxWidth: Math.max(140, x1 - x0), bottom: "auto", ...o4 };
+    set(this.sub2, span({ top }));
+    const sy2 = R4(this.sub2);
+    set(this.toastEl, span({ top: sy2 ? sy2.y1 + (join ? 0 : 6) : top }));
+    const zone = up2 ? 0.5 * H6 : 0.45 * H6, inZone = (r4) => !!r4 && r4.y1 > zone + 1 && (left ? r4.x1 > W4 / 2 + 1 : r4.x0 < W4 / 2 - 1);
+    const mp2 = document.querySelector("#dd-touch .dd-pill.main:not([hidden])"), mq = mp2 && mp2.getBoundingClientRect(), t4 = R4(this.toastEl);
+    const over = !!(t4 && mq && mq.width && t4.x0 < mq.right - B4.left && t4.x1 > mq.left - B4.left && t4.y1 > mq.top - B4.top - 6);
+    const wait = note && !!t4 && (over || inZone(t4));
+    for (const e3 of [this.sub2, this.toastEl]) if (e3) e3.classList.toggle("joined", join && !wait);
+    pe3(this.sub2, !inZone(sy2));
+    this.noteWaits = wait && !wheel;
+    vis(this.toastEl, !wheel && !wait);
   }
   /** the horse's own rings beside the rider's (health and wind) and its bond level, or none */
   horse(h4) {
@@ -67942,7 +67993,7 @@ function makeStory(game2, ctx2) {
           r4.act2T += dt3;
           if (r4.act2T > ACT_LEN[r4.act2]) r4.act2 = null;
         }
-        p4.noteT = Math.max(0, (p4.noteT || 0) - dt3);
+        if (!p4.hud.noteWaits) p4.noteT = Math.max(0, (p4.noteT || 0) - dt3);
         r4.reserves.tick(dt3, dt3 / 50);
         if (!r4.alive && !p4.deadT) p4.deadT = 3.2;
         if (p4.deadT && (p4.deadT -= dt3) <= 0) {
