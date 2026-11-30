@@ -1,7 +1,7 @@
 # TOUCH-PLAN: touch controls done right (Drover's Debt 0.96.0)
 
-**Done in 0.96.0** (`PROGRESS.md` decision 119), the smallest phones finished in 0.96.1 (decision 120): §10 says what
-was built and how it measures.
+**Done in 0.96.0** (`PROGRESS.md` decision 119), the smallest phones finished in 0.96.1 (decision 120), what was left open
+closed in 0.96.2 (decision 121): §10 says what was built and how it measures.
 
 The plan to bring Drover's Debt up to the brief below on phones. 0.95.0 (decision 118) made the game playable by
 touch on top of the engine's stock touch buttons. This plan rebuilds that layer from the ground up. It keeps the
@@ -421,7 +421,9 @@ What was built, where it departs from §4, and how it measures. `PROGRESS.md` de
   foot on the stick's line.
 - On the smallest phones (upright where the buttons reach the middle, on their side under 380 px tall) they are
   compact: 44 px (the main 48), their key chip dropped, at most 70% of the row, so two share a row; Juniper's Care
-  stands next to her Mount (0.96.1).
+  stands next to her Mount (0.96.1). On their side their row may reach the middle of the screen, so a verb's pair
+  fits beside it (Greet and Antagonize beside Hattie); the words said keep their room, and a pill over them waits
+  (0.96.2).
 - A pill acts as the finger lifts; a hold pill (searching, calming) presses on touch and fills; a finger that strays
   more than 12 px cancels.
 - A pill that would stand over a HUD box or the menu's corner hides, the last first, the rest measured again after
@@ -455,7 +457,7 @@ is touch.
 
 **No engine change.** `ENGINE-CHANGES.md` has no change 12.
 
-**How it measures:** the touch stage (§7), in the full verify on 0.96.0 (12 of 12 stages) and again on 0.96.1 (`evidence/verify/last.txt`):
+**How it measures:** the touch stage (§7), in the full verify on 0.96.0 (12 of 12 stages), on 0.96.1 and on 0.96.2 (12 of 12 again; `evidence/verify/last.txt`):
 - the four phones held both ways, real touches through CDP: I1–I6 in 18 states each (I1–I7 on 0.96.1), F1–F14, A2 and A3, every one PASS;
 - the view across upright 47–48° (31–33° on 0.95.0); on its side 94–106°, its 62° up and down as before;
 - the stick walked 4.9–5.9 m in 1.4 s, the look turned 1.08 rad, a drag from FIRE 0.84 rad while it fired; the rim's gait 3
@@ -465,7 +467,14 @@ is touch.
 - The audit's screenshots, both phones both ways: one fix from them, the open wheel's top weapon under a subtitle on its
   side (words said and notes now wait under the wheel).
 
-**Left open:**
-- On the smallest phone on its side (568 × 320) one row of pills fits under the money and the menu: two short ones
-  share it (Mount and Care), and a verb whose pair is too long waits (beside Hattie, Antagonize next to Greet).
-- Long panel rows clip at the panel's edge as they scroll, as on a desktop.
+**Closed in 0.96.2** (what 0.96.1 left open, and one more found on the way):
+- On the smallest phone on its side (568 × 320) one row of pills fits under the money and the menu; it may now reach
+  the middle, so Greet and Antagonize show together beside Hattie (Antagonize waits only while words said need the
+  room). Four pills at once there still take two rows, so beside Hattie and Juniper both it shows Mount and Care.
+- Panels: where the rows scroll, the edge with more beyond it fades instead of cutting a row in half; on a phone on
+  its side (under 420 px tall) the panel takes the height, 167 px of rows at 568 × 320 instead of 125; and the row
+  under the pad's or the keys' cursor scrolls into view (it could leave the visible part of a long list, on a short
+  desktop as well).
+- Names over heads: the person in focus was also named by the objective's tag, two tags in one place; names that
+  would cover each other now stand one above the other (the one in focus keeps its place, a lifted name loses its
+  pointer), and an objective's name that would stand over the HUD's corners or a pill waits.
