@@ -1660,7 +1660,8 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
 #dd-touch .dd-tb.lit { background: rgba(181,118,42,.88); border-color: #ffd98a }
 #dd-touch .dd-tb[data-slot=F] { background: rgba(120,36,22,.66); border-color: rgba(255,206,170,.75) }
 #dd-touch .dd-tb[data-slot=F].on { background: rgba(255,150,120,.5) }
-#dd-touch .dd-pills { position: absolute; display: flex; flex-direction: column-reverse; gap: 8px; pointer-events: none }
+#dd-touch .dd-pills { position: absolute; display: flex; flex-flow: row-reverse wrap-reverse; justify-content: flex-start; align-content: flex-start; gap: 8px; pointer-events: none }   /* (from the corner: the main pill nearest the thumb, the rest beside it, rows upward) */
+#dd-touch.lefty .dd-pills { flex-flow: row wrap-reverse }
 #dd-touch .dd-pill { pointer-events: auto; position: relative; overflow: hidden; box-sizing: border-box; min-height: 46px; max-width: 100%; display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 24px; border: 1px solid rgba(255,217,138,.6); background: rgba(22,15,10,.82); color: #f1e6cf; font: 600 15px system-ui, -apple-system, sans-serif; line-height: 1.2; text-align: start; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer }
 #dd-touch .dd-pill.main { min-height: 54px; font-size: 16px; background: rgba(66,42,20,.9); border-color: #e8b46a }
 #dd-touch .dd-pill kbd { flex: none; font: 700 11px system-ui, sans-serif; border: 1px solid #e8b46a; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: #ffd98a }
@@ -1684,8 +1685,6 @@ body.dd-touch .dd-focustag { font-size: 12px }
   body.dd-touch .dd-hud .dd-tl { max-width: none }
   body.dd-touch .dd-hud .dd-tr { right: 14px; text-align: end }
   body.dd-touch .dd-hud .dd-radar { width: 64px; height: 64px }
-  body.dd-touch .dd-hud .dd-bl { flex-direction: row-reverse }
-  body.dd-touch .dd-hud .dd-rings { transform-origin: top right }
 }
 .dd-tnote:empty { display: none }
 body.dd-touch .dd-wheel { pointer-events: auto; touch-action: none }

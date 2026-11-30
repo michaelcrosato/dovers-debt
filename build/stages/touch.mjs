@@ -101,7 +101,8 @@ async function stage({ ROOT, quick, phones: only, dev }) {
         if (m.inZone.length) bad.push(`I3 ${state}: in the stick's zone: ${m.inZone.slice(0, 4).join('; ')}`);
         return m; };
       const stick = async (dx, dy, ms, id = 1, x0 = vp.width * .2, y0 = vp.height * .78) => { await touch('touchStart', [[x0, y0, id]]); for (let k = 1; k <= 6; k++) { await touch('touchMove', [[x0 + dx * k / 6, y0 + dy * k / 6, id]]); await wait(25); } await wait(ms); return async () => touch('touchEnd', [[x0 + dx, y0 + dy, id]]); };
-      const fx = upright ? vp.width * .75 : vp.width * .7, fy = upright ? vp.height * .3 : vp.height * .35;   // (a place on the look side clear of the buttons)
+      let fx = upright ? vp.width * .75 : vp.width * .7, fy = upright ? vp.height * .3 : vp.height * .35;   // (a place on the look side clear of the buttons and the HUD: lookAt finds one)
+      const lookAt = async () => { const c = await ev(([W, H]) => [[.7, .35], [.75, .45], [.85, .3], [.62, .42], [.8, .55], [.7, .22]].map(([a, b]) => [W * a, H * b]).find(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e && e.tagName === 'CANVAS'; }) || null, [vp.width, vp.height]); if (c) { fx = c[0]; fy = c[1]; } };
       const ok = (cond, what) => { if (!cond) bad.push(what); return !!cond; };
       try {
         await tab.goto(url + rel); await scene(tab, 'title'); await wait(1200);
@@ -110,7 +111,7 @@ async function stage({ ROOT, quick, phones: only, dev }) {
         { const p = await at('.dd-menu button'); if (p) await tap(p[0], p[1]); await tab.waitForFunction(() => __drover.game.sceneName === 'story', null, { timeout: 60000 }).catch(() => {}); await wait(3500); ok(await ev(() => __drover.game.sceneName) === 'story', 'F1 a tap on the Story did not start it'); }
         const m0 = await look('start'); ok(m0.hfov !== null && (upright ? m0.hfov >= 45 : m0.vfov === 62), `I5 the view on foot is ${m0.hfov}° across (${m0.vfov}° up and down; on its side as before: 62°)`);
         // F2: the stick walks, the right side looks, a drag from FIRE turns the view and fires
-        { const a = await P(), end = await stick(0, -60, 1400); await end(); const b = await P(); const walked = Math.hypot(b.x - a.x, b.y - a.y) / 16;
+        await lookAt(); { const a = await P(), end = await stick(0, -60, 1400); await end(); const b = await P(); const walked = Math.hypot(b.x - a.x, b.y - a.y) / 16;
           await touch('touchStart', [[fx, fy, 2]]); for (let k = 1; k <= 6; k++) { await touch('touchMove', [[fx + k * 15, fy, 2]]); await wait(30); } await touch('touchEnd', [[fx + 90, fy, 2]]); await wait(200);
           const c = await P(); const turned = Math.abs(c.orbit - b.orbit);
           const f = await at('#dd-touch [data-act=fire]'); let dragTurn = 0, dragShots = 0;
@@ -155,7 +156,7 @@ async function stage({ ROOT, quick, phones: only, dev }) {
             await gwait(1); const s4 = await P(); await gwait(1.5); const s5 = await P(); ok(s5.shots === s4.shots, `F6 with a townsperson under the reticle it fired ${s5.shots - s4.shots}`);
             await tap(a[0], a[1]); await wait(500); } }
         // F9: Hush: two taps paint two foes, HUSH again fires at both
-        { await ev(() => { const S = __drover.story, p = S.players[0], r = p.rider; for (const g of S.gunmen) if (g.test) g.r.place(r.x + 300 * 16, r.y, 0); const G = S.spawnGang(2, [r.x + 12 * 16, r.y], { state: 'combat', spread: 0 }); G.forEach((g, i) => { g.r.place(r.x + 14 * 16, r.y + (i ? -2.2 : 2.2) * 16, Math.PI); g.post = true; g.test = true; g.hush = true; g.r.hp = 100; g.wake('seen', r); }); p.cam.base = p.cam.yaw = 0; p.cam.orbit = 0; p.cam.pitch = 0; r.reserves.ring.nerve = 100; p.arms.mag.revolver = 6; });
+        { await ev(() => { const S = __drover.story, p = S.players[0], r = p.rider; for (const g of S.gunmen) if (g.test) g.r.place(r.x + 300 * 16, r.y, 0); if (S.testTownie) S.testTownie.r.place(r.x - 60 * 16, r.y - 60 * 16, 0); const G = S.spawnGang(2, [r.x + 12 * 16, r.y], { state: 'combat', spread: 0 }); G.forEach((g, i) => { g.r.place(r.x + 14 * 16, r.y + (i ? -2.2 : 2.2) * 16, Math.PI); g.post = true; g.test = true; g.hush = true; g.r.hp = 100; g.wake('seen', r); }); p.cam.base = p.cam.yaw = 0; p.cam.orbit = 0; p.cam.pitch = 0; r.reserves.ring.nerve = 100; p.arms.mag.revolver = 6; });
           const a = await at('#dd-touch [data-act=aim]'); if (a) await tap(a[0], a[1]); await wait(1200); await ev(() => __drover.game.settings.set('assists', false));
           const hb = await at('#dd-touch [data-act=hush]'); if (ok(hb, 'F9 no HUSH while aiming')) { await tap(hb[0], hb[1]); await wait(500); const on = await P(); await look('Hush');
             const pts = await ev(() => { const S = __drover.story, k = innerWidth / __drover.game.W; return S.gunmen.filter(g => g.hush).map(g => { const q = S.world.project(g.r.x, g.r.y, (g.r.z || 0) + 22); return q ? [q[0] * k, q[1] * k] : null; }); });
@@ -191,7 +192,7 @@ async function stage({ ROOT, quick, phones: only, dev }) {
         { await ev(() => __drover.game.settings.set('hand', 'left')); await wait(700); const m = await look('the left hand'); const f = m.core.fire, l = m.core.aim; ok(f && f.x1 < vp.width / 2 && (!l || l.x1 < vp.width / 2 + 60), `F14 left hand: FIRE at ${JSON.stringify(f)}`);
           const a = await P(); const end = await stick(0, -60, 1000, 1, vp.width * .8, vp.height * .78); await end(); const b = await P(); ok(Math.hypot(b.x - a.x, b.y - a.y) / 16 >= 1.5, 'F14 left hand: the stick on the right did not walk');
           await ev(() => __drover.game.settings.set('hand', 'right')); await ev(() => __drover.game.settings.set('touch', 'off')); await wait(600);
-          const hid = await ev(() => { const e = document.querySelector('#dd-touch'); return !e || getComputedStyle(e).display === 'none' || e.hidden; }); const c = await P(); const end2 = await stick(0, -60, 1000); await end2(); const d = await P();
+          const hid = await ev(() => { const e = document.querySelector('#dd-touch'); return !e || getComputedStyle(e).display === 'none' || e.hidden; }); await lookAt(); const c = await P(); const end2 = await stick(0, -60, 1000); await end2(); const d = await P();
           await touch('touchStart', [[fx, fy, 2]]); for (let k = 1; k <= 6; k++) { await touch('touchMove', [[fx + k * 15, fy, 2]]); await wait(30); } await touch('touchEnd', [[fx + 90, fy, 2]]); await wait(200); const e2 = await P();
           ok(hid && Math.hypot(d.x - c.x, d.y - c.y) / 16 >= 1.5 && Math.abs(e2.orbit - d.orbit) >= .3, `F14 Hidden: the layer ${hid ? 'gone' : 'shown'}, walked ${(Math.hypot(d.x - c.x, d.y - c.y) / 16).toFixed(1)} m, looked ${Math.abs(e2.orbit - d.orbit).toFixed(2)} rad`); await ev(() => __drover.game.settings.set('touch', 'auto')); await wait(500); }
         // F13: the rounds: a Mail Run by stick, rim, SPUR and JUMP; a quick draw won by FIRE (its aim help); the results flicked away

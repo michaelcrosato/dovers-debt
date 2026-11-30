@@ -74,14 +74,13 @@ export class Hud {
     const ca = this.game.cornerArea && this.game.cornerArea(), cw = ca ? Math.max(52, W - ca.x0 * W / (this.game.W || W)) : 52;   // (the corner's buttons: the menu, and full screen when it shows)
     set(this.tl, up ? { right: cw + 8 } : {});
     const tl = R(this.tl) || { y1: 8, x1: m };
-    if (up) {
+    if (up) {   // (the money at the right under the objective, the radar at the left: a drawn gun's rounds lengthen the money's box, never the radar's place)
       set(this.tr, { top: tl.y1 + 6, right: m, left: 'auto' });
-      const tr = R(this.tr) || { y1: tl.y1 };
-      set(this.bl, { top: tr.y1 + 8, right: m, left: 'auto', bottom: 'auto' });
-      const bl = R(this.bl) || { x0: W - m, y1: tr.y1 }, top = Math.max(tl.y1, tr.y1) + 8, right = W - bl.x0 + 10;
-      set(this.sub2, { top, left: m, right, bottom: 'auto', transform: 'none' });
+      set(this.bl, { top: tl.y1 + 6, left: m, right: 'auto', bottom: 'auto' });
+      const tr = R(this.tr) || { y1: tl.y1 }, bl = R(this.bl) || { y1: tl.y1 }, top = Math.max(tl.y1, tr.y1, bl.y1) + 8;
+      set(this.sub2, { top, left: m, right: m, bottom: 'auto', transform: 'none' });
       const sy = R(this.sub2);
-      set(this.toastEl, { top: sy ? sy.y1 + 6 : top, left: m, right, bottom: 'auto', transform: 'none' });
+      set(this.toastEl, { top: sy ? sy.y1 + 6 : top, left: m, right: m, bottom: 'auto', transform: 'none' });
     } else {
       set(this.tr, { top: 8, right: cw + 8, left: 'auto' });
       set(this.bl, left ? { top: 66, right: m, left: 'auto', bottom: 'auto' } : { top: 66, left: m, right: 'auto', bottom: 'auto' });

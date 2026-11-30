@@ -97,11 +97,11 @@ export class TouchSurface {
     for (const [, f] of this.pillFingers) if (f.pressed) this.I.release('Act:' + f.act);
     this.pillFingers.clear(); this.dragAcc[0] = this.dragAcc[1] = 0;
   }
-  /* ---- the pills: up to three, the first (the main verb) the biggest; each acts as the finger lifts where it pressed,
+  /* ---- the pills: up to four, the first (the main verb) the biggest, nearest the thumb; each acts as the finger lifts where it pressed,
    * a hold (a search, a skinning, calming her) presses while the finger is down; a finger that strays 12 CSS px is no tap
    * and lets go doing nothing (onCancel: the hold's progress dropped) ---- */
   pillsFrame(list) {
-    list = list.slice(0, 3);
+    list = list.slice(0, 4);
     while (this.pillEls.length < list.length) this.pillEls.push(this.makePill());
     this.pillEls.forEach((el, i) => {
       const p = list[i];
@@ -168,7 +168,8 @@ export function storyTouch(p, S, ui) {
   const f = p.ctl.focus || p.ctl.focusP || p.ctl.touchWho, stick = caps('engine.touch.stick');
   const prompts = r.ads && !p.ctl.focus && !p.ctl.focusP ? [] : (p.ctl.prompts || []);
   const pills = prompts.map((q, i) => ({ act: q.act, id: q.act + i, text: q.text, key: q.key, hold: q.hold }));
-  for (const v of p.ctl.touchVerbs || []) pills.push({ id: 'v' + v.talk.verb, text: T(v.line, v.vals), fn: () => { p.ctl.touchTalk = v.talk; } });   // (someone close in front, or tapped)
+  const verbs = (p.ctl.touchVerbs || []).map(v => ({ id: 'v' + v.talk.verb, text: T(v.line, v.vals), fn: () => { p.ctl.touchTalk = v.talk; } }));   // (someone close in front, or tapped)
+  if (p.ctl.tapTarget && p.ctl.tapTarget.who === p.ctl.touchWho) pills.unshift(...verbs); else pills.push(...verbs);   // (one tapped is what the player asked for: their verbs first)
   s.onCancel = act => { if (act === 'use') { p.ctl.holdT = 0; p.ctl.calmT = 0; } };   // (a hold's finger strayed: nothing done)
   if (play && !riding && h && h.alive !== false && hd < 3.2 * M && !p.ctl.focus && !p.ctl.focusP) pills.push({ id: 'care', text: T('touch.care'), fn: () => { p.ctl.careOpen = true; } });   // (Juniper's own verbs, a tap away)
   s.frame(ui || !alive ? null : {
