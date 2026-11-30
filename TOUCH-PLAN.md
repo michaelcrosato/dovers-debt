@@ -1,5 +1,7 @@
 # TOUCH-PLAN: touch controls done right (Drover's Debt 0.96.0)
 
+**Done in 0.96.0** (`PROGRESS.md` decision 119): §10 says what was built and how it measures.
+
 The plan to bring Drover's Debt up to the brief below on phones. 0.95.0 (decision 118) made the game playable by
 touch on top of the engine's stock touch buttons. This plan rebuilds that layer from the ground up. It keeps the
 engine's plumbing, and gameplay code stays shared with the pad and the keys.
@@ -87,8 +89,8 @@ These already work and stay: the stick, look and buttons with several fingers at
   - With keys, a mouse or a pad, the game plays and looks exactly as in 0.95.0. The systems, story and modes proofs
     (pad and keys) pass unchanged, the story's state hash included.
 - **P2. Two thumbs, two jobs.**
-  - The left thumb moves: the stick's zone is the left half below the top band, and nothing else interactive stands
-    there.
+  - The left thumb moves: the stick's zone is the left half (the right with the left hand), below the middle upright and
+    below the top 45% on its side, where a resting thumb sits. Nothing else interactive stands there.
   - The right thumb looks and acts: the look drag covers the right half wherever no control is, plus the upper screen
     upright.
 - **P3. Nothing moves under a thumb.**
@@ -139,7 +141,8 @@ A unit `u` is Settings, Touch, Button size (default 62 CSS px). Anchors are insi
 | Z | WHISTLE, on foot with Juniper not beside her | 0.8u | above J |
 
 - **Pills** (the context actions, §4.2):
-  - a right-aligned column above the cluster: the main verb big (≥ 52 px tall), at most two more under it (≥ 44 px);
+  - a right-aligned column above the cluster: the main verb big (≥ 52 px tall, at the bottom, nearest the thumb), at
+    most two more above it (≥ 44 px); one that would stand over the HUD gives way, the last first;
   - where the screen is too short for that (375 px), they stand left of the cluster, bottom-aligned with J, still in
     the right half.
 - **Subtitles:** top-centre under the band, never over the cluster.
@@ -156,8 +159,8 @@ A unit `u` is Settings, Touch, Button size (default 62 CSS px). Anchors are insi
   - a row of the small situational slots above that: Y, X, Z, W, each in its own place.
   - The block never crosses the vertical middle line. On a 320 px phone `u` is clamped so it fits (W/2 − 16 px for
     two columns).
-- **Pills:** right-aligned above the cluster, at most 50% of the width (two lines allowed). They never stand in the
-  left half.
+- **Pills:** right-aligned above the cluster, at most 50% of the width (two lines allowed), so they never stand in the
+  stick's zone; as wide as the screen where they stand wholly above it (a small phone, whose cluster reaches the middle).
 - **Subtitles:** a box under the band, full width.
 - **Camera:** see §4.6.
 
@@ -170,9 +173,10 @@ A unit `u` is Settings, Touch, Button size (default 62 CSS px). Anchors are insi
   - The main pill is the nearest interaction: mount, get down, shop, search, skin, tie, sleep, give.
   - A pill acts as the finger lifts (P4).
   - Desktop and pad keep today's prompts.
-- **Close to someone (touch only).** On foot, the nearest person within about 3.5 m in front (±60° of the view)
-  is focused without AIM. Their verbs become pills: Greet (Defuse if squared up), Antagonize, Rob with a gun out.
-  - This is `play/control.js` focus, given a touch branch.
+- **Close to someone (touch only).** On foot, the nearest person within 3 m in front (±60° of Jo's facing) offers
+  their verbs as pills of their own, beside whatever the place offers (the counter's Buy, the fire's Eat): Greet
+  (Defuse if squared up), Antagonize, Rob with a gun out, an encounter's own two.
+  - `play/control.js` (`nearPerson`, `personVerbs`); a pill's tap sets the verb for the next step (`touchTalk`).
   - The pad's and the keys' focus still needs aim.
 - **Beside Juniper (touch only).** Within about 3 m: the main pill is "Mount Juniper" (hold: lead). A second pill,
   "Care" (one new line), shows her verbs as pills: Pat or Calm, Brush, Feed, Follow or Stay. These are today's horse
@@ -313,10 +317,12 @@ saddle, aiming, Hush, the wheel, satchel, map, journal, a subtitle with a note, 
 - **I1.** Every interactive element is at least 44 × 44 CSS px.
 - **I2.** No interactive element overlaps another or a HUD text box. No HUD box overlaps another. All stay inside
   the safe screen.
-- **I3.** Nothing interactive stands in the stick's zone (the left half below the top band).
+- **I3.** Nothing interactive stands in the stick's zone (P2: its half, below the middle upright and the top 45% on its
+  side).
 - **I4.** FIRE, AIM, JUMP, RUN and WEAPON have the same rectangles in every play state of an orientation, the wheel open
   included.
-- **I5.** Upright, the horizontal field of view on foot is at least 45°. On its side it is as before.
+- **I5.** Upright, the horizontal field of view on foot is at least 45°. On its side the camera is as before (62° up and
+  down).
 - **I6.** No console errors.
 
 **Flows, each with its outcome asserted:**

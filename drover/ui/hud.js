@@ -64,7 +64,7 @@ export class Hud {
    *  Off touch nothing is set (the desktop's HUD stands as it always has) */
   touchLayout(L) {
     const on = document.body.classList.contains('dd-touch'); this.el.classList.toggle('touch', on);
-    for (const e of [this.radar, this.tl]) e.classList.toggle('dd-tap', on);
+    for (const e of [this.radar, this.tl]) e.classList.toggle('dd-tap', on && !!this._wired);   // (tapped only where a tap does something: the Story's)
     const props = ['top', 'left', 'right', 'bottom', 'maxWidth', 'transform'], set = (e, o) => { if (!e) return; for (const k of props) { const v = o[k] === undefined ? '' : typeof o[k] === 'number' ? Math.round(o[k]) + 'px' : o[k]; if (e.style[k] !== v) e.style[k] = v; } };
     const els = [this.tl, this.tr, this.bl, this.sub2, this.toastEl];
     if (!on || this.el.hidden) { if (this._laid) { this._laid = false; for (const e of els) set(e, {}); } return; }

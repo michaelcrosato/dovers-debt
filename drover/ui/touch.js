@@ -50,7 +50,7 @@ export class TouchSurface {
   layout() {
     const S = this.game.settings, host = this.root.parentElement.getBoundingClientRect(), W = host.width, H = host.height, up = H > W, left = S.hand === 'left';
     const cs = getComputedStyle(this.probe), ins = { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
-    const u0 = clamp(+S.touchSize || 62, 44, 88), u = up ? Math.min(u0, (W / 2 - 18 - (left ? ins.l : ins.r)) / 2.4) : u0, m = 14;   // (upright the block keeps right of the middle line)
+    const u0 = clamp(+S.touchSize || 62, 44, 88), side = left ? ins.l : ins.r, u = Math.min(u0, (W / 2 - 18 - side) / (up ? 2.4 : 4.5)), m = 14;   // (the block keeps right of the middle line: two columns upright, the arc and its block on its side)
     const sz = k => Math.round(Math.max(LEAST[k], SIZE[k] * u)), fr = sz('F') / 2, dir = left ? -1 : 1;
     const fx = left ? ins.l + m + fr : W - ins.r - m - fr, fy = H - ins.b - m - fr, P = up ? TALL : WIDE;
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -59,8 +59,9 @@ export class TouchSurface {
       for (const a of acts) { Object.assign(this.btns[a].style, { left: l + 'px', top: t + 'px', width: s + 'px', height: s + 'px', fontSize: (Math.round(clamp(s * .155, 8, 12) * 2) / 2) + 'px' }); this.btns[a].classList.toggle('sm', s < 56); }   // (a small button's word smaller, so WHISTLE fits)
       x0 = Math.min(x0, l); y0 = Math.min(y0, t); x1 = Math.max(x1, l + s); y1 = Math.max(y1, t + s);
     }
-    // the pills: a column above the block, at the thumb's side, within its half (upright) or a third of the width
-    const pw = Math.round(up ? W / 2 - m - 4 - (left ? ins.l : ins.r) : Math.min(W * .36, 300));
+    // the pills: a column above the block, at the thumb's side, within its half (upright) or a third of the width; as wide
+    // as the screen where they stand wholly above the stick's zone (a small phone upright: one line each, clear of the radar)
+    const zoneTop = up ? .5 * H : .45 * H, pw = Math.round(y0 - 10 <= zoneTop ? W - 2 * m - ins.l - ins.r : up ? W / 2 - m - 4 - side : Math.min(W * .36, 300));
     Object.assign(this.pills.style, { width: pw + 'px', bottom: Math.round(H - y0 + 10) + 'px', left: left ? Math.round(ins.l + m) + 'px' : '', right: left ? '' : Math.round(ins.r + m) + 'px', alignItems: left ? 'flex-start' : 'flex-end' });
     this.root.style.opacity = clamp(+S.touchOpacity || .8, .3, 1);
     this.root.classList.toggle('tall', up); this.root.classList.toggle('lefty', left);

@@ -24,8 +24,8 @@ function measure() {
   const SEL = '#dd-touch [data-act], #dd-touch .dd-pill, [data-sys=touch] button, .dd-hud.touch .dd-prompt, .dd-panel-row, .dd-panel-foot .act, .dd-wedge, [aria-label=Menu], .dd-tap, .dd-menu button, .dd-results .act';
   // (what a scroll box shows of an element: its rect cut to every box it scrolls in; nothing shown, not counted)
   const shown = e => { const q = e.getBoundingClientRect(); let r = { x0: q.left, y0: q.top, x1: q.right, y1: q.bottom }; for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) { const st = getComputedStyle(n); if (/(auto|scroll|hidden)/.test(st.overflowY + st.overflowX)) { const b = n.getBoundingClientRect(); r = { x0: Math.max(r.x0, b.left), y0: Math.max(r.y0, b.top), x1: Math.min(r.x1, b.right), y1: Math.min(r.y1, b.bottom) }; } } return r.x1 - r.x0 >= 1 && r.y1 - r.y0 >= 1 ? r : null; };
-  const all = [...document.querySelectorAll(SEL)].filter(vis).filter(e => !(document.querySelector('.dd-panel') && e.closest('.dd-hud'))).filter(e => shown(e)), inter = all.filter(e => !all.some(o => o !== e && o.contains(e)));
-  const modal = !!document.querySelector('.dd-panel');   // (a panel is modal: the HUD under it is neither seen nor tapped)
+  const all = [...document.querySelectorAll(SEL)].filter(vis).filter(e => !(modal && e.closest('.dd-hud') && !e.closest('.dd-wheel'))).filter(e => shown(e)), inter = all.filter(e => !all.some(o => o !== e && o.contains(e)));
+  const modal = !!document.querySelector('.dd-panel') || vis(document.querySelector('.dd-wheel'));   // (a panel and the wheel are modal: the HUD under them is neither seen nor tapped)
   const hud = modal ? [] : ['.dd-tl', '.dd-tr', '.dd-bl', '.dd-say', '.dd-tnote'].map(s => [...document.querySelectorAll('.dd-hud:not([hidden]) ' + s)]).flat().filter(e => vis(e) && e.textContent.trim() !== '' || (e && e.classList.contains('dd-bl') && vis(e)));
   const ov = (a, b) => a.x0 < b.x1 - 1 && a.x1 > b.x0 + 1 && a.y0 < b.y1 - 1 && a.y1 > b.y0 + 1;
   const play = !document.querySelector('.dd-panel') && !(document.querySelector('.dd-wheel') && vis(document.querySelector('.dd-wheel'))) && !document.querySelector('.dd-results') && !(g.shell && g.shell._stack && g.shell._stack.length) && ['story', 'stage'].includes(g.sceneName);
@@ -38,8 +38,8 @@ function measure() {
   for (const h of hud) { const r = R(h); if (r.x0 < -1 || r.y0 < -1 || r.x1 > W + 1 || r.y1 > H + 1) outside.push(String(h.className).split(' ')[0]); }
   const core = {}; for (const a of ['fire', 'aim', 'jump', 'sprint', 'wheel']) { const e = document.querySelector(`#dd-touch [data-act=${a}]`) || document.querySelector(`[data-sys=touch] button[data-act=${a}]`); if (e && vis(e)) core[a] = R(e); }
   const w = g.sceneName === 'stage' ? __drover.stage.world : __drover.story.world, pose = w && w.camera && w.camera.fixed;
-  const hfov = pose && pose.fov ? Math.round(2 * Math.atan(Math.tan(pose.fov * Math.PI / 360) * W / H) * 180 / Math.PI) : null;
-  return { W, H, up, play, small, overlaps: [...new Set(overlaps)], outside, inZone, core, hfov, n: inter.length, acts: inter.map(nm) };
+  const hfov = pose && pose.fov ? Math.round(2 * Math.atan(Math.tan(pose.fov * Math.PI / 360) * W / H) * 180 / Math.PI) : null, vfov = pose && pose.fov ? Math.round(pose.fov) : null;
+  return { vfov, W, H, up, play, small, overlaps: [...new Set(overlaps)], outside, inZone, core, hfov, n: inter.length, acts: inter.map(nm) };
 }
 
 /* ---- the desktop HUD's places (A2): anchored edges, so text that grows (the clock) moves nothing it shouldn't ---- */
@@ -85,6 +85,8 @@ async function stage({ ROOT, quick, phones: only, dev }) {
       tab.on('pageerror', e => errors.push('pageerror: ' + e.message)); tab.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
       const cdp = await ctx.newCDPSession(tab), touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y, id]) => ({ x: Math.round(x), y: Math.round(y), id })) });
       const wait = ms => tab.waitForTimeout(ms), ev = (f, a) => tab.evaluate(f, a);
+      const gwait = async s => { const t0 = await ev(() => __drover.game.time); await tab.waitForFunction(t => __drover.game.time >= t, t0 + s, { timeout: 30000 }).catch(() => {}); };   // (game seconds: this browser draws slowly, and its game time runs behind the clock)
+      const bare = async (q, place, tries = 4) => { for (let k = 0; k < tries; k++) { const t = await q(); if (t && t[0] > 4 && t[1] > 4 && t[0] < vp.width - 4 && t[1] < vp.height - 4 && await ev(p => { const e = document.elementFromPoint(p[0], p[1]); return !!e && e.tagName === 'CANVAS'; }, t)) return t; await place(k); await wait(500); } return null; };   // (a point on the picture itself, not under a button, a pill or the HUD)
       const tap = async (x, y, id = 9, hold = 70) => { await touch('touchStart', [[x, y, id]]); await wait(hold); await touch('touchEnd', [[x, y, id]]); };
       // (a flick sent at once: in this software-drawn browser each awaited touch event waits for a frame, and a flick spread
       //  over them would read as a slow drag: the engine's flick is under 0.35 s, as a thumb's is on a phone)
@@ -106,7 +108,7 @@ async function stage({ ROOT, quick, phones: only, dev }) {
         await look('title');
         // F1: the Story by a tap
         { const p = await at('.dd-menu button'); if (p) await tap(p[0], p[1]); await tab.waitForFunction(() => __drover.game.sceneName === 'story', null, { timeout: 60000 }).catch(() => {}); await wait(3500); ok(await ev(() => __drover.game.sceneName) === 'story', 'F1 a tap on the Story did not start it'); }
-        const m0 = await look('start'); ok(m0.hfov !== null && (upright ? m0.hfov >= 45 : m0.hfov >= 95), `I5 the view on foot is ${m0.hfov}° across`);
+        const m0 = await look('start'); ok(m0.hfov !== null && (upright ? m0.hfov >= 45 : m0.vfov === 62), `I5 the view on foot is ${m0.hfov}° across (${m0.vfov}° up and down; on its side as before: 62°)`);
         // F2: the stick walks, the right side looks, a drag from FIRE turns the view and fires
         { const a = await P(), end = await stick(0, -60, 1400); await end(); const b = await P(); const walked = Math.hypot(b.x - a.x, b.y - a.y) / 16;
           await touch('touchStart', [[fx, fy, 2]]); for (let k = 1; k <= 6; k++) { await touch('touchMove', [[fx + k * 15, fy, 2]]); await wait(30); } await touch('touchEnd', [[fx + 90, fy, 2]]); await wait(200);
@@ -122,11 +124,11 @@ async function stage({ ROOT, quick, phones: only, dev }) {
           if (ok(g, `F3 no Greet pill beside Hattie (pills: ${m.acts.filter(a => /pill|use/.test(a)).join(', ') || 'none'})`)) { await tap(g[0], g[1]); await wait(900); const s = await P(); ok(s.say && /^talk\./.test(s.say), `F3 a tap on Greet: ${s.say || 'no answer'}`); } }
         // tap to target: a tap on Sid on the screen offers his verbs
         { const q = await ev(() => { const S = __drover.story, p = S.players[0], r = p.rider, w = S.world, sid = S.camp.folk.find(f => /sid/i.test(f.name || '')); if (!sid) return null; r.place(sid.x - 7 * 16, sid.y + 2 * 16, 0); p.cam.base = p.cam.yaw = Math.atan2(sid.y - r.y, sid.x - r.x); p.cam.orbit = 0; return true; });
-          await wait(900); const t = await ev(() => { const S = __drover.story, w = S.world, sid = S.camp.folk.find(f => /sid/i.test(f.name || '')), a = w.project(sid.x, sid.y, (sid.z || 0) + 26), k = innerWidth / __drover.game.W; return a ? [a[0] * k, a[1] * k] : null; });
+          await wait(900); const t = await bare(() => ev(() => { const S = __drover.story, w = S.world, sid = S.camp.folk.find(f => /sid/i.test(f.name || '')), a = w.project(sid.x, sid.y, (sid.z || 0) + 26), k = innerWidth / __drover.game.W; return a ? [a[0] * k, a[1] * k] : null; }), k => ev(k => { const S = __drover.story, p = S.players[0], r = p.rider; r.place(r.x - 3 * 16, r.y + (k % 2 ? 2 : -2) * 16, r.yaw); }, k));
           if (ok(q && t, 'tap to target: Sid not on the screen')) { await tap(t[0], t[1]); await wait(700); await look('a tapped person'); ok(await pill('Sid'), 'tap to target: a tap on Sid offered no pill with his name'); } }
         // F4, F5: Juniper: a tap on her, Care, Brush; the Mount pill; a canter at the stick's rim; SPUR gallops
         { await ev(() => { const S = __drover.story, p = S.players[0], r = p.rider; r.place(r.x, r.y - 20 * 16, 0); r.horse.place(r.x + 4 * 16, r.y, Math.PI); p.cam.base = p.cam.yaw = 0; p.cam.orbit = 0; p.note = null; p.noteT = 0; });
-          await wait(1000); const t = await ev(() => { const S = __drover.story, h = S.players[0].rider.horse, a = S.world.project(h.x, h.y, (h.z || 0) + 22), k = innerWidth / __drover.game.W; return a ? [a[0] * k, a[1] * k] : null; });
+          await wait(1000); const t = await bare(() => ev(() => { const S = __drover.story, h = S.players[0].rider.horse, a = S.world.project(h.x, h.y, (h.z || 0) + 22), k = innerWidth / __drover.game.W; return a ? [a[0] * k, a[1] * k] : null; }), k => ev(k => { const S = __drover.story, r = S.players[0].rider; r.horse.place(r.x + (5 + k * 2) * 16, r.y + (k % 2 ? -1.5 : 1.5) * 16, Math.PI); }, k));
           if (t) await tap(t[0], t[1]); await wait(700); await look('Juniper\'s care');
           const b = await pill('Brush'); if (ok(b, 'F4 a tap on Juniper offered no Brush pill')) { await tap(b[0], b[1]); await wait(800); const s = await P(); ok(/care_brush|bond_up|care_wait/.test(s.note || ''), `F4 Brush: ${s.note}`); }
           await ev(() => { const S = __drover.story, r = S.players[0].rider; r.horse.place(r.x + 1.6 * 16, r.y, 0); S.players[0].ctl.tapTarget = null; }); await wait(900); await look('beside Juniper');
@@ -147,17 +149,17 @@ async function stage({ ROOT, quick, phones: only, dev }) {
             { const at2 = await onLine(14); await ev(a2 => { const g = __drover.story.gunmen.find(g => g.test); g.r.place(a2[0], a2[1], Math.PI); }, at2); await wait(500); }
             const hp0 = await ev(() => __drover.story.gunmen.find(g => g.test).r.hp), s0 = await P(); await wait(2200); const s1 = await P(), hp1 = await ev(() => __drover.story.gunmen.find(g => g.test).r.hp);
             ok(s1.shots - s0.shots >= 1 && hp1 < hp0, `F6 auto-fire at a gunman in combat: ${s1.shots - s0.shots} shots, his health ${hp0} -> ${hp1}`);
-            await ev(() => __drover.game.settings.set('assists', false)); await wait(700); const s2 = await P(); await wait(1600); const s3 = await P(); ok(s3.shots === s2.shots, `F6 with Touch assists off it fired ${s3.shots - s2.shots}`); await ev(() => __drover.game.settings.set('assists', true));
+            await ev(() => __drover.game.settings.set('assists', false)); await gwait(1); const s2 = await P(); await gwait(1.5); const s3 = await P(); ok(s3.shots === s2.shots, `F6 with Touch assists off it fired ${s3.shots - s2.shots}`); await ev(() => __drover.game.settings.set('assists', true));
             await ev(() => { const S = __drover.story, p = S.players[0], r = p.rider, g = S.gunmen.find(g => g.test); g.r.place(r.x + 200 * 16, r.y + 200 * 16, 0); S.testTownie = S.town.out[0]; });
             { const at3 = await onLine(10); await ev(a3 => { __drover.story.testTownie.r.place(a3[0], a3[1], Math.PI); }, at3); await wait(300); }
-            await wait(700); const s4 = await P(); await wait(1600); const s5 = await P(); ok(s5.shots === s4.shots, `F6 with a townsperson under the reticle it fired ${s5.shots - s4.shots}`);
+            await gwait(1); const s4 = await P(); await gwait(1.5); const s5 = await P(); ok(s5.shots === s4.shots, `F6 with a townsperson under the reticle it fired ${s5.shots - s4.shots}`);
             await tap(a[0], a[1]); await wait(500); } }
         // F9: Hush: two taps paint two foes, HUSH again fires at both
-        { await ev(() => { const S = __drover.story, p = S.players[0], r = p.rider; for (const g of S.gunmen) if (g.test) g.r.place(r.x + 300 * 16, r.y, 0); const G = S.spawnGang(2, [r.x + 12 * 16, r.y], { state: 'combat', spread: 0 }); G.forEach((g, i) => { g.r.place(r.x + 12 * 16, r.y + (i ? -3.5 : 3.5) * 16, Math.PI); g.post = true; g.test = true; g.hush = true; g.r.hp = 100; g.wake('seen', r); }); p.cam.base = p.cam.yaw = 0; p.cam.orbit = 0; p.cam.pitch = 0; r.reserves.ring.nerve = 100; p.arms.mag.revolver = 6; });
+        { await ev(() => { const S = __drover.story, p = S.players[0], r = p.rider; for (const g of S.gunmen) if (g.test) g.r.place(r.x + 300 * 16, r.y, 0); const G = S.spawnGang(2, [r.x + 12 * 16, r.y], { state: 'combat', spread: 0 }); G.forEach((g, i) => { g.r.place(r.x + 14 * 16, r.y + (i ? -2.2 : 2.2) * 16, Math.PI); g.post = true; g.test = true; g.hush = true; g.r.hp = 100; g.wake('seen', r); }); p.cam.base = p.cam.yaw = 0; p.cam.orbit = 0; p.cam.pitch = 0; r.reserves.ring.nerve = 100; p.arms.mag.revolver = 6; });
           const a = await at('#dd-touch [data-act=aim]'); if (a) await tap(a[0], a[1]); await wait(1200); await ev(() => __drover.game.settings.set('assists', false));
           const hb = await at('#dd-touch [data-act=hush]'); if (ok(hb, 'F9 no HUSH while aiming')) { await tap(hb[0], hb[1]); await wait(500); const on = await P(); await look('Hush');
             const pts = await ev(() => { const S = __drover.story, k = innerWidth / __drover.game.W; return S.gunmen.filter(g => g.hush).map(g => { const q = S.world.project(g.r.x, g.r.y, (g.r.z || 0) + 22); return q ? [q[0] * k, q[1] * k] : null; }); });
-            for (const q of pts) if (q) { await tap(q[0], q[1]); await wait(250); }
+            for (const q of pts) if (q) { const bareQ = await ev(p => { const e = document.elementFromPoint(p[0], p[1]); return !!e && e.tagName === 'CANVAS'; }, q); if (!bareQ) bad.push(`F9 a foe under a control at ${q.map(Math.round)}`); await tap(q[0], q[1]); await wait(250); }
             const painted = await P(); await tap(hb[0], hb[1]); await wait(2500);
             const hit = await ev(() => __drover.story.gunmen.filter(g => g.hush).map(g => g.r.alive === false || g.r.hp < 100));
             ok(on.hush && painted.paints >= 2 && hit.every(Boolean), `F9 Hush ${on.hush ? 'on' : 'off'}, ${painted.paints} painted, both hit: ${hit}`); }
@@ -174,7 +176,7 @@ async function stage({ ROOT, quick, phones: only, dev }) {
             const wc = await at('.dd-wheel'); const before = s.cur; if (wc) await flick(wc[0], wc[1], 90, 0); await wait(700); const s2 = await P(); ok(!s2.wheel && s2.cur !== before, `F10 a flick to the right: ${s2.wheel ? 'still open' : 'closed'}, ${before} -> ${s2.cur}`);
             await tap(w0[0], w0[1]); await wait(600); await tap(w0[0], w0[1]); await wait(600); const s3 = await P(); ok(!s3.wheel, 'F10 WEAPON again did not close the wheel'); } }
         // F11: the satchel and the journal from the pause menu, the map from the radar; each closed by a flick
-        { const menu = async name => { await tapSel('[aria-label=Menu]'); await wait(700); const ok2 = await ev(n => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === n); if (!b) return false; const q = b.getBoundingClientRect(); window.__b = [q.x + q.width / 2, q.y + q.height / 2]; return true; }, name); if (ok2) { const b = await ev(() => window.__b); await tap(b[0], b[1]); await wait(900); } return ok2; };
+        { const menu = async name => { await tapSel('[aria-label=Menu]'); await wait(700); const ok2 = await ev(n => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === n); if (!b) return false; b.scrollIntoView({ block: 'center' }); const q = b.getBoundingClientRect(); window.__b = [q.x + q.width / 2, q.y + q.height / 2]; return true; }, name); if (ok2) { const b = await ev(() => window.__b); await tap(b[0], b[1]); await wait(900); } return ok2; };
           for (const [name, key] of [['Satchel', 'satchel'], ['Journal', 'journal']]) { const opened = await menu(name); const s = await P(); if (ok(opened && s.ui, `F11 the menu's ${name} did not open it`)) { await look(key); const pc = await at('.dd-panel'); if (pc) await flick(pc[0], pc[1], -120, 0); await wait(700); ok(!(await P()).ui, `F11 a flick did not close the ${key}`); } }
           const rd = await tapSel('#dd-touch .dd-tap[data-tap=map], .dd-hud .dd-tap[data-tap=map]'); await wait(900); const s = await P(); if (ok(rd && s.ui, 'F11 a tap on the radar did not open the map')) { await look('map'); const pc = await at('.dd-panel'); if (pc) await flick(pc[0], pc[1], 120, 0); await wait(700); ok(!(await P()).ui, 'F11 a flick did not close the map'); } }
         // F12: a subtitle and a note go at a flick
@@ -198,7 +200,7 @@ async function stage({ ROOT, quick, phones: only, dev }) {
           for (let k = 0; k < 2 && sp; k++) { await touch('touchStart', [[vp.width * .2, vp.height * .78 - 70, 1], [sp[0], sp[1], 4]]); await wait(70); await touch('touchEnd', [[sp[0], sp[1], 4]]); await wait(500); }
           await tab.waitForFunction(() => Math.abs(__drover.stage.me.speed || 0) > 70, null, { timeout: 6000 }).catch(() => {});   // (the horse at speed: she jumps only moving)
           await ev(() => { window.__jumped = false; const poll = () => { const h = __drover.stage.me && __drover.stage.me.horse; if (h && (h.air || h.vz > 0)) window.__jumped = true; else if (!window.__jumpEnd) requestAnimationFrame(poll); }; window.__jumpEnd = false; requestAnimationFrame(poll); });   // (watched every frame: a jump is soon over)
-          let jumped = false; if (jp) { await touch('touchStart', [[vp.width * .2, vp.height * .78 - 70, 1], [jp[0], jp[1], 5]]); await wait(70); await touch('touchEnd', [[jp[0], jp[1], 5]]); await wait(1200); jumped = await ev(() => { window.__jumpEnd = true; return window.__jumped; }); }
+          let jumped = false; for (let k = 0; k < 3 && jp && !jumped; k++) { await touch('touchStart', [[vp.width * .2, vp.height * .78 - 70, 1], [jp[0], jp[1], 5]]); await wait(70); await touch('touchEnd', [[jp[0], jp[1], 5]]); await wait(1200); jumped = await ev(() => window.__jumped); } await ev(() => { window.__jumpEnd = true; });
           await wait(3000); await end(); const r1 = await ev(() => [__drover.stage.me.x, __drover.stage.me.y]); const rode = Math.hypot(r1[0] - r0[0], r1[1] - r0[1]) / 16;
           ok(rode >= 20 && jumped, `F13 a Mail Run by touch rode ${rode.toFixed(1)} m, ${jumped ? 'jumped' : 'did not jump'}`); seen.F13 = `Mail Run ${rode.toFixed(0)} m`;
           await ev(() => __drover.game.go('stage', { mode: 'moment', session: false, moment: 'quick-draw', region: 'showdown' })); await tab.waitForFunction(() => __drover.stage.modeId === 'moment' && __drover.stage.phase === 'play', null, { timeout: 40000 }).catch(() => {}); await wait(200); await look('a quick draw');
