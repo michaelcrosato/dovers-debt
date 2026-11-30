@@ -181,7 +181,7 @@ body.dd-touch .dd-hud .dd-saved { top: 60px; right: 14px; bottom: auto }
 body.dd-touch .dd-focustag { font-size: 12px }
 @media (orientation: portrait) {
   body.dd-touch .dd-hud .dd-tl { max-width: none }
-  body.dd-touch .dd-hud .dd-tr { right: 14px; text-align: end }
+  body.dd-touch .dd-hud .dd-tr { right: 14px; text-align: end; white-space: normal }
   body.dd-touch .dd-hud .dd-radar { width: 64px; height: 64px }
 }
 .dd-tnote:empty { display: none }

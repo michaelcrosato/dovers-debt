@@ -67,7 +67,7 @@ export class Hud {
     for (const e of [this.radar, this.tl]) e.classList.toggle('dd-tap', on && !!this._wired);   // (tapped only where a tap does something: the Story's)
     const props = ['top', 'left', 'right', 'bottom', 'maxWidth', 'transform'], set = (e, o) => { if (!e) return; for (const k of props) { const v = o[k] === undefined ? '' : typeof o[k] === 'number' ? Math.round(o[k]) + 'px' : o[k]; if (e.style[k] !== v) e.style[k] = v; } };
     const els = [this.tl, this.tr, this.bl, this.sub2, this.toastEl];
-    if (!on || this.el.hidden) { if (this._laid) { this._laid = false; for (const e of els) set(e, {}); } return; }
+    if (!on || this.el.hidden) { if (this._laid) { this._laid = false; for (const e of els) set(e, {}); this.tl.style.visibility = ''; } return; }
     this._laid = true;
     const B = this.el.getBoundingClientRect(), W = B.width, H = B.height, up = H > W, left = !!(L && L.left), m = 14;
     const R = e => { if (!e || e.hidden || !e.offsetParent) return null; const q = e.getBoundingClientRect(); return { x0: q.left - B.left, y0: q.top - B.top, x1: q.right - B.left, y1: q.bottom - B.top, w: q.width, h: q.height }; };
@@ -75,13 +75,21 @@ export class Hud {
     set(this.tl, up ? { right: cw + 8 } : {});
     const tl = R(this.tl) || { y1: 8, x1: m };
     if (up) {   // (the money at the right under the objective, the radar at the left: a drawn gun's rounds lengthen the money's box, never the radar's place)
-      set(this.tr, { top: tl.y1 + 6, right: m, left: 'auto' });
       set(this.bl, { top: tl.y1 + 6, left: m, right: 'auto', bottom: 'auto' });
+      const bl0 = R(this.bl) || { x1: m };
+      set(this.tr, { top: tl.y1 + 6, right: m, left: 'auto', maxWidth: Math.max(120, W - m - bl0.x1 - 10) });   // (beside the radar, wrapping in the room it leaves)
       const tr = R(this.tr) || { y1: tl.y1 }, bl = R(this.bl) || { y1: tl.y1 }, top = Math.max(tl.y1, tr.y1, bl.y1) + 8;
       set(this.sub2, { top, left: m, right: m, bottom: 'auto', transform: 'none' });
       const sy = R(this.sub2);
       set(this.toastEl, { top: sy ? sy.y1 + 6 : top, left: m, right: m, bottom: 'auto', transform: 'none' });
+      // no room for the note between the band and the main pill (the smallest phones, someone speaking): it stands in the
+      // objective's place for its seconds, and the objective comes back after
+      const mp = document.querySelector('#dd-touch .dd-pill.main:not([hidden])'), mq = mp && mp.getBoundingClientRect(), t = R(this.toastEl);
+      const high = !!(t && mq && mq.width && t.y1 > mq.top - B.top - 6);
+      if (high) set(this.toastEl, { top: tl.y0 === undefined ? 8 : tl.y0, left: m, right: cw + 8, bottom: 'auto', transform: 'none' });
+      if (this.tl.style.visibility !== (high ? 'hidden' : '')) this.tl.style.visibility = high ? 'hidden' : '';
     } else {
+      if (this.tl.style.visibility) this.tl.style.visibility = '';
       set(this.tr, { top: 8, right: cw + 8, left: 'auto' });
       set(this.bl, left ? { top: 66, right: m, left: 'auto', bottom: 'auto' } : { top: 66, left: m, right: 'auto', bottom: 'auto' });
       const bl = R(this.bl) || { x1: m, x0: W - m }, pw = L ? L.pills.w : 0;

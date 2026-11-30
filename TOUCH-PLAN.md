@@ -399,3 +399,54 @@ saddle, aiming, Hush, the wheel, satchel, map, journal, a subtitle with a note, 
 - **Performance.** The layer writes the DOM on change only. The perf stage must stay within its limits.
 - **Not in scope:** couch co-op by touch (it needs pads), gyro aim on phones, voice.
 - **Translation follows 52in1's rule:** translated once, never reviewed for quality.
+
+## 10. As built (0.96.0)
+
+What was built, where it departs from §4, and how it measures. `PROGRESS.md` decision 119 is the record.
+
+**The surface** (`ui/touch.js`, `ui/icons.js`):
+- Our own layer (`#dd-touch`) in place of the engine's stock buttons, wired with `input.bindButtons`. Eight fixed slots
+  per orientation (F, A, J, R, W, X, Y, Z as §4.1), each button an inked pictogram with its `action.*` word under it.
+- `u` comes from Button size and is clamped so the block stays right of the middle: on a 320 px phone upright FIRE is
+  71 px and the small slots 47 px; nothing is under 44.
+- Left hand mirrors it; Button opacity applies to the layer; Hidden shows none while the stick and the look still work.
+- No slot packs or slides. A slot shows or hides; X is RELOAD with a gun out and FIGHT with none; Y is HUSH, CAMERA or
+  SIGN by that priority.
+
+**Pills** (§4.2, departing in their shape):
+- A row that wraps from the corner upward (the main pill nearest the thumb), at most four, above the cluster and in
+  its half. Where they stand wholly above the stick's zone (a small phone upright) they may use the full width.
+- A pill acts as the finger lifts; a hold pill (searching, calming) presses on touch and fills; a finger that strays
+  more than 12 px cancels.
+- A pill that would stand over a HUD box hides, the last first. The main pill never hides; the HUD gives way to it
+  (below).
+
+**The HUD on touch** (§4.7, departing upright):
+- On its side: the objective top-left with the radar and rings under it, money top-right beside the menu, subtitles
+  and notes centred between the radar and the pills.
+- Upright: the objective in the top row with the menu; the radar and rings under it **at the left** (not the right:
+  at 320 px the right column is the pills' and the cluster's); the money beside the radar, wrapping in what room is
+  left; subtitles, then notes, full width under them.
+- On the smallest phones, with someone speaking and a pill showing, a note has no room under the band: it stands in
+  the objective's place for its seconds, and the objective comes back after.
+- A tap on the radar opens the map, on the objective the journal; both act on lift.
+
+**Contact, swipes, assists, multitouch:** as §4.2–§4.5. Close to someone is 3 m within 60° of Jo's facing; a tapped
+target holds 6 s within 12 m; Hush paints the foe nearest a tap. Saddle cruise asks for a canter (gait 3) when the
+horse is slower, since cruising alone only keeps a pace. A round's aim help turns the rider within 35° and 60 m.
+Haptics are a `navigator.vibrate` pulse on a hit or a kill (10–45 ms), on touch with Vibration above zero.
+
+**The camera upright** (§4.6): the vertical field opens to `2·atan(tan 24° / aspect)` (at most 88°, never under 62°)
+and the camera stands 1.15 × further back; aiming keeps the 48° ratio. On its side and on a desktop it is as before.
+
+**Lines:** nine new, each with a note: `touch.care` (max 16), the seven tutorial `.touch` siblings of §4.2, and
+`mode.results.back.touch` (the results card says it flicks away). `T()` picks an `id.touch` line when the last device
+is touch.
+
+**No engine change.** `ENGINE-CHANGES.md` has no change 12.
+
+**How it measures:** STAGE_RESULTS
+
+**Left open:**
+- On the smallest phone upright, two pills fit above the cluster at once; a third waits (it hides, the last first).
+- Long panel rows clip at the panel's edge as they scroll, as on a desktop.
