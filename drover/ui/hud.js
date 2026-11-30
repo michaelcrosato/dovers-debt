@@ -67,8 +67,11 @@ export class Hud {
     for (const e of [this.radar, this.tl]) e.classList.toggle('dd-tap', on && !!this._wired);   // (tapped only where a tap does something: the Story's)
     const props = ['top', 'left', 'right', 'bottom', 'maxWidth', 'transform'], set = (e, o) => { if (!e) return; for (const k of props) { const v = o[k] === undefined ? '' : typeof o[k] === 'number' ? Math.round(o[k]) + 'px' : o[k]; if (e.style[k] !== v) e.style[k] = v; } };
     const els = [this.tl, this.tr, this.bl, this.sub2, this.toastEl];
-    if (!on || this.el.hidden) { if (this._laid) { this._laid = false; for (const e of els) set(e, {}); this.tl.style.visibility = ''; } return; }
+    const vis = (e, show) => { if (e && e.style.visibility !== (show ? '' : 'hidden')) e.style.visibility = show ? '' : 'hidden'; };
+    if (!on || this.el.hidden) { if (this._laid) { this._laid = false; for (const e of els) { set(e, {}); vis(e, true); } } return; }
     this._laid = true;
+    // the weapon wheel open: the words said and the note wait under it (on its side they stand where its top weapon is)
+    const wheel = !!this.el.querySelector(':scope > .dd-wheel:not([hidden])'); vis(this.sub2, !wheel); vis(this.toastEl, !wheel);
     const B = this.el.getBoundingClientRect(), W = B.width, H = B.height, up = H > W, left = !!(L && L.left), m = 14;
     const R = e => { if (!e || e.hidden || !e.offsetParent) return null; const q = e.getBoundingClientRect(); return { x0: q.left - B.left, y0: q.top - B.top, x1: q.right - B.left, y1: q.bottom - B.top, w: q.width, h: q.height }; };
     const ca = this.game.cornerArea && this.game.cornerArea(), cw = ca ? Math.max(52, W - ca.x0 * W / (this.game.W || W)) : 52;   // (the corner's buttons: the menu, and full screen when it shows)
@@ -87,9 +90,9 @@ export class Hud {
       const mp = document.querySelector('#dd-touch .dd-pill.main:not([hidden])'), mq = mp && mp.getBoundingClientRect(), t = R(this.toastEl);
       const high = !!(t && mq && mq.width && t.y1 > mq.top - B.top - 6);
       if (high) set(this.toastEl, { top: tl.y0 === undefined ? 8 : tl.y0, left: m, right: cw + 8, bottom: 'auto', transform: 'none' });
-      if (this.tl.style.visibility !== (high ? 'hidden' : '')) this.tl.style.visibility = high ? 'hidden' : '';
+      vis(this.tl, !high);
     } else {
-      if (this.tl.style.visibility) this.tl.style.visibility = '';
+      vis(this.tl, true);
       set(this.tr, { top: 8, right: cw + 8, left: 'auto' });
       set(this.bl, left ? { top: 66, right: m, left: 'auto', bottom: 'auto' } : { top: 66, left: m, right: 'auto', bottom: 'auto' });
       const bl = R(this.bl) || { x1: m, x0: W - m }, pw = L ? L.pills.w : 0;

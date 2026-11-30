@@ -1143,6 +1143,15 @@
     "action.whistle": "Whistle",
     "action.sign": "Sign",
     "action.camera": "Camera",
+    "touch.care": "Care",
+    "m1.obj.greet.touch": "Greet Hattie, Sid and Amos Calder: walk up to each and tap Greet ({n} of 3)",
+    "m1.obj.tend.touch": "Brush Juniper and feed her (tap her, or Care beside her)",
+    "m1.obj.tend_feed.touch": "Juniper is brushed: now feed her (tap her, then Feed)",
+    "m1.obj.tend_brush.touch": "Juniper is fed: now brush her (tap her, then Brush)",
+    "m3.obj.sid.touch": "Back at camp: greet Sid (walk up to him and tap Greet)",
+    "m2.hattie.hush.touch": "Breathe out. Tap {key:hush} while you aim and the world slows. Tap each of them, then {key:hush} again.",
+    "m3.hattie.hush.touch": "Hush again, but slower. Tap each one yourself to mark him. Then tap {key:hush} again.",
+    "mode.results.back.touch": "Tap here, or flick the card away, to return to the title",
     "engine.key.space": "Space",
     "engine.key.shift_left": "Shift",
     "engine.key.shift_right": "R Shift",
@@ -1457,7 +1466,16 @@
     "action.wheel": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It opens the weapon wheel to choose a gun, the bow or the knife.",
     "action.whistle": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. It whistles for Jo's horse.",
     "action.sign": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. Held, Sign reads tracks (Jo's own word): the prints brighten and the trail is pointed.",
-    "action.camera": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. In the saddle, it switches to the cinematic camera (and rides on to the waypoint by itself)."
+    "action.camera": "A round on-screen button on a phone or tablet, about 60 pixels wide, shown in capitals: keep it to one short word. In the saddle, it switches to the cinematic camera (and rides on to the waypoint by itself).",
+    "touch.care": "On a phone or tablet, a button beside Jo's horse that opens the horse's own actions (pat, brush, feed, follow): one short word.",
+    "m1.obj.greet.touch": "The objective on a phone or tablet, where Jo greets people by walking up to them and tapping the 'Greet' button that appears (no aiming). Greet is the word on that button.",
+    "m1.obj.tend.touch": "The objective on a phone or tablet: a tap on the horse, or the 'Care' button beside her, shows her actions.",
+    "m1.obj.tend_feed.touch": "The objective on a phone or tablet: a tap on the horse shows her actions; Feed is one of them.",
+    "m1.obj.tend_brush.touch": "The objective on a phone or tablet: a tap on the horse shows her actions; Brush is one of them.",
+    "m3.obj.sid.touch": "The objective on a phone or tablet, where Jo greets people by walking up to them and tapping the 'Greet' button that appears.",
+    "m2.hattie.hush.touch": "Hattie teaches Hush on a phone or tablet: Jo taps the Hush button while aiming (time slows), taps each outlaw on the screen to mark him, then taps Hush again and every marked one is shot. {key:hush} is that button's word.",
+    "m3.hattie.hush.touch": "Hattie on a phone or tablet: in Hush Jo taps each outlaw on the screen herself to mark him, then taps the Hush button again to fire.",
+    "mode.results.back.touch": "On a phone or tablet, the button under a round's results: a tap on it, or a flick of the results card, goes back to the title menu."
   },
   "max": {
     "mode.bounty.progress": 24,
@@ -1474,7 +1492,8 @@
     "action.wheel": 8,
     "action.whistle": 8,
     "action.sign": 8,
-    "action.camera": 8
+    "action.camera": 8,
+    "touch.care": 16
   },
   "names": ["Drover's Debt","Jo Tallis","Wes Tallis","Coldwater Basin","Juniper","Dun","Ida Beck","Lyle Pruitt","Martha Hollis","Tomas Ruiz","Ade Okafor","Wade Coyle","Nell Sorensen","Doc Hale","Fen Whitlow","Otis Crane","Rosa Delgado","Clara Vance","Cal Fenn","Jesse Ortiz","Old Mick","Danny Hollis","Abel Strand","Sid Vargas","Pete Gale","Mose Amble","Ruth Calder","Amos Calder","Hattie Lund","Three Cottonwoods","Tallow Springs","Bitter Ford","Gallows Notch","Pike's Windmill","The Sentinel","Anvil Butte","Painted Draw","Bone Flats","Cairn Hill","Cyrus Pell","Tom Ferris","Silas Rook","Notch boys"],
   "brief": "Drover's Debt is an original western set in the autumn of 1886, the last season of the open range, in an invented valley called the Coldwater Basin. The player is Jo Tallis, a woman in her late twenties, the wrangler of a small cattle outfit: she looks after its saddle horses. Rustlers have stolen the horses, and the outfit owes a land company $200 by the third sundown. The tone is dry, humane and unhurried; people speak plainly and briefly, never in a cartoon accent. Hush is Jo's own word for the moment she slows the world to aim (a gunfighter's calm); Sign is her word for reading tracks. Mail Run, Posse and Showdown are the names of three ways to play with friends.\n\nLines with ids starting engine. are the engine's own words (its pause menu, settings, controls screen, save slots, notices, key names); keep them short."
@@ -1627,13 +1646,57 @@ body.dd-safe .dd-hitmark.kill { filter: none; outline: 2px dashed #ff5a3a; outli
   .dd-menu button { min-height: 40px; padding: 7px 14px }
   .dd-foot { margin-top: 10px }
 }
-/* a touch screen (ui/touch.js, ui/hud.js touchFit): the prompts are buttons a thumb's height, above the touch buttons
-   (on its side) or beside them (upright); a weapon on the wheel is tapped */
-.dd-hud.touch .dd-prompt { pointer-events: auto; min-height: 44px; display: flex; align-items: center; white-space: normal; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-color: rgba(255,217,138,.55) }
-.dd-hud.touch .dd-prompt.on { background: rgba(255,255,255,.28) }
-.dd-hud.touch.tall .dd-prompts { left: auto; transform: none; flex-direction: column; align-items: flex-end }
-.dd-wedge { pointer-events: auto; min-height: 44px; cursor: pointer }
-@media (pointer: coarse) { .dd-menu button { min-height: 44px } }   /* (the title's entries a thumb's height on a phone, held either way) */</style>
+@media (pointer: coarse) { .dd-menu button { min-height: 44px } }   /* (the title's entries a thumb's height on a phone, held either way) */
+/* ---- a touch screen (TOUCH-PLAN.md; ui/touch.js, ui/hud.js touchLayout): every rule under body.dd-touch or #dd-touch, so
+   a desktop's, a TV's and a pad's HUD stand as they always have ---- */
+#dd-touch { position: absolute; inset: 0; z-index: 9; pointer-events: none; touch-action: none; -webkit-user-select: none; user-select: none }
+#dd-touch[hidden], #dd-touch [hidden] { display: none !important }
+#dd-touch .dd-tbox { position: absolute; inset: 0; pointer-events: none }
+#dd-touch .dd-tb { position: absolute; pointer-events: auto; box-sizing: border-box; border-radius: 50%; border: 2px solid rgba(241,230,207,.5); background: rgba(22,15,10,.58); color: #f4ead6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; margin: 0; touch-action: none; -webkit-tap-highlight-color: transparent; font: 700 11px system-ui, -apple-system, sans-serif; letter-spacing: .03em; transition: transform .06s, background .1s; cursor: pointer }
+#dd-touch .dd-tb svg { width: 46%; height: 46%; flex: none }
+#dd-touch .dd-tb.sm { letter-spacing: 0 } #dd-touch .dd-tb.sm svg { width: 42%; height: 42% }
+#dd-touch .dd-tb span { max-width: 88%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; text-shadow: 0 1px 2px #000 }
+#dd-touch .dd-tb.on { background: rgba(255,255,255,.34); border-color: #fff; transform: scale(.94) }
+#dd-touch .dd-tb.lit { background: rgba(181,118,42,.88); border-color: #ffd98a }
+#dd-touch .dd-tb[data-slot=F] { background: rgba(120,36,22,.66); border-color: rgba(255,206,170,.75) }
+#dd-touch .dd-tb[data-slot=F].on { background: rgba(255,150,120,.5) }
+#dd-touch .dd-pills { position: absolute; display: flex; flex-flow: row-reverse wrap-reverse; justify-content: flex-start; align-content: flex-start; gap: 8px; pointer-events: none }   /* (from the corner: the main pill nearest the thumb, the rest beside it, rows upward) */
+#dd-touch.lefty .dd-pills { flex-flow: row wrap-reverse }
+#dd-touch .dd-pill { pointer-events: auto; position: relative; overflow: hidden; box-sizing: border-box; min-height: 46px; max-width: 100%; display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 24px; border: 1px solid rgba(255,217,138,.6); background: rgba(22,15,10,.82); color: #f1e6cf; font: 600 15px system-ui, -apple-system, sans-serif; line-height: 1.2; text-align: start; touch-action: none; -webkit-tap-highlight-color: transparent; cursor: pointer }
+#dd-touch .dd-pill.main { min-height: 54px; font-size: 16px; background: rgba(66,42,20,.9); border-color: #e8b46a }
+#dd-touch .dd-pill kbd { flex: none; font: 700 11px system-ui, sans-serif; border: 1px solid #e8b46a; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: #ffd98a }
+#dd-touch .dd-pill.on { background: rgba(255,255,255,.3) }
+#dd-touch .dd-pill i { position: absolute; left: 0; bottom: 0; height: 4px; background: #e8b46a }
+body.dd-touch .dd-hud .dd-prompts { display: none }
+body.dd-touch .dd-hud .dd-tl { max-width: min(42%, 420px); min-height: 44px; box-sizing: border-box }
+body.dd-touch .dd-hud .dd-tap { pointer-events: auto; cursor: pointer }
+body.dd-touch .dd-hud .dd-tl .obj { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(15px * var(--ts)) }
+body.dd-touch .dd-hud .dd-tr { padding: 3px 9px 4px }
+body.dd-touch .dd-hud .dd-tr .big { font-size: calc(16px * var(--ts)) }
+body.dd-touch .dd-hud .dd-tr .sub { font-size: calc(12px * var(--ts)) }
+body.dd-touch .dd-hud .dd-bl { gap: 6px; align-items: flex-start }
+body.dd-touch .dd-hud .dd-radar { width: 72px; height: 72px }
+body.dd-touch .dd-hud .dd-rings { transform: scale(.8); transform-origin: top left }
+body.dd-touch .dd-hud .dd-say { font-size: calc(14px * var(--ts)); pointer-events: auto; touch-action: none }
+body.dd-touch .dd-hud .dd-tnote { position: absolute; padding: 5px 12px; border-radius: 6px; background: rgba(16,11,7,.7); color: #f1e6cf; font-size: calc(14px * var(--ts)); text-align: center; text-shadow: 0 1px 2px #000; pointer-events: auto; touch-action: none }
+body.dd-touch .dd-hud .dd-saved { top: 60px; right: 14px; bottom: auto }
+body.dd-touch .dd-focustag { font-size: 12px }
+@media (orientation: portrait) {
+  body.dd-touch .dd-hud .dd-tl { max-width: none }
+  body.dd-touch .dd-hud .dd-tr { right: 14px; text-align: end; white-space: normal }
+  body.dd-touch .dd-hud .dd-radar { width: 64px; height: 64px }
+}
+.dd-tnote:empty { display: none }
+body.dd-touch .dd-wheel { pointer-events: auto; touch-action: none }
+body.dd-touch .dd-panel { display: flex; flex-direction: column; overflow: hidden; touch-action: pan-y }   /* (its rows scroll under a finger, the hints stay below them; a flick sideways is the panel's own: it closes it) */
+body.dd-touch .dd-panel-cols { flex: 1 1 auto; min-height: 0; overflow-y: auto; touch-action: pan-y }
+body.dd-touch .dd-panel-foot { position: static; flex: none; margin: 8px 0 0; padding: 0 }
+body.dd-touch .dd-results .act { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1px solid #8a6a40; border-radius: 22px; background: rgba(181,118,42,.18); pointer-events: auto }
+body.dd-touch .dd-panel-row { min-height: 44px; box-sizing: border-box; align-items: center; padding: 6px 10px }
+body.dd-touch .dd-panel-foot { gap: 10px }
+body.dd-touch .dd-panel-foot .act { min-height: 44px; min-width: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid rgba(232,196,138,.55); border-radius: 22px; background: rgba(66,42,20,.6) }
+body.dd-touch .dd-panel-foot .act kbd { display: none }
+body.dd-touch .dd-wedge { pointer-events: auto; min-height: 48px; min-width: 88px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; cursor: pointer }</style>
 </head>
 <body>
 <div id="e3-boot" role="status" style="position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:28px;background:#160f0a"><span style="display:block;height:4px;max-width:440px;overflow:hidden;background:#ffffff14"><span style="display:block;width:30%;height:100%;background:#b5762a"></span></span></div>
@@ -53678,25 +53741,25 @@ function orbParts(B4, a4, t4) {
   p4[2] = a4.y / U4;
   B4.glow.ball(p4, r4 * u4, r4 * u4, r4 * u4, a4.flash > 0 ? [1, 1, 1] : c4);
   B4.halo.ball(p4, r4 * 1.45 * u4, r4 * 1.45 * u4, r4 * 1.45 * u4, c4.map((v4) => v4 * 0.4 * fade));
-  const dot2 = lin(o4.core || "#f4e6ff");
+  const dot3 = lin(o4.core || "#f4e6ff");
   for (let i4 = 0; i4 < 3; i4++) {
     const an4 = t4 * 4 + i4 * TAU / 3;
     q4[0] = p4[0] + Math.cos(an4) * r4 * 1.9 * u4;
     q4[1] = p4[1] + Math.sin(an4 * 1.3) * 2 * u4;
     q4[2] = p4[2] + Math.sin(an4) * r4 * 1.9 * u4;
-    B4.glow.ball(q4, 0.7 * u4, 0.7 * u4, 0.7 * u4, dot2);
+    B4.glow.ball(q4, 0.7 * u4, 0.7 * u4, 0.7 * u4, dot3);
   }
 }
 function makeCapes(world) {
-  const SLOT = 8, mat = world._obj(new Cf({ color: "#ffffff", gradientMap: TOON_BANDS, vertexColors: true, side: p }));
+  const SLOT2 = 8, mat = world._obj(new Cf({ color: "#ffffff", gradientMap: TOON_BANDS, vertexColors: true, side: p }));
   let cap = 0, mesh = null, pos, col, n4 = 0;
   function grow(c4) {
     cap = c4;
-    pos = new Float32Array(cap * SLOT * 2 * 3);
-    col = new Float32Array(cap * SLOT * 2 * 3);
+    pos = new Float32Array(cap * SLOT2 * 2 * 3);
+    col = new Float32Array(cap * SLOT2 * 2 * 3);
     const idx = [];
-    for (let s4 = 0; s4 < cap; s4++) for (let i4 = 0; i4 < SLOT - 1; i4++) {
-      const a4 = (s4 * SLOT + i4) * 2;
+    for (let s4 = 0; s4 < cap; s4++) for (let i4 = 0; i4 < SLOT2 - 1; i4++) {
+      const a4 = (s4 * SLOT2 + i4) * 2;
       idx.push(a4, a4 + 1, a4 + 2, a4 + 1, a4 + 3, a4 + 2);
     }
     const geo = new Wn();
@@ -53730,8 +53793,8 @@ function makeCapes(world) {
         pos.set(p0);
         col.set(c0);
       }
-      const c4 = flash ? FLASH : lin(rig.C.cape), base2 = n4 * SLOT * 2 * 3;
-      for (let i4 = 0; i4 < SLOT; i4++) {
+      const c4 = flash ? FLASH : lin(rig.C.cape), base2 = n4 * SLOT2 * 2 * 3;
+      for (let i4 = 0; i4 < SLOT2; i4++) {
         const j4 = Math.min(i4, Lc4.length - 1), a4 = Lc4[j4], b4 = Rc4[j4], o4 = base2 + i4 * 6;
         pos[o4] = a4.x / U4;
         pos[o4 + 1] = (a4.z + sink) / U4;
@@ -53748,7 +53811,7 @@ function makeCapes(world) {
     end() {
       const g4 = mesh.geometry;
       mesh.visible = n4 > 0;
-      g4.setDrawRange(0, n4 * (SLOT - 1) * 6);
+      g4.setDrawRange(0, n4 * (SLOT2 - 1) * 6);
       g4.attributes.position.needsUpdate = g4.attributes.color.needsUpdate = true;
       g4.computeVertexNormals();
     }
@@ -55095,8 +55158,8 @@ var World3D = class {
     this.scene.add(p4.mesh);
     return p4;
   }
-  _prop(kind, x4, y4, z4, yaw, shape2, upright2 = false, fixed = false, mass = 0.5) {
-    const half = yaw / 2, rot = upright2 ? Z_UP : { x: 0, y: 0, z: Math.sin(half), w: Math.cos(half) };
+  _prop(kind, x4, y4, z4, yaw, shape2, upright = false, fixed = false, mass = 0.5) {
+    const half = yaw / 2, rot = upright ? Z_UP : { x: 0, y: 0, z: Math.sin(half), w: Math.cos(half) };
     const body2 = this.pw.createRigidBody((fixed ? bg2.RigidBodyDesc.fixed() : bg2.RigidBodyDesc.dynamic()).setTranslation(x4, y4, z4).setRotation(rot).setLinearDamping(0.3).setAngularDamping(0.8));
     const col = this.pw.createCollider(shape2.setDensity(mass).setFriction(0.7).setRestitution(0.05).setCollisionGroups(fixed ? GROUPS.level : GROUPS.prop), body2);
     const p4 = { kind, x: x4, y: y4, z: z4, q: [rot.x, rot.y, rot.z, rot.w], body: body2, col, hit: 0, mesh: null, data: {} };
@@ -55667,14 +55730,14 @@ Object.assign(World3D.prototype, {
    *  camera whose colors follow where it looks (up: top; level: horizon; down: ground), for a world seen from inside
    *  it (first person, an open world); the fog takes the horizon's color unless it says its own */
   _dome(sky, o4) {
-    const { positionLocal, mix, max, pow, dot: dot2, clamp: cl4, smoothstep, color: color2, uniform, float, select, vec3 } = three_tsl_min_exports;
+    const { positionLocal, mix, max, pow, dot: dot3, clamp: cl4, smoothstep, color: color2, uniform, float, select, vec3 } = three_tsl_min_exports;
     const U32 = (c4) => uniform(new pn(c4)), SU = this._skyU = { top: U32(sky.top || "#3f74c4"), horizon: U32(sky.horizon || "#cfe0ee"), ground: U32(sky.ground || sky.horizon || "#8a8a88"), sun: U32(typeof sky.sun === "string" ? sky.sun : "#fff1c8"), haze: uniform(sky.haze || 0) };
     const dir = positionLocal.normalize(), y4 = dir.y, top = SU.top, hor = SU.horizon, gnd = SU.ground;
     const above = mix(hor, top, pow(cl4(y4, 0, 1), float(sky.curve ?? 0.55))), below = mix(hor, gnd, cl4(y4.negate().mul(4), 0, 1));
     let col = select(y4.greaterThan(0), above, below);
     this._sunU = uniform(new ws(0, 1, 0));
     if (sky.sun !== false && o4.sun) {
-      const sc4 = SU.sun, c4 = max(dot2(dir, this._sunU), 0);
+      const sc4 = SU.sun, c4 = max(dot3(dir, this._sunU), 0);
       col = col.add(sc4.mul(pow(c4, 6).mul(0.18).add(pow(c4, 64).mul(0.35)).add(smoothstep(float(0.9993), float(0.9996), c4).mul(2.2))));
     }
     col = mix(col, hor, SU.haze.mul(float(1).sub(cl4(y4.abs().mul(6), 0, 1))));
@@ -56364,7 +56427,7 @@ function makeFX(world) {
   post.outputColorTransform = false;
   const scenePass = pass(world.scene, world.camera.persp);
   scenePass.setMRT(mrt({ output, mask: float(0) }));
-  const colTex = scenePass.getTextureNode("output"), maskTex = scenePass.getTextureNode("mask"), INK2 = vec3(0.047, 0.031, 0.094);
+  const colTex = scenePass.getTextureNode("output"), maskTex = scenePass.getTextureNode("mask"), INK3 = vec3(0.047, 0.031, 0.094);
   const sceneAt = (u4) => sRGBTransferOETF(colTex.sample(u4).rgb), maskAt = (u4) => maskTex.sample(u4).r;
   const keep = (m4) => select(UF.apply.equal(0), float(1), select(UF.apply.equal(1), m4, float(1).sub(m4)));
   function cel() {
@@ -56376,7 +56439,7 @@ function makeFX(world) {
       edge = max(edge, luminance(sceneAt(u4.add(d4))).sub(l4));
       rim = max(rim, m4.sub(maskAt(u4.add(d4))));
     }
-    return mix(c4, min(max(mix(punched, INK2, max(smoothstep(0.16, 0.36, edge), rim).mul(UF.ink)), vec3(0)), vec3(1)), keep(m4));
+    return mix(c4, min(max(mix(punched, INK3, max(smoothstep(0.16, 0.36, edge), rim).mul(UF.ink)), vec3(0)), vec3(1)), keep(m4));
   }
   function pixel() {
     const u4 = uv2(), res = vec2(1).div(UF.texel), blk = floor(u4.mul(res).div(UF.px)), cu3 = blk.add(0.5).mul(UF.px).div(res), c4 = sceneAt(cu3);
@@ -56522,8 +56585,11 @@ var { clamp: clamp2, lerp: lerp2, approach: approach2 } = E5;
 var TAU2 = Math.PI * 2;
 var PI2 = Math.PI;
 var M4 = 16;
-var T5 = (id3, v4) => E5.t(id3, v4);
-var VERSION = "0.95.0";
+var T5 = (id3, v4) => {
+  const g4 = E5.current;
+  return E5.t(g4 && g4.input && g4.input.lastDevice === "touch" && E5.lang.has(id3 + ".touch") ? id3 + ".touch" : id3, v4);
+};
+var VERSION = "0.96.0";
 var MOVES = /* @__PURE__ */ new Set(["mvUp", "mvDown", "mvLeft", "mvRight"]);
 var engineControl = E5.lang.control.bind(E5.lang);
 var keysOf = null;
@@ -57095,9 +57161,9 @@ var resample = (p4, step) => {
   }
   return out;
 };
-function lay(line, W4, H6, C5, flat, dirt, best) {
-  for (let i4 = 0; i4 < line.length - 1; i4++) {
-    const [x0, y0, h0] = line[i4], [x1, y1, h1] = line[i4 + 1];
+function lay(line2, W4, H6, C5, flat, dirt, best) {
+  for (let i4 = 0; i4 < line2.length - 1; i4++) {
+    const [x0, y0, h0] = line2[i4], [x1, y1, h1] = line2[i4 + 1];
     for (let cj = Math.max(0, Math.floor((Math.min(y0, y1) - flat - 4) / RS2)); cj <= Math.min(RN2 - 1, Math.ceil((Math.max(y0, y1) + flat + 4) / RS2)); cj++)
       for (let ci4 = Math.max(0, Math.floor((Math.min(x0, x1) - flat - 4) / RS2)); ci4 <= Math.min(RN2 - 1, Math.ceil((Math.max(x0, x1) + flat + 4) / RS2)); ci4++) {
         const [d4, t4] = segD(ci4 * RS2, cj * RS2, x0, y0, x1, y1), k4 = cj * RN2 + ci4;
@@ -57175,7 +57241,7 @@ function planBasin() {
       p4 = p4.concat(w4 ? seg.slice(1) : seg);
     }
     p4 = resample(chaikin(p4, 3), 6);
-    const raw = p4.map((q4) => height(q4[0] * M5, q4[1] * M5) / M5), line = p4.map((q4, i4) => {
+    const raw = p4.map((q4) => height(q4[0] * M5, q4[1] * M5) / M5), line2 = p4.map((q4, i4) => {
       let s4 = 0, w4 = 0;
       for (let k4 = -5; k4 <= 5; k4++) {
         s4 += raw[clamp3(i4 + k4, 0, raw.length - 1)];
@@ -57183,13 +57249,13 @@ function planBasin() {
       }
       return [q4[0], q4[1], s4 / w4];
     });
-    for (const q4 of line) {
+    for (const q4 of line2) {
       if (rs3(CRD, q4[0], q4[1]) < 8) q4[2] = Math.max(q4[2], rs3(CRH, q4[0], q4[1]) + 0.3);
     }
-    for (let i4 = 1; i4 < line.length; i4++) line[i4][2] = Math.max(line[i4][2], line[i4 - 1][2] - Math.hypot(line[i4][0] - line[i4 - 1][0], line[i4][1] - line[i4 - 1][1]) * 0.25);
-    for (let i4 = line.length - 2; i4 >= 0; i4--) line[i4][2] = Math.max(line[i4][2], line[i4 + 1][2] - Math.hypot(line[i4][0] - line[i4 + 1][0], line[i4][1] - line[i4 + 1][1]) * 0.25);
-    roads.push({ id: R4.id, pts: line });
-    lay(line, RW, RH, RC2, 9, 5, best);
+    for (let i4 = 1; i4 < line2.length; i4++) line2[i4][2] = Math.max(line2[i4][2], line2[i4 - 1][2] - Math.hypot(line2[i4][0] - line2[i4 - 1][0], line2[i4][1] - line2[i4 - 1][1]) * 0.25);
+    for (let i4 = line2.length - 2; i4 >= 0; i4--) line2[i4][2] = Math.max(line2[i4][2], line2[i4 + 1][2] - Math.hypot(line2[i4][0] - line2[i4 + 1][0], line2[i4][1] - line2[i4 + 1][1]) * 0.25);
+    roads.push({ id: R4.id, pts: line2 });
+    lay(line2, RW, RH, RC2, 9, 5, best);
   }
   const rl4 = resample(chaikin(RAIL, 2), 6), rr3 = rl4.map((q4) => baseH(q4[0], q4[1]));
   railLine = rl4.map((q4, i4) => {
@@ -57236,9 +57302,9 @@ var LOTS = [
   ["depot", "place.depot", 1300, "n", 18, 10, 6.4, [6, 20], ["#8a6a3a", "#e8d098"]]
 ];
 var HOMES = [["home1", 1176, 1010], ["home2", 1200, 1008], ["home3", 1228, 1006], ["home4", 1188, 1074], ["home5", 1214, 1074], ["home6", 1262, 1078], ["home7", 1282, 1076], ["home8", 1160, 1068]];
-var BUILDINGS = LOTS.map(([id3, line, x4, side, w4, d4, h4, open, c4]) => {
+var BUILDINGS = LOTS.map(([id3, line2, x4, side, w4, d4, h4, open, c4]) => {
   const front = side === "n" ? STREET.y - STREET.half : STREET.y + STREET.half, y4 = side === "n" ? front - d4 / 2 - 2.6 : front + d4 / 2 + 2.6;
-  return { id: id3, line, x: x4, y: y4, w: w4, d: d4, h: h4, side, open, c: c4, door: [x4, side === "n" ? front - 1.2 : front + 1.2] };
+  return { id: id3, line: line2, x: x4, y: y4, w: w4, d: d4, h: h4, side, open, c: c4, door: [x4, side === "n" ? front - 1.2 : front + 1.2] };
 }).concat(HOMES.map(([id3, x4, y4]) => ({ id: id3, line: "place.home", x: x4, y: y4, w: 8, d: 7, h: 4.6, side: y4 < STREET.y ? "n" : "s", open: [0, 24], c: ["#8a7a62", "#d8c8a8"], home: true, door: [x4, y4 < STREET.y ? y4 + 4.2 : y4 - 4.2] })));
 var byId = Object.fromEntries(BUILDINGS.map((b4) => [b4.id, b4]));
 function isOpen(b4, h4) {
@@ -59496,9 +59562,10 @@ var ChaseCam = class {
       if (this.base === void 0) this.base = this.yaw - this.orbit;
       this.yaw += angDiff(this.yaw, this.base + this.orbit) * Math.min(1, dt3 * 14);
     }
-    const sp2 = Math.min(1, r4.speed / 200), K4 = this.k, A4 = this.aimK;
-    const dist = lerp2(lerp2(3.7, 6 * (1 + sp2 * 0.18), K4), lerp2(2.9, 5, K4), A4) * M4;
-    const narrow = Math.max(0.25, Math.min(1, (o4.aspect || 16 / 9) / (4 / 3)));
+    const sp2 = Math.min(1, r4.speed / 200), K4 = this.k, A4 = this.aimK, asp = o4.aspect || 16 / 9;
+    const fov0 = asp < 1 ? Math.max(this.fov, Math.min(88, 2 * Math.atan(Math.tan(24 * Math.PI / 180) / asp) * 180 / Math.PI)) : this.fov, back = asp < 1 ? 1.15 : 1;
+    const dist = lerp2(lerp2(3.7, 6 * (1 + sp2 * 0.18), K4), lerp2(2.9, 5, K4), A4) * M4 * back;
+    const narrow = Math.max(0.25, Math.min(1, asp / (4 / 3)));
     const height2 = lerp2(lerp2(1.75, 2.55, K4), lerp2(1.72, 3.1, K4), A4) * M4, side = lerp2(lerp2(0.62, 0.35, K4), lerp2(1.05, 1.35, K4), A4) * M4 * narrow;
     const cp2 = Math.cos(this.pitch), f4 = [Math.cos(this.yaw) * cp2, Math.sin(this.yaw) * cp2, Math.sin(this.pitch)], rt3 = [-Math.sin(this.yaw), Math.cos(this.yaw), 0];
     const pv2 = [r4.x + rt3[0] * side, r4.y + rt3[1] * side, r4.z + height2];
@@ -59512,7 +59579,7 @@ var ChaseCam = class {
     if (z4 < g4) z4 = g4;
     this.kickV = (this.kickV - 260 * this.kickX * dt3) / (1 + 22 * dt3 + 260 * dt3 * dt3);
     this.kickX += this.kickV * dt3;
-    this.pose = { x: x4, y: y4, z: z4, yaw: this.yaw, pitch: this.pitch - 0.04 + this.kickX, roll: 0, fov: lerp2(this.fov + sp2 * 8 * K4, 48, A4), near: 1.2 };
+    this.pose = { x: x4, y: y4, z: z4, yaw: this.yaw, pitch: this.pitch - 0.04 + this.kickX, roll: 0, fov: lerp2(fov0 + sp2 * 8 * K4, 48 * fov0 / this.fov, A4), near: 1.2 };
     return this.pose;
   }
   /** the world direction of a stick push [x, y] (x right, y down the screen) seen from this camera */
@@ -61056,112 +61123,404 @@ function muzzleOf(p4) {
   return [G4.o[0] + G4.f[0] * len2 * b4.k, G4.o[1] + G4.f[1] * len2 * b4.k, G4.o[2] + G4.f[2] * len2 * b4.k];
 }
 
-// drover/ui/touch.js
-var TOUCH = {
-  story: ["sign", "hush", "whistle", "camera", "reload", "melee", "use", "wheel", "sprint", "aim", "jump", "fire"],
-  stage: ["use", "sprint", "jump", "fire"]
+// drover/ui/icons.js
+var INK = "#1b130c";
+var PALE = "#f4ead6";
+var line = (d4) => `<path d="${d4}" fill="none" stroke="${INK}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d4}" fill="none" stroke="${PALE}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+var fill = (d4) => `<path d="${d4}" fill="${PALE}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>`;
+var dot2 = (x4, y4, r4) => `<circle cx="${x4}" cy="${y4}" r="${r4}" fill="${PALE}" stroke="${INK}" stroke-width="2" paint-order="stroke"/>`;
+var ICONS = {
+  // a revolver, side on: barrel, cylinder, grip
+  fire: fill("M3 8.5h13l1.5-1.5h3.5v3.5h-3l-1 1.5h-2.5l-1.5 1.5H11l-1.6 5.5H5.6l1.8-6.5H3z") + dot2(14.5, 10.6, 1.1),
+  // the sights: a ring and its cross
+  aim: line("M12 3.5v4.5M12 16v4.5M3.5 12H8M16 12h4.5") + line("M12 6.6a5.4 5.4 0 1 0 .01 0z"),
+  // up and over: an arrow above a line of ground
+  jump: line("M12 15.5V5M7.5 9.5 12 5l4.5 4.5M5 19.5h14"),
+  // running: two chevrons ahead
+  sprint: line("M5 6.5l6 5.5-6 5.5M12.5 6.5l6 5.5-6 5.5"),
+  // a spur's rowel: a star of points round a hub, on its shank
+  spur: line("M3.5 13.5h7") + line("M15.5 7v2.4M15.5 17v2.4M10 13.2h2.4M18.6 13.2H21M11.6 9.3l1.7 1.7M17.7 15.4l1.7 1.7M11.6 17.1l1.7-1.7M17.7 11l1.7-1.7") + dot2(15.5, 13.2, 2.3),
+  // the cylinder: six chambers round the pin
+  wheel: line("M12 3.8a8.2 8.2 0 1 0 .01 0z") + dot2(12, 7.6, 1.6) + dot2(15.8, 9.8, 1.6) + dot2(15.8, 14.2, 1.6) + dot2(12, 16.4, 1.6) + dot2(8.2, 14.2, 1.6) + dot2(8.2, 9.8, 1.6),
+  // two rounds, standing
+  reload: fill("M7 9.5c0-3 1.5-5 2.5-5s2.5 2 2.5 5v9.5H7z") + fill("M13.5 9.5c0-3 1.5-5 2.5-5s2.5 2 2.5 5v9.5h-5z") + line("M6.5 19.5h12.5"),
+  // a fist, knuckles forward
+  melee: fill("M5.5 10.5c0-1.7 1.2-2.7 2.6-2.7h8c1.5 0 2.6 1.1 2.6 2.6v4.2c0 2.9-2.3 5.2-5.2 5.2H10.3c-2.6 0-4.8-2.1-4.8-4.8z") + line("M9.4 8v3.4M12.6 8v3.4M15.8 8v3.4M6 13.5h4.2"),
+  // the calm: an eye, its pupil dark
+  hush: fill("M2.5 12c3.4-5.4 15.6-5.4 19 0-3.4 5.4-15.6 5.4-19 0z") + `<circle cx="12" cy="12" r="2.6" fill="${INK}"/>`,
+  // the cinematic camera: a box and its lens, two reels
+  camera: fill("M4 10h11v8H4z") + fill("M15 12.5l5-2.5v8l-5-2.5z") + dot2(7, 7, 2.2) + dot2(12, 7, 2.2),
+  // sign: tracks, a split hoof's print and a second, smaller, behind
+  sign: fill("M8.2 5.5c1.6 0 2.3 2.3 2.3 4.6S9.5 13.5 8 13.5 5.6 12 5.8 9.8 6.6 5.5 8.2 5.5z") + fill("M13 5.5c1.6 0 2.4 2 2.2 4.3S14 13.5 12.6 13.5s-2-1.3-1.8-3.6S11.5 5.5 13 5.5z") + fill("M10.8 14.8c1.2 0 1.8 1.6 1.7 3.2s-.9 2.6-2 2.6-1.6-1-1.5-2.5.6-3.3 1.8-3.3z") + fill("M14.3 14.8c1.2 0 1.7 1.5 1.6 3.1s-.9 2.7-2 2.7-1.5-1.1-1.4-2.6.6-3.2 1.8-3.2z"),
+  // a whistle and its sound
+  whistle: fill("M4 10.5h9.5a4.5 4.5 0 1 1-4.3 5.8H6.5L4 14z") + line("M15.5 5.5l1.2 2M19 6.5l-1.6 1.8M20.5 10l-2.2.3"),
+  // care: a heart
+  care: fill("M12 20.5C6.2 16.3 2.8 12.9 2.8 8.8 2.8 5.9 5 3.8 7.5 3.8c1.9 0 3.5 1.1 4.5 2.8 1-1.7 2.6-2.8 4.5-2.8 2.5 0 4.7 2.1 4.7 5 0 4.1-3.4 7.5-9.2 11.7z"),
+  // use: an open hand
+  use: fill("M7 12.5V7.2c0-.9.6-1.5 1.4-1.5S9.8 6.3 9.8 7.2V11V5.5c0-.9.6-1.5 1.4-1.5s1.4.6 1.4 1.5V11V6.2c0-.9.6-1.5 1.4-1.5s1.4.6 1.4 1.5V11.5V8.5c0-.9.6-1.5 1.4-1.5s1.4.6 1.4 1.5v6.3c0 3.4-2.6 5.7-6 5.7h-.8c-2.2 0-3.6-1-4.8-2.6L4.6 13.9c-.5-.7-.3-1.6.4-2s1.5-.2 2 .4z")
 };
-var upright = (game2) => game2.H > game2.W;
+var icon = (k4) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k4] || ICONS.use}</svg>`;
+
+// drover/ui/touch.js
+var SLOT = { F: ["fire"], A: ["aim"], J: ["jump"], R: ["sprint"], W: ["wheel"], X: ["reload", "melee"], Y: ["hush", "camera", "sign"], Z: ["whistle"] };
+var SIZE2 = { F: 1.2, A: 1, J: 1, R: 0.9, W: 0.8, X: 0.8, Y: 0.8, Z: 0.8 };
+var LEAST = { F: 56, A: 48, J: 48, R: 46, W: 44, X: 44, Y: 44, Z: 44 };
+var WIDE = { F: [0, 0], A: [-1.45, 0.05], J: [0.05, -1.45], R: [-1.12, -1.12], W: [-2.55, 0.15], X: [-3.5, 0.15], Y: [-2.35, -1.05], Z: [-3.35, -1.05] };
+var TALL = { F: [0, 0], A: [-1.3, 0], J: [0, -1.35], R: [-1.3, -1.35], W: [0, -2.45], X: [-1.3, -2.45], Y: [0, -3.45], Z: [-1.3, -3.45] };
+var ICON = { fire: "fire", aim: "aim", jump: "jump", sprint: "sprint", wheel: "wheel", reload: "reload", melee: "melee", hush: "hush", camera: "camera", sign: "sign", whistle: "whistle" };
+var clamp6 = (v4, a4, b4) => Math.max(a4, Math.min(b4, v4));
 var caps = (id3) => E5.lang.upper(T5(id3));
-function touchLayout(game2, buttons) {
-  return { buttons, layout: upright(game2) ? "grid" : "row" };
-}
-var TouchPad = class {
-  constructor(game2, buttons) {
+var ONE = null;
+var surface = (game2) => ONE || (ONE = new TouchSurface(game2));
+var TouchSurface = class {
+  constructor(game2) {
     this.game = game2;
-    this.buttons = buttons;
-    this.up = null;
-  }
-  /** a scene begins: its buttons were laid out by the engine just now */
-  reset() {
-    this.up = upright(this.game);
-  }
-  /** show: { action: true while it does something }; labels: { action: its word now (null: its own); an action with
-   *  no button too, for the lines that name its key ({key:mvUp}: STICK) }; lit: { action: true while it stays on (AIM,
-   *  toggled by a tap) } */
-  step(show, labels = {}, lit = {}) {
-    const g4 = this.game, I4 = g4.input, up2 = upright(g4);
-    if (this.up === null) this.up = up2;
-    else if (up2 !== this.up) {
-      this.up = up2;
-      this.packed = null;
-      I4.touchButtons(this.buttons, { layout: up2 ? "grid" : "row" });
+    this.I = game2.input;
+    this.L = null;
+    this.key = "";
+    this.state = null;
+    this.pillEls = [];
+    this.drag = [0, 0];
+    this.dragAcc = [0, 0];
+    this.pillFingers = /* @__PURE__ */ new Map();
+    const host = document.getElementById("stage") || document.body, root2 = this.root = document.createElement("div");
+    root2.id = "dd-touch";
+    root2.dataset.sys = "dd-touch";
+    root2.hidden = true;
+    host.appendChild(root2);
+    this.btns = {};
+    const box = this.box = document.createElement("div");
+    box.className = "dd-tbox";
+    root2.appendChild(box);
+    for (const [slot, acts] of Object.entries(SLOT)) for (const a4 of acts) {
+      const b4 = document.createElement("button");
+      b4.type = "button";
+      b4.className = "dd-tb";
+      b4.dataset.act = a4;
+      b4.dataset.slot = slot;
+      b4.hidden = true;
+      b4.innerHTML = icon(ICON[a4]) + "<span></span>";
+      b4._icon = ICON[a4];
+      box.appendChild(b4);
+      this.btns[a4] = b4;
     }
-    for (const a4 of this.buttons) I4.touchSet(a4, labels[a4] || null, !!show[a4]);
-    for (const a4 in labels) if (!this.buttons.includes(a4)) I4.touchSet(a4, labels[a4], false);
-    for (const a4 in lit) {
-      const b4 = this.el(a4);
-      if (b4 && (lit[a4] || !(b4._inputPointers && b4._inputPointers.size))) b4.classList.toggle("on", !!lit[a4]);
-    }
-    if (up2) this.pack(show);
-  }
-  el(a4) {
-    return document.querySelector("[data-sys=touch] button[data-act=" + a4 + "]");
-  }
-  // upright the engine's two columns keep a place for each button, shown or not, so the ones that come and go left
-  // holes; here the ones showing stand together from the corner up, two to a row (the ones always there first, at the
-  // bottom, where they never move)
-  pack(show) {
-    const box = document.querySelector("[data-sys=touch]"), bs3 = box ? [...box.querySelectorAll("button[data-act]")] : [], vis = this.buttons.filter((a4) => show[a4]), key = vis.join();
-    if (!bs3.length || key === this.packed && box === this.packedBox) return;
-    const by2 = Object.fromEntries(bs3.map((b4) => [b4.dataset.act, b4])), z4 = Math.max(...bs3.map((b4) => b4.offsetWidth)), gap = 8, rows = Math.ceil(this.buttons.length / 2), left = box.style.left !== "" && box.style.right === "";
-    if (!z4) return;
-    this.packed = key;
-    this.packedBox = box;
-    vis.slice().reverse().forEach((a4, k4) => {
-      const b4 = by2[a4];
-      if (!b4) return;
-      const col = k4 % 2 === 0 !== left ? 1 : 0;
-      b4.style.left = col * (z4 + gap) + "px";
-      b4.style.top = (rows - 1 - Math.floor(k4 / 2)) * (z4 + gap) + "px";
+    this.I.bindButtons(box);
+    this.fireDrag(this.btns.fire);
+    this.pills = document.createElement("div");
+    this.pills.className = "dd-pills";
+    root2.appendChild(this.pills);
+    this.probe = document.createElement("div");
+    this.probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+    root2.appendChild(this.probe);
+    addEventListener("resize", () => {
+      this.key = "";
     });
   }
+  /** is the surface up: Touch buttons Always, or Automatic while the player plays by touch (Hidden: never) */
+  get wanted() {
+    const m4 = this.game.settings.touch || "auto";
+    return m4 === "on" || m4 === "auto" && this.I.lastDevice === "touch";
+  }
+  /** the whole screen's arrangement for its size, the hand and the button size: slots placed, the pills' corner known */
+  layout() {
+    const S4 = this.game.settings, host = this.root.parentElement.getBoundingClientRect(), W4 = host.width, H6 = host.height, up2 = H6 > W4, left = S4.hand === "left";
+    const cs3 = getComputedStyle(this.probe), ins = { t: parseFloat(cs3.paddingTop) || 0, r: parseFloat(cs3.paddingRight) || 0, b: parseFloat(cs3.paddingBottom) || 0, l: parseFloat(cs3.paddingLeft) || 0 };
+    const u0 = clamp6(+S4.touchSize || 62, 44, 88), side = left ? ins.l : ins.r, u4 = Math.min(u0, (W4 / 2 - 18 - side) / (up2 ? 2.4 : 4.5)), m4 = 14;
+    const sz = (k4) => Math.round(Math.max(LEAST[k4], SIZE2[k4] * u4)), fr3 = sz("F") / 2, dir = left ? -1 : 1;
+    const fx2 = left ? ins.l + m4 + fr3 : W4 - ins.r - m4 - fr3, fy2 = H6 - ins.b - m4 - fr3, P8 = up2 ? TALL : WIDE;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const [k4, acts] of Object.entries(SLOT)) {
+      const s4 = sz(k4), cx2 = fx2 + dir * P8[k4][0] * u4, cy2 = fy2 + P8[k4][1] * u4, l4 = Math.round(cx2 - s4 / 2), t4 = Math.round(cy2 - s4 / 2);
+      for (const a4 of acts) {
+        Object.assign(this.btns[a4].style, { left: l4 + "px", top: t4 + "px", width: s4 + "px", height: s4 + "px", fontSize: Math.round(clamp6(s4 * 0.155, 8, 12) * 2) / 2 + "px" });
+        this.btns[a4].classList.toggle("sm", s4 < 56);
+      }
+      x0 = Math.min(x0, l4);
+      y0 = Math.min(y0, t4);
+      x1 = Math.max(x1, l4 + s4);
+      y1 = Math.max(y1, t4 + s4);
+    }
+    const zoneTop = up2 ? 0.5 * H6 : 0.45 * H6, pw2 = Math.round(y0 - 10 <= zoneTop ? W4 - 2 * m4 - ins.l - ins.r : up2 ? W4 / 2 - m4 - 4 - side : Math.min(W4 * 0.36, 300));
+    Object.assign(this.pills.style, { width: pw2 + "px", bottom: Math.round(H6 - y0 + 10) + "px", left: left ? Math.round(ins.l + m4) + "px" : "", right: left ? "" : Math.round(ins.r + m4) + "px", alignItems: left ? "flex-start" : "flex-end" });
+    this.root.style.opacity = clamp6(+S4.touchOpacity || 0.8, 0.3, 1);
+    this.root.classList.toggle("tall", up2);
+    this.root.classList.toggle("lefty", left);
+    this.L = { W: W4, H: H6, up: up2, left, u: u4, cluster: { x0, y0, x1, y1 }, pills: { w: pw2, bottom: H6 - y0 + 10 } };
+    return this.L;
+  }
+  /** each step (the Story's and a round's): s = { show: { action: true }, labels: { action: word } (an action with no
+   *  button too: a line's {key:mvUp}), icons: { action: pictogram }, lit: { action: true }, pills: [{ act or fn, text,
+   *  key, hold }] }, or null: no surface (a title, a demo, a panel over the game) */
+  frame(s4) {
+    const on4 = !!s4 && this.wanted;
+    document.body.classList.toggle("dd-touch", this.I.lastDevice === "touch");
+    this.I.stickSide = this.game.settings.hand === "left" ? "right" : "left";
+    if (s4) for (const a4 in s4.labels || {}) this.I.touchSet(a4, s4.labels[a4], false);
+    if (this.root.hidden !== !on4) {
+      this.root.hidden = !on4;
+      if (!on4) this.letGo();
+    }
+    if (!on4) {
+      this.L = null;
+      return;
+    }
+    const S4 = this.game.settings, key = [innerWidth, innerHeight, S4.hand, S4.touchSize, S4.touchOpacity].join();
+    if (key !== this.key || !this.L) {
+      this.key = key;
+      this.layout();
+    }
+    for (const [a4, b4] of Object.entries(this.btns)) {
+      const show = !!(s4.show && s4.show[a4]), word = s4.labels && s4.labels[a4] || caps("action." + a4), ic4 = s4.icons && s4.icons[a4] || ICON[a4];
+      if (b4.hidden === show) {
+        b4.hidden = !show;
+        if (!show && b4._inputPointers && b4._inputPointers.size) {
+          b4._inputPointers.clear();
+          this.I.release("Act:" + a4);
+        }
+      }
+      if (!show) {
+        b4.classList.remove("on");
+        continue;
+      }
+      const sp2 = b4.lastChild;
+      if (sp2.textContent !== word) {
+        sp2.textContent = word;
+        b4.setAttribute("aria-label", word);
+      }
+      if (b4._icon !== ic4) {
+        b4._icon = ic4;
+        b4.firstChild.outerHTML = icon(ic4);
+      }
+      const lit = !!(s4.lit && s4.lit[a4]);
+      if (b4._lit !== lit) {
+        b4._lit = lit;
+        b4.classList.toggle("lit", lit);
+      }
+    }
+    this.pillsFrame(s4.pills || []);
+  }
+  hide() {
+    this.frame(null);
+  }
+  /** let go of every press the surface holds (hidden, a scene ended) */
+  letGo() {
+    for (const [a4, b4] of Object.entries(this.btns)) if (b4._inputPointers && b4._inputPointers.size) {
+      b4._inputPointers.clear();
+      this.I.release("Act:" + a4);
+      b4.classList.remove("on");
+    }
+    for (const [, f4] of this.pillFingers) if (f4.pressed) this.I.release("Act:" + f4.act);
+    this.pillFingers.clear();
+    this.dragAcc[0] = this.dragAcc[1] = 0;
+  }
+  /* ---- the pills: up to four, the first (the main verb) the biggest, nearest the thumb; each acts as the finger lifts where it pressed,
+   * a hold (a search, a skinning, calming her) presses while the finger is down; a finger that strays 12 CSS px is no tap
+   * and lets go doing nothing (onCancel: the hold's progress dropped) ---- */
+  pillsFrame(list) {
+    list = list.slice(0, 4);
+    while (this.pillEls.length < list.length) this.pillEls.push(this.makePill());
+    this.pillEls.forEach((el5, i4) => {
+      const p4 = list[i4];
+      if (!p4) {
+        if (!el5.hidden) {
+          el5.hidden = true;
+          this.dropPill(el5);
+        }
+        return;
+      }
+      const sig = (p4.act || p4.id) + "|" + p4.text;
+      if (el5._sig !== sig) {
+        if (el5._sig) this.dropPill(el5);
+        el5._sig = sig;
+        el5._p = p4;
+        el5.dataset.act2 = p4.act || "";
+        el5.dataset.text = p4.text;
+        el5.className = "dd-pill" + (i4 === 0 ? " main" : "");
+        el5.querySelector("kbd").textContent = p4.act === "use" ? p4.key || "" : "";
+        el5.querySelector("kbd").hidden = p4.act !== "use" || !p4.key;
+        el5.querySelector("span").textContent = p4.text;
+        el5.setAttribute("aria-label", p4.text);
+      }
+      el5._p = p4;
+      el5.hidden = false;
+      const bar = el5.querySelector("i"), w4 = p4.hold === void 0 ? "" : Math.round(p4.hold * 100) + "%";
+      if (bar.style.width !== w4) {
+        bar.style.width = w4;
+        bar.hidden = p4.hold === void 0;
+      }
+    });
+    if (list.length > 1) {
+      const boxes = [...document.querySelectorAll(".dd-hud:not([hidden]) .dd-tr, .dd-hud:not([hidden]) .dd-bl, .dd-hud:not([hidden]) .dd-tl, .dd-hud:not([hidden]) .dd-say, .dd-hud:not([hidden]) .dd-tnote")].map((e3) => e3.getBoundingClientRect()).filter((q4) => q4.width > 0 && q4.height > 0);
+      for (let i4 = list.length - 1; i4 >= 1; i4--) {
+        const el5 = this.pillEls[i4], q4 = el5.getBoundingClientRect();
+        if (boxes.some((b4) => q4.left < b4.right - 1 && q4.right > b4.left + 1 && q4.top < b4.bottom - 1 && q4.bottom > b4.top + 1)) {
+          el5.hidden = true;
+          this.dropPill(el5);
+        }
+      }
+    }
+  }
+  makePill() {
+    const el5 = document.createElement("button");
+    el5.type = "button";
+    el5.className = "dd-pill";
+    el5.hidden = true;
+    el5.innerHTML = "<kbd></kbd><span></span><i hidden></i>";
+    this.pills.appendChild(el5);
+    el5.addEventListener("pointerdown", (e3) => {
+      e3.preventDefault();
+      e3.stopPropagation();
+      const p4 = el5._p;
+      if (!p4) return;
+      el5.setPointerCapture(e3.pointerId);
+      const f4 = { el: el5, act: p4.act, x: e3.clientX, y: e3.clientY, pressed: false, hold: p4.hold !== void 0, fn: p4.fn };
+      if (f4.hold && f4.act) {
+        this.I.press("Act:" + f4.act);
+        f4.pressed = true;
+      }
+      this.pillFingers.set(e3.pointerId, f4);
+      el5.classList.add("on");
+    });
+    el5.addEventListener("pointermove", (e3) => {
+      const f4 = this.pillFingers.get(e3.pointerId);
+      if (!f4 || f4.cancel) return;
+      if (Math.hypot(e3.clientX - f4.x, e3.clientY - f4.y) > 12) this.cancelPill(e3.pointerId, f4);
+    });
+    const up2 = (e3, done) => {
+      const f4 = this.pillFingers.get(e3.pointerId);
+      if (!f4) return;
+      this.pillFingers.delete(e3.pointerId);
+      el5.classList.remove("on");
+      if (f4.cancel) return;
+      if (!done) {
+        this.cancelPill(e3.pointerId, f4);
+        return;
+      }
+      if (f4.pressed) this.I.release("Act:" + f4.act);
+      else if (f4.fn) f4.fn();
+      else if (f4.act) {
+        this.I.press("Act:" + f4.act);
+        this.I.release("Act:" + f4.act);
+      }
+    };
+    el5.addEventListener("pointerup", (e3) => up2(e3, true));
+    el5.addEventListener("pointercancel", (e3) => up2(e3, false));
+    el5.addEventListener("lostpointercapture", (e3) => {
+      if (this.pillFingers.has(e3.pointerId)) up2(e3, false);
+    });
+    return el5;
+  }
+  cancelPill(id3, f4) {
+    f4.cancel = true;
+    if (f4.pressed) {
+      this.I.release("Act:" + f4.act);
+      f4.pressed = false;
+    }
+    f4.el.classList.remove("on");
+    if (this.onCancel) this.onCancel(f4.act);
+  }
+  dropPill(el5) {
+    for (const [id3, f4] of this.pillFingers) if (f4.el === el5) {
+      this.cancelPill(id3, f4);
+      this.pillFingers.delete(id3);
+    }
+  }
+  /* ---- a finger dragged from FIRE turns the view as it fires (a mobile shooter's way): past 12 CSS px its moves are look ---- */
+  fireDrag(b4) {
+    let at7 = null;
+    b4.addEventListener("pointerdown", (e3) => {
+      at7 = { id: e3.pointerId, x: e3.clientX, y: e3.clientY, moved: false };
+    });
+    b4.addEventListener("pointermove", (e3) => {
+      if (!at7 || at7.id !== e3.pointerId) return;
+      const dx2 = e3.clientX - at7.x, dy2 = e3.clientY - at7.y;
+      if (!at7.moved && Math.hypot(dx2, dy2) < 12) return;
+      if (!at7.moved) {
+        at7.moved = true;
+        at7.x = e3.clientX;
+        at7.y = e3.clientY;
+        return;
+      }
+      this.dragAcc[0] += dx2;
+      this.dragAcc[1] += dy2;
+      at7.x = e3.clientX;
+      at7.y = e3.clientY;
+    });
+    const end = (e3) => {
+      if (at7 && at7.id === e3.pointerId) at7 = null;
+    };
+    b4.addEventListener("pointerup", end);
+    b4.addEventListener("pointercancel", end);
+    b4.addEventListener("lostpointercapture", end);
+  }
+  /** the FIRE finger's drag since the last read, in CSS px */
+  takeDrag() {
+    const d4 = [this.dragAcc[0], this.dragAcc[1]];
+    this.dragAcc[0] = this.dragAcc[1] = 0;
+    return d4;
+  }
 };
-function storyTouch(pad2, p4, S4, ui4) {
-  const r4 = p4.rider, A4 = p4.arms, W4 = WEAPONS[A4.cur] || {}, wheel = p4.wheel.isOpen, play = !ui4 && r4.alive && !wheel;
-  const P8 = p4.ctl.prompts || [], has = (a4) => P8.some((q4) => q4.act === a4), riding = r4.riding, gun = !W4.melee;
-  const short = gun && (A4.mag[A4.cur] ?? 0) < (W4.mag || 0) && (A4.ammo[W4.ammo] || 0) > 0;
+function storyTouch(p4, S4, ui4) {
+  const g4 = p4.game, s4 = surface(g4), r4 = p4.rider, I4 = p4.input;
+  if (I4 !== g4.input) return;
+  const A4 = p4.arms, W4 = WEAPONS[A4.cur] || {}, wheel = p4.wheel.isOpen, alive = r4.alive && !p4.deadT, play = !ui4 && alive && !wheel, riding = r4.riding, gun = !W4.melee;
+  const short = gun && (A4.mag[A4.cur] ?? 0) < (W4.mag || 0) && (A4.ammo[W4.ammo] || 0) > 0, h4 = r4.horse, hd3 = h4 ? Math.hypot(h4.x - r4.x, h4.y - r4.y) : 1e9;
   const sign = play && !riding && !r4.ads && !!(S4.chapter && S4.chapter.trailHere && S4.chapter.trailHere(r4) || S4.wild.nearest(r4.x, r4.y, 120 * M4));
-  const stick = caps("engine.touch.stick"), f4 = p4.ctl.focus || p4.ctl.focusP;
-  pad2.step(
-    {
-      fire: play,
-      aim: play,
-      jump: play,
-      sprint: play,
-      use: play && has("use"),
-      wheel: !ui4 && r4.alive && A4.carried().length > 1,
-      // (shown while the wheel is open too: a second tap closes it)
-      reload: play && (has("reload") || short),
-      melee: play && !riding && !r4.drawn && gun && !has("reload"),
-      hush: play && r4.ads && r4.drawn,
-      whistle: play && !riding && !!r4.horse,
-      camera: play && riding,
-      sign
-    },
-    {
-      sprint: riding ? caps("touch.spur") : null,
-      mvUp: stick,
-      mvDown: stick,
-      mvLeft: stick,
-      mvRight: stick,
-      verb: caps(f4 && f4 === r4.horse ? "prompt.brush" : "prompt.antagonize")
-    },
-    // (a line's {key:verb}: by touch it is a tap on that prompt)
-    { aim: play && !!p4.ctl.aimOn }
-  );
+  const ys3 = play && r4.ads && r4.drawn ? "hush" : play && riding ? "camera" : sign ? "sign" : null;
+  const out = r4.drawn || r4.ads;
+  const f4 = p4.ctl.focus || p4.ctl.focusP || p4.ctl.touchWho, stick = caps("engine.touch.stick");
+  const prompts = r4.ads && !p4.ctl.focus && !p4.ctl.focusP ? [] : p4.ctl.prompts || [];
+  const pills = prompts.map((q4, i4) => ({ act: q4.act, id: q4.act + i4, text: q4.text, key: q4.key, hold: q4.hold }));
+  const verbs = (p4.ctl.touchVerbs || []).map((v4) => ({ id: "v" + v4.talk.verb, text: T5(v4.line, v4.vals), fn: () => {
+    p4.ctl.touchTalk = v4.talk;
+  } }));
+  if (p4.ctl.tapTarget && p4.ctl.tapTarget.who === p4.ctl.touchWho) pills.unshift(...verbs);
+  else pills.push(...verbs);
+  s4.onCancel = (act2) => {
+    if (act2 === "use") {
+      p4.ctl.holdT = 0;
+      p4.ctl.calmT = 0;
+    }
+  };
+  if (play && !riding && h4 && h4.alive !== false && hd3 < 3.2 * M4 && !p4.ctl.focus && !p4.ctl.focusP) pills.push({ id: "care", text: T5("touch.care"), fn: () => {
+    p4.ctl.careOpen = true;
+  } });
+  s4.frame(ui4 || !alive ? null : {
+    show: { fire: play, aim: play, jump: play, sprint: play, wheel: !ui4 && alive && A4.carried().length > 1, reload: play && out && short, melee: play && !out && !riding && gun, hush: ys3 === "hush", camera: ys3 === "camera", sign: ys3 === "sign", whistle: play && !riding && !!h4 && h4.alive !== false && hd3 >= 3.2 * M4 },
+    labels: { sprint: riding ? caps("touch.spur") : null, mvUp: stick, mvDown: stick, mvLeft: stick, mvRight: stick, verb: caps(f4 && f4 === h4 ? "prompt.brush" : "prompt.antagonize") },
+    icons: { sprint: riding ? "spur" : "sprint" },
+    lit: { aim: !!p4.ctl.aimOn },
+    pills: play ? pills : []
+  });
 }
-function stageTouch(pad2, st3) {
-  const me3 = st3.me, play = !!me3 && !st3.demo && st3.phase !== "results" && st3.phase !== "reported" && !st3.ended && me3.alive !== false;
-  pad2.step({ sprint: play, jump: play, fire: play && !!st3.mode.fire, use: play && !!st3.mode.use }, { sprint: me3 && me3.riding === false ? null : caps("touch.spur") });
+function stageTouch(st3) {
+  const g4 = st3.game, s4 = surface(g4), me3 = st3.me, play = !!me3 && !st3.demo && st3.phase !== "results" && st3.phase !== "reported" && !st3.ended && me3.alive !== false;
+  if (!play) {
+    s4.frame(null);
+    return;
+  }
+  const use = !!st3.mode.use && (!st3.mode.canUse || st3.mode.canUse(st3, me3)), riding = me3.riding !== false;
+  s4.frame({
+    show: { fire: !!st3.mode.fire, sprint: true, jump: true },
+    labels: { sprint: riding ? caps("touch.spur") : null },
+    icons: { sprint: riding ? "spur" : "sprint" },
+    pills: use ? [{ act: "use", id: "use", text: T5("action.use"), key: "" }] : []
+  });
 }
 var TOUCH_LOOK = 5;
 function touchLook(I4, out) {
-  if (I4.lastDevice !== "touch" || !I4.look) return out;
-  const f4 = I4.look();
+  if (I4.lastDevice !== "touch") return out;
+  const f4 = I4.look && I4.look();
   if (f4) {
     out[0] += f4[0] * TOUCH_LOOK;
     out[1] += f4[1] * TOUCH_LOOK;
+  }
+  if (ONE) {
+    const d4 = ONE.takeDrag(), g4 = ONE.game, cv2 = g4.screen && g4.screen.canvas, k4 = cv2 && cv2.clientWidth ? (g4.W || 1) / cv2.clientWidth : 1;
+    if (d4[0] || d4[1]) {
+      out[0] += d4[0] * k4 * TOUCH_LOOK;
+      out[1] += d4[1] * k4 * TOUCH_LOOK;
+    }
   }
   return out;
 }
@@ -61234,18 +61593,18 @@ var setText = (e3, s4) => {
   if (e3.textContent !== s4) e3.textContent = s4;
 };
 var root = () => document.getElementById("ui");
-var INK = "#1b130c";
-var PALE = "#f4ead6";
-var shape = (d4, fill) => fill ? `<path d="${d4}" fill="${PALE}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>` : `<path d="${d4}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d4}" fill="none" stroke="${PALE}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
-var ICONS = {
+var INK2 = "#1b130c";
+var PALE2 = "#f4ead6";
+var shape = (d4, fill2) => fill2 ? `<path d="${d4}" fill="${PALE2}" stroke="${INK2}" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>` : `<path d="${d4}" fill="none" stroke="${INK2}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d4}" fill="none" stroke="${PALE2}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+var ICONS2 = {
   heart: shape("M12 20.5C6.2 16.3 2.8 12.9 2.8 8.8 2.8 5.9 5 3.8 7.5 3.8c1.9 0 3.5 1.1 4.5 2.8 1-1.7 2.6-2.8 4.5-2.8 2.5 0 4.7 2.1 4.7 5 0 4.1-3.4 7.5-9.2 11.7z", true),
   wind: shape("M3.5 8.5h10.5a2.8 2.8 0 1 0-2.8-2.8M3.5 12.5h14a2.8 2.8 0 1 1-2.8 2.8M3.5 16.5h6"),
-  eye: shape("M2.5 12c3.4-5.4 15.6-5.4 19 0-3.4 5.4-15.6 5.4-19 0z", true) + `<circle cx="12" cy="12" r="2.6" fill="${INK}"/>`,
-  shoe: shape("M6.5 4.5v7a5.5 5.5 0 0 0 11 0v-7") + `<circle cx="7.6" cy="9" r=".9" fill="${INK}"/><circle cx="16.4" cy="9" r=".9" fill="${INK}"/>`
+  eye: shape("M2.5 12c3.4-5.4 15.6-5.4 19 0-3.4 5.4-15.6 5.4-19 0z", true) + `<circle cx="12" cy="12" r="2.6" fill="${INK2}"/>`,
+  shoe: shape("M6.5 4.5v7a5.5 5.5 0 0 0 11 0v-7") + `<circle cx="7.6" cy="9" r=".9" fill="${INK2}"/><circle cx="16.4" cy="9" r=".9" fill="${INK2}"/>`
 };
-var icon = (g4, k4) => {
+var icon2 = (g4, k4) => {
   const b4 = el4("b", "", g4);
-  b4.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k4]}</svg>`;
+  b4.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS2[k4]}</svg>`;
   return b4;
 };
 var clock = (ms3) => {
@@ -61271,7 +61630,7 @@ var Hud = class {
     this.ringEls = [["#e8e0d0", "heart"], ["#9fd06a", "wind"], ["#ffb347", "eye"]].map(([c4, k4]) => {
       const g4 = el4("div", "dd-ring", this.rings);
       g4.style.setProperty("--c", c4);
-      icon(g4, k4);
+      icon2(g4, k4);
       return g4;
     });
     this.center = el4("div", "dd-center", r4);
@@ -61295,77 +61654,132 @@ var Hud = class {
   text(e3, s4) {
     setText(e3, s4);
   }
-  /** the prompts: [{ key, text, act }] (the player's own key or button, then the verb; by touch the prompt is a button
-   *  for its action, and its key shows only where the action has a touch button of its own) */
+  /** the prompts: [{ key, text }] (the player's own key or button, then the verb). By touch they give way to the touch
+   *  surface's pills (ui/touch.js; hidden here by ui/page.css) */
   setPrompts(list = []) {
-    const I4 = this.tapIn, touch = !!I4 && this.el.classList.contains("touch");
-    const key = touch + ";" + list.map((p4) => p4.key + "|" + p4.text + "|" + p4.act + "|" + (p4.hold === void 0 ? "" : Math.round(p4.hold * 20))).join(";");
+    const key = list.map((p4) => p4.key + "|" + p4.text + "|" + (p4.hold === void 0 ? "" : Math.round(p4.hold * 20))).join(";");
     if (key === this._pk) return;
     this._pk = key;
     this.prompts.replaceChildren(...list.map((p4) => {
       const d4 = el4("div", "dd-prompt");
-      if (p4.act) d4.dataset.act = p4.act;
-      if (!touch || !p4.act || I4.bound(p4.act, "touch")) setText(el4("kbd", "", d4), p4.key);
+      setText(el4("kbd", "", d4), p4.key);
       setText(el4("span", "", d4), p4.text);
       if (p4.hold !== void 0) {
         const bar = el4("i", "hold", d4);
         bar.style.width = Math.round(p4.hold * 100) + "%";
       }
-      if (this._taps && [...this._taps.values()].includes(p4.act)) d4.classList.add("on");
       return d4;
     }));
   }
-  /** a touch screen (input: the player whose screen it is, or null in a split screen): the prompts become buttons (a
-   *  finger on one holds its action down until it lifts: a tap, or a hold for what fills a bar), and the pieces at the
-   *  bottom stand clear of the touch buttons: above them on a screen held on its side, beside them upright (where the
-   *  buttons stand in two tall columns), the words someone says above the prompts. Reads input.touchArea() */
-  touchFit(input) {
-    const on4 = !!input && input.lastDevice === "touch";
-    if (!on4 && !this._fitted) return;
-    this._fitted = on4;
-    this.el.classList.toggle("touch", on4);
-    if (on4 && !this._taps) this.tapsFor(input);
-    const g4 = this.game, W4 = this.el.clientWidth, H6 = this.el.clientHeight, k4 = W4 / (g4.W || 1), ta4 = on4 && W4 ? input.touchArea() : null;
-    const tall = !!ta4 && H6 > W4, P8 = this.prompts.style, top = ta4 ? Math.round(H6 - ta4.y0 * k4) : 0;
-    this.el.classList.toggle("tall", tall);
-    const pb2 = !ta4 ? "" : tall ? Math.round(14 + (this.bl.hidden ? 0 : this.bl.offsetHeight) + 10) + "px" : top + 10 + "px";
-    const fit = (st3, k22, v4) => {
-      if (st3[k22] !== v4) st3[k22] = v4;
-    };
-    fit(P8, "bottom", pb2);
-    fit(P8, "right", tall ? Math.round(W4 - ta4.x0 * k4 + 10) + "px" : "");
-    fit(P8, "maxWidth", tall ? Math.max(120, Math.round(ta4.x0 * k4 - 24)) + "px" : "");
-    const ph3 = this.prompts.childElementCount ? this.prompts.offsetHeight + 8 : 0;
-    if (this.sub2) fit(this.sub2.style, "bottom", !ta4 ? "" : Math.round(Math.max(parseInt(pb2) + ph3, tall ? top + 10 : 0)) + "px");
-    if (this.sv) fit(this.sv.style, "bottom", ta4 ? top + 8 + "px" : "");
+  /** a short-lived note (a whistle unheard, a waypoint set; Sign's reading while held): under the objective, or by touch
+   *  a toast of its own that a flick takes away (TOUCH-PLAN.md §4.3) */
+  noteText(text) {
+    const touch = document.body.classList.contains("dd-touch");
+    if (!this.toastEl) {
+      this.toastEl = el4("div", "dd-tnote", this.el);
+      this.toastEl.hidden = true;
+    }
+    setText(this.sub, touch ? "" : text);
+    setText(this.toastEl, touch ? text : "");
+    this.toastEl.hidden = !(touch && text);
   }
-  // the prompts' taps (touchFit): each finger's press is its prompt's action, let go as it lifts (or is cancelled),
-  // whatever the prompts became meanwhile (a hold's bar redraws them)
-  tapsFor(input) {
-    const taps = this._taps = /* @__PURE__ */ new Map(), P8 = this.prompts;
-    this.tapIn = input;
-    const mark = () => {
-      for (const d4 of P8.children) d4.classList.toggle("on", [...taps.values()].includes(d4.dataset.act));
-    };
-    P8.addEventListener("pointerdown", (e3) => {
-      if (!this.el.classList.contains("touch")) return;
-      const d4 = e3.target.closest && e3.target.closest(".dd-prompt"), a4 = d4 && d4.dataset.act;
-      if (!a4) return;
-      e3.preventDefault();
-      e3.stopPropagation();
-      taps.set(e3.pointerId, a4);
-      input.press("Act:" + a4);
-      mark();
+  /** by touch: what a flick or a tap does here (TOUCH-PLAN.md §4.3, §4.7): o = { input, say(), note() (a flick takes them
+   *  away), map(), journal() (a tap on the radar, on the objective) } */
+  touchWire(o4) {
+    if (this._wired) {
+      this._wire = o4;
+      return;
+    }
+    this._wired = true;
+    this._wire = o4;
+    const I4 = o4.input, w4 = () => this._wire;
+    this.subtitle("", "");
+    this.noteText("");
+    I4.swipeOn(this.sub2, () => {
+      if (w4().say) w4().say();
     });
-    const up2 = (e3) => {
-      const a4 = taps.get(e3.pointerId);
-      if (a4 === void 0) return;
-      taps.delete(e3.pointerId);
-      if (![...taps.values()].includes(a4)) input.release("Act:" + a4);
-      mark();
+    I4.swipeOn(this.toastEl, () => {
+      if (w4().note) w4().note();
+    });
+    this.radar.dataset.tap = "map";
+    this.tl.dataset.tap = "journal";
+    const tap = (e22, k4) => {
+      let at7 = null;
+      e22.addEventListener("pointerdown", (e3) => {
+        at7 = e3.pointerType === "mouse" ? null : [e3.clientX, e3.clientY];
+      });
+      e22.addEventListener("pointerup", (e3) => {
+        if (at7 && Math.hypot(e3.clientX - at7[0], e3.clientY - at7[1]) < 12 && document.body.classList.contains("dd-touch") && w4()[k4]) w4()[k4]();
+        at7 = null;
+      });
     };
-    addEventListener("pointerup", up2, true);
-    addEventListener("pointercancel", up2, true);
+    tap(this.radar, "map");
+    tap(this.tl, "journal");
+  }
+  /** by touch: the HUD laid out round the touch surface (L: its layout, or null without its buttons). Upright a band at the
+   *  top (the objective, the money under it, the radar at the right under them) and what is said below it; on its side
+   *  the objective and the radar at the top left, the money at the top right, what is said between them and the pills.
+   *  Off touch nothing is set (the desktop's HUD stands as it always has) */
+  touchLayout(L4) {
+    const on4 = document.body.classList.contains("dd-touch");
+    this.el.classList.toggle("touch", on4);
+    for (const e3 of [this.radar, this.tl]) e3.classList.toggle("dd-tap", on4 && !!this._wired);
+    const props = ["top", "left", "right", "bottom", "maxWidth", "transform"], set = (e3, o4) => {
+      if (!e3) return;
+      for (const k4 of props) {
+        const v4 = o4[k4] === void 0 ? "" : typeof o4[k4] === "number" ? Math.round(o4[k4]) + "px" : o4[k4];
+        if (e3.style[k4] !== v4) e3.style[k4] = v4;
+      }
+    };
+    const els = [this.tl, this.tr, this.bl, this.sub2, this.toastEl];
+    const vis = (e3, show) => {
+      if (e3 && e3.style.visibility !== (show ? "" : "hidden")) e3.style.visibility = show ? "" : "hidden";
+    };
+    if (!on4 || this.el.hidden) {
+      if (this._laid) {
+        this._laid = false;
+        for (const e3 of els) {
+          set(e3, {});
+          vis(e3, true);
+        }
+      }
+      return;
+    }
+    this._laid = true;
+    const wheel = !!this.el.querySelector(":scope > .dd-wheel:not([hidden])");
+    vis(this.sub2, !wheel);
+    vis(this.toastEl, !wheel);
+    const B4 = this.el.getBoundingClientRect(), W4 = B4.width, H6 = B4.height, up2 = H6 > W4, left = !!(L4 && L4.left), m4 = 14;
+    const R4 = (e3) => {
+      if (!e3 || e3.hidden || !e3.offsetParent) return null;
+      const q4 = e3.getBoundingClientRect();
+      return { x0: q4.left - B4.left, y0: q4.top - B4.top, x1: q4.right - B4.left, y1: q4.bottom - B4.top, w: q4.width, h: q4.height };
+    };
+    const ca4 = this.game.cornerArea && this.game.cornerArea(), cw2 = ca4 ? Math.max(52, W4 - ca4.x0 * W4 / (this.game.W || W4)) : 52;
+    set(this.tl, up2 ? { right: cw2 + 8 } : {});
+    const tl4 = R4(this.tl) || { y1: 8, x1: m4 };
+    if (up2) {
+      set(this.bl, { top: tl4.y1 + 6, left: m4, right: "auto", bottom: "auto" });
+      const bl0 = R4(this.bl) || { x1: m4 };
+      set(this.tr, { top: tl4.y1 + 6, right: m4, left: "auto", maxWidth: Math.max(120, W4 - m4 - bl0.x1 - 10) });
+      const tr3 = R4(this.tr) || { y1: tl4.y1 }, bl4 = R4(this.bl) || { y1: tl4.y1 }, top = Math.max(tl4.y1, tr3.y1, bl4.y1) + 8;
+      set(this.sub2, { top, left: m4, right: m4, bottom: "auto", transform: "none" });
+      const sy2 = R4(this.sub2);
+      set(this.toastEl, { top: sy2 ? sy2.y1 + 6 : top, left: m4, right: m4, bottom: "auto", transform: "none" });
+      const mp2 = document.querySelector("#dd-touch .dd-pill.main:not([hidden])"), mq = mp2 && mp2.getBoundingClientRect(), t4 = R4(this.toastEl);
+      const high = !!(t4 && mq && mq.width && t4.y1 > mq.top - B4.top - 6);
+      if (high) set(this.toastEl, { top: tl4.y0 === void 0 ? 8 : tl4.y0, left: m4, right: cw2 + 8, bottom: "auto", transform: "none" });
+      vis(this.tl, !high);
+    } else {
+      vis(this.tl, true);
+      set(this.tr, { top: 8, right: cw2 + 8, left: "auto" });
+      set(this.bl, left ? { top: 66, right: m4, left: "auto", bottom: "auto" } : { top: 66, left: m4, right: "auto", bottom: "auto" });
+      const bl4 = R4(this.bl) || { x1: m4, x0: W4 - m4 }, pw2 = L4 ? L4.pills.w : 0;
+      const x0 = left ? m4 + pw2 + 12 : bl4.x1 + 12, x1 = left ? bl4.x0 - 12 : W4 - m4 - pw2 - 12, top = Math.max(66, tl4.y1 + 8);
+      set(this.sub2, { top, left: (x0 + x1) / 2, transform: "translateX(-50%)", maxWidth: Math.max(140, x1 - x0), bottom: "auto", right: "auto" });
+      const sy2 = R4(this.sub2);
+      set(this.toastEl, { top: sy2 ? sy2.y1 + 6 : top, left: (x0 + x1) / 2, transform: "translateX(-50%)", maxWidth: Math.max(140, x1 - x0), bottom: "auto", right: "auto" });
+    }
   }
   /** the horse's own rings beside the rider's (health and wind) and its bond level, or none */
   horse(h4) {
@@ -61374,7 +61788,7 @@ var Hud = class {
       this.hrEls = [["#e8e0d0", "shoe"], ["#9fd06a", "wind"]].map(([c4, k4]) => {
         const g4 = el4("div", "dd-ring small", this.hr);
         g4.style.setProperty("--c", c4);
-        icon(g4, k4);
+        icon2(g4, k4);
         return g4;
       });
       this.bondEl = el4("div", "dd-bond", this.hr);
@@ -61571,7 +61985,7 @@ var Hud = class {
       setText(this.demoTag, T5("demo.tag"));
       setText(this.demoPress, T5(this.game.input.lastDevice === "touch" ? "demo.tap" : "demo.press"));
     }
-    this.touchFit(this.game.input);
+    this.touchLayout(st3.touchL || null);
     setText(this.obj, st3.mode.objective(st3));
     const scores = st3.host ? st3.mode.scores(st3) : st3.netScores || st3.mode.scores(st3);
     const mine = me3 ? scores[me3.id] || 0 : 0;
@@ -61617,6 +62031,12 @@ var Hud = class {
       setText(el4("td", "", tr3), st3.mode.kind === "ghost" ? st3.done && st3.done[r4.id] !== null ? clock(st3.done[r4.id]) : T5("mode.mail.unfinished") : T5("hud.money", { dollars: dollars(sc4[r4.id] || 0) }));
     }
     if (o4.won !== void 0) setText(el4("p", "", card), o4.won ? T5("mode.posse.won") : T5("mode.posse.lost"));
+    {
+      const t0 = performance.now();
+      this.game.input.swipeOn(wrap, () => {
+        if (this.game.sceneName === "stage" && !st3.session && performance.now() - t0 > 400) this.game.go("title");
+      });
+    }
     const back = el4("p", "dd-foot act", card);
     setText(back, T5("mode.results.back"));
     back.setAttribute("role", "button");
@@ -61917,10 +62337,10 @@ var Foley = class {
     for (let i4 = 0; i4 < now.length; i4++) if (now[i4] && !was[i4]) this.play(name, h4.x, h4.y, REACH.hoof, { vol: 0.45 + 0.15 * g4 });
   }
   /** a line of dialogue: chirps in the speaker's own register, one a word (up to eight) */
-  voice(name, line, r4) {
+  voice(name, line2, r4) {
     let hs3 = 0;
     for (const ch3 of String(name)) hs3 = hs3 * 31 + ch3.charCodeAt(0) | 0;
-    const base2 = 150 + Math.abs(hs3) % 9 * 22, words = Math.max(2, Math.min(8, String(line).split(/[._ ]/).length + 1)), wave = Math.abs(hs3) % 2 ? "triangle" : "square";
+    const base2 = 150 + Math.abs(hs3) % 9 * 22, words = Math.max(2, Math.min(8, String(line2).split(/[._ ]/).length + 1)), wave = Math.abs(hs3) % 2 ? "triangle" : "square";
     const v4 = [];
     for (let k4 = 0; k4 < words; k4++) v4.push({ wave, freq: base2 * (1 + (hs3 >> k4 & 3) * 0.07), to: base2 * (1 + (hs3 >> k4 + 2 & 3) * 0.05), dur: 0.07, vol: 0.05, delay: k4 * 0.1 });
     if (this.log) this.log.push("voice");
@@ -61961,7 +62381,6 @@ function makeStage(game2, ctx2) {
   st3.clock = () => st3.session ? hub.time() : st3.gameMs;
   st3.local = () => st3.riders.filter((r4) => r4.kind === "local");
   st3.byId = (id3) => st3.riders.find((r4) => r4.id === id3);
-  const pad2 = new TouchPad(game2, TOUCH.stage);
   function enter(data) {
     st3.foley = st3.foley || new Foley(game2);
     st3.sfx = (name, at7) => st3.foley.play(name, at7 && at7.x, at7 && at7.y, name.startsWith("gun") ? 320 : 60);
@@ -62032,8 +62451,7 @@ function makeStage(game2, ctx2) {
     st3.hud.place(null);
     st3.hud.show(true);
     st3.gameMs = st3.demo ? 0 : -3e3;
-    pad2.reset();
-    stageTouch(pad2, st3);
+    stageTouch(st3);
     if (st3.session) wireSession();
   }
   function wireSession() {
@@ -62133,7 +62551,8 @@ function makeStage(game2, ctx2) {
   function update(dt3) {
     const world = st3.world;
     if (!world) return;
-    stageTouch(pad2, st3);
+    stageTouch(st3);
+    st3.touchL = surface(game2).L;
     if (!st3.session && st3.phase !== "results") st3.gameMs += dt3 * 1e3;
     const ms3 = st3.clock();
     if (st3.phase === "countdown" && ms3 >= 0) st3.phase = "play";
@@ -62146,7 +62565,10 @@ function makeStage(game2, ctx2) {
         cam.look(mouse, I4.padAim, dt3);
         const mv2 = live ? cam.ground(moveOf(I4)) : [0, 0];
         r4.step(dt3, { move: mv2, sprint: live && I4.down("sprint"), spur: live && I4.pressed("sprint"), jump: live && I4.pressed("jump") }, st3.bounds);
-        if (live && I4.pressed("fire")) st3.mode.fire && st3.mode.fire(st3, r4);
+        if (live && I4.pressed("fire") && st3.mode.fire) {
+          if (I4.assist && st3.mode.targets) aimHelp(st3, r4);
+          st3.mode.fire(st3, r4);
+        }
         if (live && I4.pressed("use")) st3.mode.use && st3.mode.use(st3, r4);
       } else if (r4.kind === "bot") r4.step(dt3, live ? st3.mode.bot(st3, r4, dt3) : { move: [0, 0] }, st3.bounds);
       else r4.interpolate();
@@ -62160,7 +62582,7 @@ function makeStage(game2, ctx2) {
     world.step(dt3);
     for (const r4 of st3.riders) r4.sync();
     if (st3.cams[0] && st3.me) {
-      world.camera.fixed = st3.cams[0].follow(st3.me, world, dt3);
+      world.camera.fixed = st3.cams[0].follow(st3.me, world, dt3, { aspect: (game2.W || 16) / (game2.H || 9) });
       world.camera.target = st3.me;
     } else if (st3.demo) {
       st3.demoT += dt3;
@@ -62198,6 +62620,21 @@ function makeStage(game2, ctx2) {
     } else if (!st3.me) world.camera.fixed = overview(st3, dt3);
     if (!st3.session && !st3.demo && st3.phase === "play" && ms3 >= st3.roundMs) report(false);
     if (!st3.session && !st3.demo && st3.phase === "results" && game2.input.pressed("confirm")) ctx2.toTitle();
+  }
+  function aimHelp(st4, r4) {
+    let best = null, bd3 = 60 * M4;
+    for (const o4 of st4.mode.targets(st4, r4) || []) {
+      const d4 = Math.hypot(o4.x - r4.x, o4.y - r4.y), a4 = Math.abs(E5.angDiff(r4.yaw, Math.atan2(o4.y - r4.y, o4.x - r4.x)));
+      if (d4 < bd3 && a4 < 0.61) {
+        bd3 = d4;
+        best = o4;
+      }
+    }
+    if (best) {
+      const a4 = Math.atan2(best.y - r4.y, best.x - r4.x);
+      r4.yaw = a4;
+      if (r4.horse && r4.riding) r4.horse.yaw = a4;
+    }
   }
   function overview(st4, dt3) {
     const b4 = st4.bounds, cx2 = (b4[0] + b4[2]) / 2, cy2 = (b4[1] + b4[3]) / 2, a4 = st4.ovA = (st4.ovA || 0) + dt3 * 0.05, d4 = (b4[2] - b4[0]) * 0.45;
@@ -62372,7 +62809,7 @@ function act(r4, it3, ctx2) {
 }
 
 // drover/play/control.js
-var prompt = (I4, action, line, vals) => ({ key: I4.label(action), text: T5(line, vals), act: action });
+var prompt = (I4, action, line2, vals) => ({ key: I4.label(action), text: T5(line2, vals), act: action });
 var Control = class {
   constructor(game2, input, rider, cam) {
     Object.assign(this, { game: game2, input, rider, cam, prompts: [], focus: null, sense: 1 });
@@ -62386,15 +62823,17 @@ var Control = class {
     }
     if (ctx2.look !== false) this.cam.look(mouse, I4.padAim, ctx2.realDt ?? dt3, this.sense);
     const mv2 = live ? this.cam.ground(moveOf(I4)) : [0, 0];
-    const tapAim = I4 === this.game.input && I4.lastDevice === "touch";
+    const tapAim = I4 === this.game.input && I4.lastDevice === "touch", touch = tapAim;
     if (!tapAim || !live || !r4.alive) this.aimOn = false;
     else if (I4.pressed("aim")) this.aimOn = !this.aimOn;
     const aim = live && (tapAim ? !!this.aimOn : I4.down("aim"));
     const st3 = this.game.settings || {}, toggle = st3.sprintMode === "toggle" && !r4.riding;
     if (!toggle || !live || aim || Math.hypot(mv2[0], mv2[1]) < 0.2) this.runOn = false;
     else if (I4.pressed("sprint")) this.runOn = !this.runOn;
-    const rim = I4.assist && !r4.riding && !aim && Math.hypot(mv2[0], mv2[1]) > 0.95;
+    const rim = I4.assist && !aim && Math.hypot(mv2[0], mv2[1]) > 0.95;
     const c4 = {
+      gait: rim && r4.riding && r4.horse && (r4.horse.want || 0) < 3 ? 3 : void 0,
+      // (in the saddle the rim asks for a canter outright: holding the spur only keeps a pace)
       move: mv2,
       sprint: live && (rim || (toggle ? !!this.runOn : I4.down("sprint"))),
       spur: live && I4.pressed("sprint"),
@@ -62414,7 +62853,12 @@ var Control = class {
       mouseD: mouse
     };
     this.prompts = [];
-    if (!live) return c4;
+    this.touchVerbs = [];
+    this.touchWho = null;
+    if (!live) {
+      this.touchTalk = null;
+      return c4;
+    }
     const h4 = r4.horse, nearHorse = h4 && !r4.riding && Math.hypot(h4.x - r4.x, h4.y - r4.y) < 3.2 * M4;
     const V0 = this.cam.pose || { x: r4.x, y: r4.y, yaw: this.cam.yaw };
     const ang = (q4) => Math.abs(E5.angDiff(V0.yaw, Math.atan2(q4.y - V0.y, q4.x - V0.x)));
@@ -62429,7 +62873,16 @@ var Control = class {
       }
     }
     const hd3 = h4 ? Math.hypot(h4.x - r4.x, h4.y - r4.y) : 1e9, ha4 = h4 ? ang(h4) : 9;
-    this.focus = aim && !r4.drawn && h4 && !r4.riding && hd3 < 12 * M4 && ha4 < 0.35 && (ha4 < pa4 - 0.08 || ha4 <= pa4 + 0.08 && hd3 < pd3) ? h4 : null;
+    if (touch) {
+      const tt3 = this.tapTarget;
+      if (tt3 && (this.game.time - tt3.t > 6 || tt3.who.alive === false || r4.riding || Math.hypot(tt3.who.x - r4.x, tt3.who.y - r4.y) > 12 * M4)) this.tapTarget = null;
+      if (this.careOpen && (!h4 || r4.riding || hd3 > 3.2 * M4)) this.careOpen = false;
+    } else {
+      this.tapTarget = null;
+      this.careOpen = false;
+    }
+    const tgt = touch && !aim && this.tapTarget ? this.tapTarget.who : null;
+    this.focus = aim && !r4.drawn && h4 && !r4.riding && hd3 < 12 * M4 && ha4 < 0.35 && (ha4 < pa4 - 0.08 || ha4 <= pa4 + 0.08 && hd3 < pd3) ? h4 : touch && !aim && h4 && !r4.riding && (tgt === h4 || this.careOpen) ? h4 : null;
     if (this.focus) {
       this.focusP = null;
       const scared = h4.fright > 0 || h4.ai === "flee";
@@ -62537,7 +62990,41 @@ var Control = class {
     if (!r4.riding && h4 && I4.pressed("whistle")) c4.whistle = true;
     c4.reload = I4.pressed("reload");
     c4.melee = !r4.drawn && I4.pressed("melee");
+    if (touch && !aim && !r4.riding && ctx2.people) {
+      const q4 = tgt && tgt !== h4 ? tgt : this.nearPerson(r4, ctx2.people);
+      if (q4) {
+        this.touchWho = q4;
+        this.touchVerbs = this.personVerbs(q4, r4);
+      }
+    }
+    if (this.touchTalk) {
+      if (touch && !r4.riding) c4.talk = this.touchTalk;
+      this.touchTalk = null;
+    }
     return c4;
+  }
+  /** by touch: the nearest person within 3 m and 60° of Jo's facing (none on a horse) */
+  nearPerson(r4, people) {
+    let best = null, bd3 = 3 * M4;
+    for (const q4 of people) {
+      if (!q4 || q4 === r4 || q4.alive === false) continue;
+      const d4 = Math.hypot(q4.x - r4.x, q4.y - r4.y);
+      if (d4 >= bd3 || Math.abs(E5.angDiff(r4.yaw, Math.atan2(q4.y - r4.y, q4.x - r4.x))) > 1.05) continue;
+      bd3 = d4;
+      best = q4;
+    }
+    return best;
+  }
+  /** a person's verbs as the touch pills offer them: [{ line, vals, talk }] (as aiming at them offers: an encounter's own
+   *  two; else greet, or talk down one squared up, antagonize, and rob with a gun drawn on one unarmed or surrendered) */
+  personVerbs(q4, r4) {
+    const vals = { name: T5(q4.name || "npc.stranger") };
+    if (q4.enc) {
+      const V4 = q4.enc.verbs(q4, r4) || {};
+      return [V4.help && { line: V4.help, vals, talk: { verb: "help", who: q4 } }, V4.exploit && { line: V4.exploit, vals, talk: { verb: "exploit", who: q4 } }].filter(Boolean);
+    }
+    const T0 = q4.townie, hostile = T0 && T0.fight > 0, robbable = r4.drawn && (q4.surrendered || T0 && !T0.armed);
+    return [{ line: hostile ? "prompt.defuse" : "prompt.greet", vals, talk: { verb: hostile ? "defuse" : "greet", who: q4 } }, { line: "prompt.antagonize", vals, talk: { verb: "antagonize", who: q4 } }, robbable && { line: "prompt.rob", vals, talk: { verb: "rob", who: q4 } }].filter(Boolean);
   }
 };
 
@@ -62818,14 +63305,31 @@ var Wheel = class {
       d4.style.top = 50 + Math.sin(a4) * 36 + "%";
       setText(el4("b", "", d4), e3.name);
       setText(el4("small", "", d4), e3.sub || "");
-      d4.addEventListener("click", () => {
-        this.sel = i4;
-        this.mark();
-        this.tapped = true;
+      let at7 = null;
+      d4.addEventListener("pointerdown", (ev2) => {
+        at7 = [ev2.clientX, ev2.clientY];
+      });
+      d4.addEventListener("pointerup", (ev2) => {
+        if (at7 && Math.hypot(ev2.clientX - at7[0], ev2.clientY - at7[1]) < 12) {
+          this.sel = i4;
+          this.mark();
+          this.tapped = true;
+        }
+        at7 = null;
       });
       return d4;
     }));
     this.mark();
+  }
+  /** by touch a flick across the open wheel takes the weapon that way (input.swipeOn: a finger's, never the mouse's) */
+  flicks(I4) {
+    if (this._fl) return;
+    this._fl = true;
+    I4.swipeOn(this.el, (dir) => {
+      if (!this.entries) return;
+      this.point(null, { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[dir]);
+      this.tapped = true;
+    });
   }
   /** point: a mouse move [dx, dy] or a stick [x, y] (pushed past a third) */
   point(mouse, stick) {
@@ -62879,6 +63383,7 @@ var Player = class {
     this.arms = rider.arms || (rider.arms = new Arms(rider, o4.arms));
     this.hush = new Hush(rider, o4.hushRank ?? 1);
     this.wheel = new Wheel(this.hud.el);
+    this.wheel.flicks(input);
     this.slow = { hush: 1, wheel: 1 };
     this.aimHit = null;
     this.note = null;
@@ -62901,6 +63406,8 @@ var Player = class {
       if (id3) this.arms.equip(id3);
     }
     this.slow.wheel = this.wheel.isOpen && !this.mp ? 0.3 : 1;
+    const touch = I4 === g4.input && I4.lastDevice === "touch", tp2 = touch && ctx2.live !== false && r4.alive && I4.clicked && I4.clicked();
+    if (tp2 && !this.wheel.isOpen) this.tapPick(tp2, ctx2, w4);
     const c4 = this.ctl.read(dt3, { realDt, people: ctx2.people, world: w4, live: ctx2.live !== false && r4.alive, mouse: ctx2.mouse, look: !this.wheel.isOpen, interact: ctx2.interact });
     if (c4.interact) {
       const v4 = c4.interact.verb;
@@ -62960,6 +63467,7 @@ var Player = class {
     const eye = [pose2.x, pose2.y, pose2.z];
     this.aimHit = ctx2.combat ? ctx2.combat.trace(eye, dir, 160 * M4, r4) : null;
     this.assist(dt3, ctx2);
+    this.touchAssists(c4, ctx2);
     const aimP = this.aimHit ? this.aimHit.p : [eye[0] + dir[0] * 160 * M4, eye[1] + dir[1] * 160 * M4, eye[2] + dir[2] * 160 * M4];
     const gunAt = this.gunOrigin(), gd3 = norm2([aimP[0] - gunAt[0], aimP[1] - gunAt[1], aimP[2] - gunAt[2]]);
     r4.aimYaw = Math.atan2(gd3[1], gd3[0]);
@@ -63023,6 +63531,11 @@ var Player = class {
       g4.audio.sfx(kill ? "kill_mark" : "tick");
     }
     if (kill && !this.mp) g4.freeze(0.06);
+    const I4 = this.input;
+    if (I4 === g4.input && I4.lastDevice === "touch" && I4.rumbleScale > 0 && typeof navigator !== "undefined" && navigator.vibrate) try {
+      navigator.vibrate(Math.round((kill ? 45 : hit ? 25 : 10) * Math.min(1, I4.rumbleScale / 0.6)));
+    } catch (e3) {
+    }
   }
   /** aim assist on a gamepad (the setting): slow over a target; standard nudges toward one within 3°. By touch the
    *  engine's Touch assists (Settings, Touch) give the standard one */
@@ -63049,6 +63562,53 @@ var Player = class {
       }
     }
     if (best !== null) this.cam.yaw += angDiff(this.cam.yaw, best) * Math.min(1, dt3 * 4);
+  }
+  /** a tap on the screen (by touch): the foe nearest it to paint while Hush is on (up to its six), else the person or the
+   *  horse nearest it within 12 m to act on (Control.tapTarget; Juniper's verbs open), else nothing (a tap on open
+   *  ground lets go of the last). Measured on the screen: within 48 CSS px of the body, the head or the name over it */
+  tapPick(tp2, ctx2, w4) {
+    const g4 = this.game, r4 = this.rider, cv2 = g4.screen && g4.screen.canvas, k4 = cv2 && cv2.clientWidth ? (g4.W || 1) / cv2.clientWidth : 1, reach = 48 * k4;
+    if (!w4 || !w4.project) return;
+    const near = (list, zs4, far2) => {
+      let best = null, bd3 = reach;
+      for (const q5 of list) {
+        if (!q5 || q5 === r4 || q5.alive === false) continue;
+        if (Math.hypot(q5.x - r4.x, q5.y - r4.y) > far2) continue;
+        for (const z4 of zs4) {
+          const a4 = w4.project(q5.x, q5.y, (q5.z || 0) + z4);
+          if (!a4) continue;
+          const d4 = Math.hypot(a4[0] - tp2[0], a4[1] - tp2[1]);
+          if (d4 < bd3) {
+            bd3 = d4;
+            best = q5;
+          }
+        }
+      }
+      return best;
+    };
+    if (this.hush.on) {
+      const foes = ctx2.combat ? ctx2.combat.o.bodies().filter((b4) => b4 !== r4 && b4.team !== "player" && b4.alive !== false) : [], q5 = near(foes, [12, 22, 30], 120 * M4);
+      if (q5 && this.hush.paints.length < HUSH.max && !this.hush.paints.some((p4) => p4.who === q5)) this.hush.paints.push({ who: q5, zone: this.hush.rank >= 3 ? "head" : "chest", dz: 17 });
+      return;
+    }
+    const q4 = near([...ctx2.people || [], r4.horse && !r4.riding ? r4.horse : null], [14, 28, 44], 12 * M4);
+    this.ctl.tapTarget = q4 ? { who: q4, t: g4.time } : null;
+  }
+  /** the touch assists (TOUCH-PLAN.md §4.5), each only while input.assist (touch, and Settings' Touch assists on): a gun
+   *  aimed with a gunman fighting Jo under the sights fires by itself at its own rate; an empty gun reloads; in a fight
+   *  with her fists out of a holster a man squared up within reach in front takes the punch. Never anyone else */
+  touchAssists(c4, ctx2) {
+    const I4 = this.input, r4 = this.rider, A4 = this.arms, W4 = WEAPONS[A4.cur] || {};
+    if (!I4.assist || !r4.alive || !ctx2.combat) return;
+    const gun = !W4.melee && A4.cur !== "bow", hostile = (q4) => !!q4 && q4.alive !== false && !!q4.brain && q4.brain.state === "combat" && !q4.surrendered && !q4.tied && q4.team !== "player";
+    const h4 = this.aimHit;
+    if (gun && c4.aim && r4.drawn && !this.hush.on && !this.hush.queue && (A4.mag[A4.cur] || 0) > 0 && h4 && hostile(h4.who) && Math.hypot(h4.who.x - r4.x, h4.who.y - r4.y) < (W4.range || 50 * M4)) c4.fire = c4.fireHeld = true;
+    if (gun && (A4.mag[A4.cur] || 0) === 0 && (A4.ammo[W4.ammo] || 0) > 0 && !A4.reloading && !c4.fire && !this.hush.on) c4.reload = true;
+    if (!r4.riding && !r4.drawn && !c4.aim && !A4.reloading) {
+      const reach = WEAPONS[A4.cur] && WEAPONS[A4.cur].reach || 1.6 * M4, front = (q4) => Math.hypot(q4.x - r4.x, q4.y - r4.y) < reach + 0.3 * M4 && Math.abs(angDiff(r4.yaw, Math.atan2(q4.y - r4.y, q4.x - r4.x))) < 0.8;
+      const foe = (ctx2.people || []).find((q4) => q4 && q4 !== r4 && q4.alive !== false && q4.townie && q4.townie.fight > 0 && front(q4)) || ctx2.combat.o.bodies().find((q4) => q4 !== r4 && hostile(q4) && front(q4));
+      if (foe) c4.melee = true;
+    }
   }
   /** the game's time scale for this player: the slowest of Hush and the wheel (single player only) */
   get timeScale() {
@@ -63628,9 +64188,9 @@ function route2(from, b4) {
 }
 var Townie = class {
   constructor(def, world) {
-    const [id3, line, look, temper, home, work, plan] = def, H6 = byId[home];
+    const [id3, line2, look, temper, home, work, plan] = def, H6 = byId[home];
     this.id = id3;
-    this.line = line;
+    this.line = line2;
     this.temper = temper;
     this.home = home;
     this.work = work;
@@ -63640,7 +64200,7 @@ var Townie = class {
     this.r.horse = null;
     this.r.team = "town";
     this.r.townie = this;
-    this.r.name = line;
+    this.r.name = line2;
     this.inside = true;
     this.at = home;
     this.path = null;
@@ -64080,8 +64640,8 @@ var StoryLaw = class {
 };
 
 // drover/story/talk.js
-function say(p4, who, line, vals) {
-  p4.say = { name: who.name, line, vals, t: 3.2 };
+function say(p4, who, line2, vals) {
+  p4.say = { name: who.name, line: line2, vals, t: 3.2 };
 }
 function talk(S4, p4, req, ctx2) {
   const r4 = p4.rider, who = req.who, T0 = who.townie, day = ctx2.day, band = S4.standing.band;
@@ -64213,7 +64773,7 @@ function bumps(S4, p4, dt3) {
 }
 
 // drover/sim/fauna.js
-var clamp6 = (v4, a4, b4) => Math.max(a4, Math.min(b4, v4));
+var clamp7 = (v4, a4, b4) => Math.max(a4, Math.min(b4, v4));
 var PRINT_LIFE = 180;
 var FAUNA = {
   pronghorn: { rig: "pronghorn", hp: 55, wary: 70, speed: [0, 20, 60, 120, 230], herd: [4, 7], fit: ["bow", "repeater"], meat: 3, pelt: [3, 7, 12], small: false },
@@ -64223,7 +64783,7 @@ var FAUNA = {
 };
 function gradeOf(kind, quality, weapon, worstZone) {
   const F4 = FAUNA[kind], fit = F4.fit.includes(weapon) ? 0 : -1, hit = weapon === "shotgun" && F4.small ? -2 : worstZone === "head" || worstZone === "chest" ? 0 : -1;
-  return clamp6(quality + fit + hit, 1, 3);
+  return clamp7(quality + fit + hit, 1, 3);
 }
 
 // drover/play/wildlife.js
@@ -64539,6 +65099,17 @@ var Panel = class {
     this.body = el4("div", "dd-panel-cols", r4);
     this.foot = el4("div", "dd-panel-foot", r4);
     this.msg = el4("div", "dd-panel-msg", r4);
+    input.swipeOn(r4, (dir) => {
+      const b4 = this.body;
+      if (dir === "left" || dir === "right" || dir === "down" && r4.scrollTop <= 0 && b4.scrollTop <= 0 && b4.scrollHeight <= b4.clientHeight + 2 && r4.scrollHeight <= r4.clientHeight + 2) this.close();
+    });
+    r4.addEventListener("pointerdown", (e3) => {
+      this._p0 = [e3.clientX, e3.clientY];
+      this._moved = false;
+    }, true);
+    r4.addEventListener("pointermove", (e3) => {
+      if (this._p0 && Math.hypot(e3.clientX - this._p0[0], e3.clientY - this._p0[1]) > 12) this._moved = true;
+    }, true);
     this.fill(o4);
   }
   /** (re)fill from o (keeps the cursor where it can) */
@@ -64558,6 +65129,7 @@ var Panel = class {
         setText(el4("span", "", e3), rw2.label);
         setText(el4("b", "", e3), rw2.note || "");
         e3.addEventListener("click", () => {
+          if (this._moved) return;
           this.col = ci4;
           this.row = ri4;
           this.act();
@@ -64567,12 +65139,13 @@ var Panel = class {
       this.rowEls.push(els);
     });
     this.foot.textContent = "";
-    for (const [a4, line] of o4.foot || []) {
+    for (const [a4, line2] of o4.foot || []) {
       const f4 = el4("span", "act", this.foot);
       setText(el4("kbd", "", f4), this.I.label(a4));
-      setText(el4("span", "", f4), T5(line));
+      setText(el4("span", "", f4), T5(line2));
       f4.setAttribute("role", "button");
       f4.addEventListener("click", () => {
+        if (this._moved) return;
         if (a4 === "confirm") this.act();
         else this.close();
       });
@@ -64591,8 +65164,8 @@ var Panel = class {
     this.rowEls.forEach((els, ci4) => els.forEach((e3, ri4) => e3.classList.toggle("on", ci4 === this.col && ri4 === this.row)));
   }
   /** a message under the columns for a moment (not enough money, full) */
-  say(line, vals) {
-    setText(this.msg, line ? T5(line, vals) : "");
+  say(line2, vals) {
+    setText(this.msg, line2 ? T5(line2, vals) : "");
     this.msgT = 2.5;
   }
   act() {
@@ -64931,7 +65504,7 @@ var Trade = class {
   }
   openShop(p4, shop) {
     const S4 = this.S, game2 = this.game, k4 = S4.standing.priceK, b4 = byId[shop];
-    const fill = () => ({
+    const fill2 = () => ({
       title: T5("shop.title", { name: T5(b4.line), purse: money(S4.purse) }),
       cols: [
         { head: T5("shop.buy"), rows: (shop === "store" && S4.clock.hour < 17 && !this.crates && this.cratesDay !== S4.clock.day ? [{ label: T5("prompt.work", { name: T5("npc.martha") }), note: "$8", act: () => {
@@ -64952,12 +65525,12 @@ var Trade = class {
               S4.ledger.spend(res.cost, "spent");
               this.panel.say("shop.bought", { name: T5("item." + id3) });
             } else this.panel.say("shop.no_" + res.why, { dollars: (res.cost || 0).toFixed(2) });
-            this.panel.fill(fill());
+            this.panel.fill(fill2());
           } };
         })) },
         { head: T5("shop.sell"), rows: this.sellables(p4, shop).map((rw2) => ({ ...rw2, act: () => {
           rw2.act();
-          this.panel.fill(fill());
+          this.panel.fill(fill2());
         } })) }
       ],
       foot: [["confirm", "shop.act"], ["cancel", "shop.close"]],
@@ -64965,7 +65538,7 @@ var Trade = class {
         this.panel = null;
       }
     });
-    this.panel = new Panel(game2, p4.input, fill());
+    this.panel = new Panel(game2, p4.input, fill2());
     p4.say = { name: SHOP_OF[shop], line: "talk.shop_" + shop, t: 3 };
   }
   /** a service at the counter (design §8): the gunsmith cleans the guns, the saloon serves stew or lets a room (a night's
@@ -65037,7 +65610,7 @@ var Trade = class {
       }
       return null;
     };
-    const fill = () => ({
+    const fill2 = () => ({
       title: T5("satchel.title", { purse: money(S4.purse) }),
       satchel: true,
       cols: [{ head: T5("satchel.carry", { cap: S4.satchel.pouch ? 15 : 10 }), rows: S4.satchel.list().map(({ id: id3, n: n4 }) => ({ label: T5("item." + id3), note: "\xD7" + n4, off: !["food", "tonic", "tool", "wear", "horse"].includes(ITEMS[id3].kind), act: () => {
@@ -65047,14 +65620,14 @@ var Trade = class {
           r4.act2 = m4 === "satchel.ate" ? "eat" : "use";
           r4.act2T = 0;
         } else this.panel.say("satchel.cannot");
-        this.panel.fill(fill());
+        this.panel.fill(fill2());
       } })) }],
       foot: [["confirm", "satchel.use"], ["cancel", "shop.close"]],
       onClose: () => {
         this.panel = null;
       }
     });
-    this.panel = new Panel(this.game, p4.input, fill());
+    this.panel = new Panel(this.game, p4.input, fill2());
   }
   step(dt3) {
     if (this.panel && !this.panel.step(dt3)) this.panel = null;
@@ -65084,10 +65657,10 @@ var Camp = class {
   }
   /** the outfit standing about the fire (on foot, no plans: they keep their places) */
   spawn(world) {
-    for (const [id3, line, look, [x4, y4]] of OUTFIT) {
+    for (const [id3, line2, look, [x4, y4]] of OUTFIT) {
       const r4 = new Rider({ id: "camp-" + id3, kind: "npc", x: x4 * M4, y: y4 * M4, yaw: Math.atan2(C4[1] - y4, C4[0] - x4), look: typeof look === "string" ? LOOKS[look] : lookOf(look * 31), mounted: false });
       r4.horse = null;
-      r4.name = line;
+      r4.name = line2;
       r4.team = "outfit";
       r4.outfit = id3;
       r4.spawn(world);
@@ -65173,7 +65746,7 @@ var Camp = class {
       p4.noteT = 3;
       if (S4.autosave) S4.autosave("sleep");
     };
-    this.panel = new Panel(this.game, p4.input, { title: T5("sleep.title", { time: S4.clock.hhmm }), cols: [{ head: T5("sleep.until"), rows: [[6, "sleep.dawn"], [12, "sleep.noon"], [18, "sleep.evening"]].map(([h4, line]) => ({ label: T5(line), note: String(h4).padStart(2, "0") + ":00", act: () => sleep(h4) })) }], foot: [["confirm", "sleep.go"], ["cancel", "shop.close"]], onClose: () => {
+    this.panel = new Panel(this.game, p4.input, { title: T5("sleep.title", { time: S4.clock.hhmm }), cols: [{ head: T5("sleep.until"), rows: [[6, "sleep.dawn"], [12, "sleep.noon"], [18, "sleep.evening"]].map(([h4, line2]) => ({ label: T5(line2), note: String(h4).padStart(2, "0") + ":00", act: () => sleep(h4) })) }], foot: [["confirm", "sleep.go"], ["cancel", "shop.close"]], onClose: () => {
       this.panel = null;
     } });
   }
@@ -65184,17 +65757,17 @@ var Camp = class {
       if (L4.contribute(n4)) this.panel.say("ledger.gave", { dollars: n4.toFixed(2) });
       else this.panel.say("shop.no_money", { dollars: n4.toFixed(2) });
       if (n4 >= 5) S4.standing.deed("donate5", S4.clock.day, Math.floor(n4 / 5));
-      this.panel.fill(fill());
+      this.panel.fill(fill2());
     };
-    const fill = () => {
-      const give0 = [[1, "ledger.give1"], [5, "ledger.give5"], [L4.purse, "ledger.give_all"]].filter(([n4]) => n4 > 0).map(([n4, line]) => ({ label: T5(line, { dollars: n4.toFixed(2) }), note: money2(n4), off: L4.purse < n4, act: () => give(n4) }));
+    const fill2 = () => {
+      const give0 = [[1, "ledger.give1"], [5, "ledger.give5"], [L4.purse, "ledger.give_all"]].filter(([n4]) => n4 > 0).map(([n4, line2]) => ({ label: T5(line2, { dollars: n4.toFixed(2) }), note: money2(n4), off: L4.purse < n4, act: () => give(n4) }));
       const meat = S4.satchel.count("rawmeat"), goods = [];
       if (meat) goods.push({ label: T5("ledger.meat", { n: meat }), note: money2(meat * 0.5), act: () => {
         S4.satchel.take("rawmeat", meat);
         L4.toTin(meat * 0.5, "hunt");
         r4.reserves.eat("stew");
         this.panel.say("ledger.meat_done");
-        this.panel.fill(fill());
+        this.panel.fill(fill2());
       } });
       for (const P8 of pelts()) {
         const v4 = Math.round(peltPrice(FAUNA, P8.q.kind, P8.q.grade) * 0.8 * 100) / 100;
@@ -65202,7 +65775,7 @@ var Camp = class {
           if (P8.from === "hand") r4.carry = null;
           else h4.pelts.splice(h4.pelts.indexOf(P8.q), 1);
           L4.toTin(v4, "hunt");
-          this.panel.fill(fill());
+          this.panel.fill(fill2());
         } });
       }
       const ups = Object.entries(UPGRADES).map(([id3, cost]) => ({ label: T5("upgrade." + id3), note: this.ups.has(id3) ? T5("ledger.owned") : money2(cost), off: this.ups.has(id3) || L4.inTin < cost, act: () => {
@@ -65212,7 +65785,7 @@ var Camp = class {
           this.morning(p4);
           this.panel.say("ledger.bought", { name: T5("upgrade." + id3) });
         } else this.panel.say("ledger.tin_short");
-        this.panel.fill(fill());
+        this.panel.fill(fill2());
       } }));
       const travel = this.ups.has("tack") ? TRAVEL.map(([id3, [x4, y4]]) => ({ label: T5("travel." + id3), note: "1 h", act: () => {
         this.panel.close();
@@ -65226,7 +65799,7 @@ var Camp = class {
         this.panel = null;
       } };
     };
-    this.panel = new Panel(this.game, p4.input, fill());
+    this.panel = new Panel(this.game, p4.input, fill2());
     p4.say = { name: "npc.sid", line: "talk.sid_ledger." + S4.standing.band, t: 3.5 };
   }
   step(dt3, p4) {
@@ -65447,8 +66020,8 @@ var Encounters = class {
     }
     return {};
   }
-  say(p4, who, line, vals) {
-    p4.say = { name: who.name, line, vals, t: 3.4 };
+  say(p4, who, line2, vals) {
+    p4.say = { name: who.name, line: line2, vals, t: 3.4 };
   }
   /** a verb chosen on one of the encounter's people: 'help' or 'exploit' */
   talk(p4, verb, who) {
@@ -65968,13 +66541,13 @@ function openMap(game2, S4, p4, onClose) {
     p4.waypoint = null;
     p4.waypointId = null;
     panel.say("map.cleared");
-    panel.fill(fill());
+    panel.fill(fill2());
   } }] : []);
-  const fill = () => {
+  const fill2 = () => {
     draw();
     return { title: T5("map.title"), art: cv2, cols: [{ head: T5("map.places"), rows: rows() }], foot: [["confirm", "map.go"], ["cancel", "shop.close"]], onClose };
   };
-  const panel = new Panel(game2, p4.input, fill());
+  const panel = new Panel(game2, p4.input, fill2());
   return panel;
 }
 
@@ -66321,9 +66894,9 @@ var StoryChapter = class {
     return this.S.players[0];
   }
   /** say a line in someone's name (queued: one at a time, each long enough to read) */
-  say(name, line, vals = {}) {
-    const words = T5(line, vals).split(/\s+/).length;
-    this.q.push({ name, line, vals, t: Math.min(7, 1.8 + words * 0.32) });
+  say(name, line2, vals = {}) {
+    const words = T5(line2, vals).split(/\s+/).length;
+    this.q.push({ name, line: line2, vals, t: Math.min(7, 1.8 + words * 0.32) });
   }
   flag(k4, v4 = true) {
     if (!this.C.flags[k4]) {
@@ -66841,10 +67414,10 @@ var StoryChapter = class {
   }
   /** at camp: Strand and Marshal Beck waiting, Calder by the fire */
   finale() {
-    const S4 = this.S, w4 = S4.world, mk = (id3, line, look, dx2, dy2) => {
+    const S4 = this.S, w4 = S4.world, mk = (id3, line2, look, dx2, dy2) => {
       const r4 = new Rider({ id: id3, kind: "npc", x: (CAMP[0] + dx2) * M4, y: (CAMP[1] + dy2) * M4, yaw: Math.atan2(-dy2, -dx2), look, mounted: false });
       r4.horse = null;
-      r4.name = line;
+      r4.name = line2;
       r4.team = "outfit";
       r4.spawn(w4);
       return r4;
@@ -66952,14 +67525,13 @@ function openJournal(game2, S4, p4, onClose) {
       { label: T5("journal.standing", { band: T5("stand.band." + S4.standing.band) }), note: "" }
     ];
   };
-  const fill = () => ({ title: T5("journal.title"), cols: [{ head: T5("journal.missions"), rows: work() }, { head: T5("journal.people"), rows: people() }, { head: T5("journal.notes"), rows: notes() }], foot: [["cancel", "shop.close"]], onClose, toggle: "journal" });
-  return new Panel(game2, p4.input, fill());
+  const fill2 = () => ({ title: T5("journal.title"), cols: [{ head: T5("journal.missions"), rows: work() }, { head: T5("journal.people"), rows: people() }, { head: T5("journal.notes"), rows: notes() }], foot: [["cancel", "shop.close"]], onClose, toggle: "journal" });
+  return new Panel(game2, p4.input, fill2());
 }
 
 // drover/story/scene.js
 var ACT_LEN = { use: 0.8, eat: 1.6, pick: 1.2, pat: 1.5, brush: 2.1, feed: 1.9, loot: 1.2, stow: 1.3, greet: 0.9, antagonize: 1, skin: 1.6, chop: 2.4 };
 function makeStory(game2, ctx2) {
-  const pad2 = new TouchPad(game2, TOUCH.story);
   const S4 = { players: [], horses: [], gunmen: [], world: null, couch: false, t: 0, combat: null, rnd: E5.rng(7), ledger: new Ledger(), get purse() {
     return S4.ledger.purse;
   }, get riders() {
@@ -67215,7 +67787,6 @@ function makeStory(game2, ctx2) {
       S4.checkpoint = snapshot(S4);
       game2.saves.canSave = !S4.couch;
       S4.want = null;
-      pad2.reset();
       if (S4.couch) game2.allowJoin({ max: 2, onJoin: (input) => {
         if (S4.players.length < 2) addPlayer(1, input);
       } });
@@ -67379,7 +67950,7 @@ function makeStory(game2, ctx2) {
           if (i4 === 0) S4.retry();
           else r4.revive();
         }
-        if (i4 === 0) storyTouch(pad2, p4, S4, ui4 || !!(S4.trade.panel || S4.camp.panel || S4.mapPanel || S4.journal || S4.chapter && S4.chapter.panel));
+        if (i4 === 0) storyTouch(p4, S4, ui4 || !!(S4.trade.panel || S4.camp.panel || S4.mapPanel || S4.journal || S4.chapter && S4.chapter.panel));
         if (i4 === 0 && r4.alive) {
           const pl4 = placeOf(r4.x, r4.y);
           if (pl4 !== S4.inPlace) {
@@ -67538,7 +68109,7 @@ function makeStory(game2, ctx2) {
   function hudOf(p4) {
     const h4 = p4.hud, r4 = p4.rider, A4 = p4.arms, W4 = WEAPONS[A4.cur];
     {
-      const f4 = p4.ctl.focusP || p4.ctl.focus, w4 = S4.world, g4 = game2, k4 = h4.el.clientWidth / (g4.W || 1);
+      const f4 = p4.ctl.focusP || p4.ctl.focus || p4.ctl.touchWho, w4 = S4.world, g4 = game2, k4 = h4.el.clientWidth / (g4.W || 1);
       const at7 = f4 && S4.players.length === 1 && w4.project ? w4.project(f4.x, f4.y, (f4.z || 0) + (f4 === p4.ctl.focus ? 36 : f4.riding ? 48 : f4.crouch || f4.sitting ? 22 : 32)) : null;
       h4.focusTag(f4 ? f4 === p4.ctl.focus ? f4.name : T5(f4.name || "npc.stranger") : "", at7 && k4 > 0 ? [at7[0] * k4, at7[1] * k4] : null);
     }
@@ -67561,7 +68132,6 @@ function makeStory(game2, ctx2) {
       }).filter(Boolean) : []);
     }
     h4.radarDots(r4, p4.cam.yaw, S4.players.filter((o4) => o4 !== p4).map((o4) => ({ x: o4.rider.x, y: o4.rider.y, kind: "ally" })).concat(r4.horse && !r4.riding ? [{ x: r4.horse.x, y: r4.horse.y, kind: "horse" }] : [], p4.waypoint ? [{ x: p4.waypoint[0], y: p4.waypoint[1], kind: "goal" }] : [], tg2.map((q4) => ({ x: q4.x, y: q4.y, kind: "goal" })), foes));
-    h4.touchFit(S4.players.length === 1 && p4.input === game2.input ? p4.input : null);
     h4.setPrompts(r4.ads && !p4.ctl.focus ? [] : p4.ctl.prompts);
     h4.weapon(T5("weapon." + A4.cur), W4.ammo ? T5("hud.ammo", { mag: A4.mag[A4.cur] ?? 0, more: A4.ammo[W4.ammo] ?? 0 }) : "", r4.drawn || r4.ads);
     h4.aim(r4.ads && r4.alive, !!(p4.aimHit && p4.aimHit.who && p4.aimHit.who.alive !== false && p4.aimHit.who.team !== "player"), A4.spreadK());
@@ -67569,13 +68139,26 @@ function makeStory(game2, ctx2) {
     h4.subtitle(p4.say ? T5(p4.say.name || "npc.stranger") : "", p4.say ? T5(p4.say.line, p4.say.vals || {}) : "");
     {
       const a4 = p4.signOn ? S4.wild.nearest(r4.x, r4.y, 120 * M4) : null, trail = p4.signOn && S4.chapter && S4.chapter.trailHere && S4.chapter.trailHere(r4);
-      h4.text(h4.sub, p4.signOn ? trail ? T5("hud.sign_trail") : a4 ? T5("hud.sign", { name: T5(a4.name), stars: stars(a4.quality) }) : T5("hud.sign_none") : noteText);
+      h4.noteText(p4.signOn ? trail ? T5("hud.sign_trail") : a4 ? T5("hud.sign", { name: T5(a4.name), stars: stars(a4.quality) }) : T5("hud.sign_none") : noteText);
     }
     h4.text(h4.big, T5("hud.money_time", { dollars: dollars(S4.ledger.purse), time: S4.clock.hhmm }));
     h4.text(h4.small, T5("hud.debt", { tin: dollars(S4.ledger.inTin), owed: dollars(S4.ledger.owed), short: dollars(S4.ledger.short) }));
     const Z4 = S4.law.zone(), b0 = S4.law.L.bounty.town || 0;
     h4.wanted(Z4 || b0 ? (Z4 ? T5("hud.wanted") : "") + (b0 ? (Z4 ? " \xB7 " : "") + T5("hud.bounty", { dollars: b0 }) : "") : "");
     if (h4.count.textContent) h4.count.textContent = "";
+    if (p4 === S4.players[0]) {
+      h4.touchWire({ input: p4.input, say: () => {
+        p4.say = null;
+      }, note: () => {
+        p4.noteT = 0;
+        p4.signOn = false;
+      }, map: () => {
+        S4.want = "map";
+      }, journal: () => {
+        S4.want = "journal";
+      } });
+      h4.touchLayout(S4.players.length === 1 ? surface(game2).L : null);
+    }
   }
   return { S: S4, scene };
 }
@@ -68303,6 +68886,14 @@ var bounty_default = {
     const m4 = st3.marks.find((m5) => !m5.by && Math.hypot(m5.x - r4.x, m5.y - r4.y) < 6 * M4);
     if (m4) this.take(st3, r4, m4, true);
   },
+  /** is there a mark to take alive here (a touch screen's USE pill shows only then) */
+  canUse(st3, r4) {
+    return st3.marks.some((m4) => !m4.by && Math.hypot(m4.x - r4.x, m4.y - r4.y) < 6 * M4);
+  },
+  /** what a shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st3) {
+    return st3.marks.filter((m4) => !m4.by);
+  },
   fire(st3, r4) {
     if (st3.sfx) st3.sfx("gun_revolver", r4);
     const m4 = st3.marks.filter((m5) => !m5.by).map((m5) => ({ m: m5, d: Math.hypot(m5.x - r4.x, m5.y - r4.y), a: Math.abs(Math.atan2(m5.y - r4.y, m5.x - r4.x) - r4.yaw) })).filter((o4) => o4.d < 35 * M4 && (o4.a < 0.5 || o4.a > 5.78)).sort((a4, b4) => a4.d - b4.d)[0];
@@ -68509,6 +69100,10 @@ var posse_default = {
   },
   step(st3, dt3) {
   },
+  /** what a shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st3) {
+    return (st3.host ? st3.raiders : st3.seenRaiders || []).filter((e3) => e3.state === 0);
+  },
   /** fire: the nearest raider ahead within 40 m is hit (the host's own shot at once; a client's as a claim) */
   fire(st3, r4) {
     if (st3.sfx) st3.sfx("gun_repeater", r4);
@@ -68627,6 +69222,10 @@ var showdown_default = {
       st3.me.place(m4.x, m4.y);
       st3.me.alive = true;
     }
+  },
+  /** what a shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st3, r4) {
+    return st3.riders.filter((o4) => o4 !== r4 && o4.alive && !o4.left);
   },
   fire(st3, r4) {
     if (!r4.alive) return;
@@ -68756,6 +69355,10 @@ var moment_default = {
       const p4 = P7[st3.next];
       if (p4 && Math.hypot(p4[0] - me3.x, p4[1] - me3.y) < 12 * M4 && ++st3.next > m4.from + m4.posts) this.end(st3, true);
     } else if (gunmen(st3).every((g4) => !g4.alive)) this.end(st3, true);
+  },
+  /** what Jo's shot can hit (a touch screen's aim help, modes/stage.js) */
+  targets(st3) {
+    return gunmen(st3).filter((g4) => g4 && g4.alive);
   },
   /** a shot from r: the first rider alive within the cone ahead of it (the Showdown's gunfire) */
   fire(st3, r4) {
@@ -68965,11 +69568,13 @@ var scenes = {
   } },
   lab: { ...lab.scene, enter(d4) {
     active = lab.scene;
+    surface(game).hide();
     lab.scene.enter(d4);
   } },
   title: {
     enter() {
       active = null;
+      surface(game).hide();
       const b4 = ctx.basin();
       b4.world.camera.set("fixed");
       applySky(b4.world, { hour: 8, rain: 0 }, { fogNear: b4.tier.fogNear, fogFar: b4.tier.fogFar });
@@ -68998,10 +69603,7 @@ var scenes = {
       ctx.basin().world.draw(r4);
     }
   },
-  // (a touch screen's buttons, from ui/touch.js: laid out as the screen is held when the scene begins, again as it turns)
-  story: { ...story.scene, get touch() {
-    return touchLayout(game, TOUCH.story);
-  }, get pausable() {
+  story: { ...story.scene, get pausable() {
     return !(story.S.trade && story.S.trade.panel) && !(story.S.camp && story.S.camp.panel) && !story.S.mapPanel && !story.S.journal && !(story.S.chapter && story.S.chapter.panel);
   }, enter(d4) {
     active = story.scene;
@@ -69010,9 +69612,6 @@ var scenes = {
   // (no pause under an open shop or satchel: its cancel closes it)
   stage: {
     ...stage.scene,
-    get touch() {
-      return touchLayout(game, TOUCH.stage);
-    },
     get pausable() {
       return !SESSION && !stage.st.demo;
     },
