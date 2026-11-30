@@ -455,8 +455,8 @@ is touch.
 
 **No engine change.** `ENGINE-CHANGES.md` has no change 12.
 
-**How it measures:** the touch stage (§7), in the full verify on 0.96.0 (`evidence/verify/last.txt`, 12 of 12 stages):
-- the four phones held both ways, real touches through CDP: I1–I6 in 18 states each, F1–F14, A2 and A3, every one PASS;
+**How it measures:** the touch stage (§7), in the full verify on 0.96.0 (12 of 12 stages) and again on 0.96.1 (`evidence/verify/last.txt`):
+- the four phones held both ways, real touches through CDP: I1–I6 in 18 states each (I1–I7 on 0.96.1), F1–F14, A2 and A3, every one PASS;
 - the view across upright 47–48° (31–33° on 0.95.0); on its side 94–106°, its 62° up and down as before;
 - the stick walked 4.9–5.9 m in 1.4 s, the look turned 1.08 rad, a drag from FIRE 0.84 rad while it fired; the rim's gait 3
   and SPUR's 4; a Mail Run by touch rode 33–40 m and jumped;
